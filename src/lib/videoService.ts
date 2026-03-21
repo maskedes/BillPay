@@ -150,3 +150,19 @@ export async function getVideosByUsername(username: string) {
 
   return data as Video[];
 }
+
+export async function getTopCreators(limit: number = 10) {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('is_creator', true)
+    .order('follower_count', { ascending: false })
+    .limit(limit);
+
+  if (error) {
+    console.error('Error fetching top creators:', error);
+    return [];
+  }
+
+  return data;
+}
