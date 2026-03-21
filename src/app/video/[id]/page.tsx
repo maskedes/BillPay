@@ -175,6 +175,7 @@ export default async function VideoDetailPage({ params }: { params: { id: string
                 key={v.id}
                 id={v.id}
                 thumbnail={v.thumbnail_url || ''}
+                videoUrl={v.video_url}
                 duration={v.duration ? `${Math.floor(v.duration / 60)}:${(v.duration % 60).toString().padStart(2, '0')}` : "00:00"}
                 title={v.caption || ''}
                 author={v.profiles?.username || ''}

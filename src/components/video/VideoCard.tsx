@@ -1,6 +1,6 @@
 "use client";
 
-import React, { memo } from 'react';
+import React, { memo, useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { MoreVertical, Play, CheckCircle2, User } from 'lucide-react';
@@ -17,6 +17,7 @@ interface VideoCardProps {
   postedAt: string;
   verified?: boolean;
   externalUrl?: string;
+  videoUrl?: string;
   contentType?: 'video' | 'image' | 'account';
   isPremium?: boolean;
 }
@@ -32,9 +33,29 @@ function VideoCard({
   postedAt,
   verified,
   externalUrl,
+  videoUrl,
   contentType = 'video',
   isPremium = false
 }: VideoCardProps) {
+  const [isHovered, setIsHovered] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    if (isHovered && videoRef.current) {
+      // Small delay before playing to prevent accidental plays while scrolling
+      hoverTimeoutRef.current = setTimeout(() => {
+        videoRef.current?.play().catch(() => {});
+      }, 400);
+    } else if (!isHovered && videoRef.current) {
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+    return () => {
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    };
+  }, [isHovered]);
   const isAccount = contentType === 'account';
   const href = isAccount ? `/profile/${id}` : (externalUrl ? `/video/external?url=${encodeURIComponent(externalUrl)}&title=${encodeURIComponent(title)}&thumb=${encodeURIComponent(thumbnail)}&type=${contentType}` : `/video/${id}`);
 
@@ -47,9 +68,23 @@ function VideoCard({
   };
 
   return (
-    <div className={`${styles.card} ${isAccount ? styles.accountCard : ''}`}>
+    <div 
+      className={`${styles.card} ${isAccount ? styles.accountCard : ''}`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       <Link href={href} className={styles.thumbnailLink}>
         <div className={styles.thumbnailContainer}>
+          {videoUrl && isHovered && contentType === 'video' && (
+            <video
+              ref={videoRef}
+              src={videoUrl}
+              muted
+              loop
+              playsInline
+              className={styles.previewVideo}
+            />
+          )}
           {thumbnail?.startsWith('http') ? (
              /* Standard img tag for external thumbnails to bypass Referrer blocks */
              <img 

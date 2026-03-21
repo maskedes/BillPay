@@ -129,6 +129,7 @@ export default async function ProfilePage({
                 key={video.id}
                 id={video.id}
                 thumbnail={video.thumbnail_url || 'https://images.unsplash.com/photo-1614850523296-e8c041de24c6?q=80&w=1000&auto=format&fit=crop'}
+                videoUrl={video.video_url}
                 duration="00:00"
                 title={video.caption || 'Untitled Content'}
                 author={video.profiles?.username || 'Anonymous'}

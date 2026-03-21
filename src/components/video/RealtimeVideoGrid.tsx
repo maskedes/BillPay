@@ -65,6 +65,7 @@ export default function RealtimeVideoGrid({ initialVideos, currentCategory, curr
           key={video.id}
           id={video.id}
           thumbnail={video.thumbnail_url || ''}
+          videoUrl={video.video_url}
           duration={video.duration ? `${Math.floor(video.duration / 60)}:${(video.duration % 60).toString().padStart(2, '0')}` : ""}
           title={video.caption || ''}
           author={video.profiles?.username || ''}
