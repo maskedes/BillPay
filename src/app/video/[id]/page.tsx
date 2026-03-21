@@ -14,6 +14,8 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import styles from './VideoDetail.module.css';
 
+export const dynamic = 'force-dynamic';
+
 const formatCount = (num: number) => {
   if (num >= 1000000) return (num / 1000000) % 1 === 0 ? (num / 1000000) + 'm' : (num / 1000000).toFixed(1) + 'm';
   if (num >= 1000) return (num / 1000) % 1 === 0 ? (num / 1000) + 'k' : (num / 1000).toFixed(1) + 'k';
