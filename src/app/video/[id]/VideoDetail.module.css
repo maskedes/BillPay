@@ -1,0 +1,389 @@
+.wrapper {
+  min-height: 100vh;
+}
+
+.mainContent {
+  margin-top: var(--nav-height);
+  padding: 24px;
+  display: flex;
+  gap: 24px;
+  max-width: 1700px;
+  margin-left: auto;
+  margin-right: auto;
+  flex-wrap: wrap;
+}
+
+.primaryContent {
+  flex: 1;
+}
+
+.playerWrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: black;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.mockPlayer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blurredBg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.playerControls {
+  position: absolute;
+  color: white;
+  z-index: 10;
+}
+
+.playIcon {
+  font-size: 64px;
+  background: rgba(var(--accent-rgb), 0.8);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.playIcon:hover {
+  transform: scale(1.1);
+  background: var(--accent);
+}
+
+.videoInfo {
+  margin-top: 20px;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.actionRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.leftActions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.channelInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.authorRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.verifiedIcon {
+  color: var(--accent);
+}
+
+.avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarVerifiedBadge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  background: white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  z-index: 2;
+  border: 1px solid var(--accent);
+}
+
+.author {
+  font-size: 1rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.authorLink, .avatarLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.authorLink:hover .author {
+  color: var(--accent);
+}
+
+.avatarLink:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s;
+}
+
+.subs {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.subscribeBtn {
+  background: white;
+  color: black;
+  padding: 10px 24px;
+  border-radius: 99px;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subscribeBtn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.following {
+  background: rgba(34, 197, 94, 0.1) !important;
+  color: #22c55e !important;
+  border: 1px solid rgba(34, 197, 94, 0.3) !important;
+}
+
+.rightActions {
+  display: flex;
+  gap: 8px;
+}
+
+.actionBtn {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.actionBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.liked {
+  color: #ff4d00 !important;
+  border-color: rgba(255, 77, 0, 0.3) !important;
+  background: rgba(255, 77, 0, 0.1) !important;
+}
+
+.liked span {
+  color: #ff4d00 !important;
+}
+
+.deleteBtn:hover {
+  background: rgba(255, 77, 77, 0.1) !important;
+}
+
+.descriptionBox {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.secondaryContent {
+  width: 400px;
+}
+
+.sideTitle {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.sideGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 1200px) {
+  .mainContent {
+    flex-direction: column;
+    padding: 16px;
+  }
+  
+  .secondaryContent {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .mainContent {
+    padding: 12px;
+  }
+
+  .title {
+    font-size: 1.25rem;
+  }
+
+  .actionRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .leftActions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .rightActions {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .actionBtn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+.mainVideo {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+.externalBadge {
+  background: rgba(var(--accent-rgb), 0.15);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.gridContainer {
+  width: 100%;
+  margin-top: 40px;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 32px;
+}
+
+.gridTitle {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.recommendationGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 32px 20px;
+}
+
+@media (max-width: 640px) {
+  .recommendationGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.premiumLock {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(15, 15, 15, 0.95), rgba(5, 5, 5, 1));
+  text-align: center;
+  padding: 40px;
+  z-index: 50;
+}
+
+.lockIcon {
+  font-size: 64px;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 0 20px rgba(var(--accent-rgb), 0.5));
+}
+
+.premiumLock h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  background: linear-gradient(to right, #fff, #949494);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.premiumLock p {
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  font-size: 1.1rem;
+}

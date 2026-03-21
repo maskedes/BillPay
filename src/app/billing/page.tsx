@@ -1,0 +1,255 @@
+"use client";
+
+import React, { useEffect, useState } from 'react';
+import { supabase } from '@/lib/supabase';
+import Navbar from '@/components/layout/Navbar';
+import Sidebar from '@/components/layout/Sidebar';
+import { CreditCard, Plus, ShieldCheck, History } from 'lucide-react';
+import styles from './Billing.module.css';
+
+
+export default function BillingPage() {
+  const [subscribing, setSubscribing] = useState(false);
+  const [statusMsg, setStatusMsg] = useState('');
+  const [isPremium, setIsPremium] = useState(false);
+  const [transactions, setTransactions] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const [plans, setPlans] = useState([
+    { name: 'Basic', price: 'Free', current: true },
+    { name: 'Premium', price: '19,000 UGX ($5.00)', current: false },
+    { name: 'Creator Pro', price: '95,000 UGX ($24.99)', current: false }
+  ]);
+
+  useEffect(() => {
+    fetchProfile();
+    fetchTransactions();
+
+    // Realtime listener for subscription updates
+    const setupRealtime = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const channel = supabase
+        .channel('billing_updates')
+        .on(
+          'postgres_changes',
+          { event: 'INSERT', schema: 'public', table: 'payment_transactions', filter: `user_id=eq.${user.id}` },
+          () => {
+            fetchTransactions();
+          }
+        )
+        .on(
+          'postgres_changes',
+          { event: 'UPDATE', schema: 'public', table: 'profiles', filter: `id=eq.${user.id}` },
+          (payload) => {
+            if (payload.new.is_premium) {
+              setIsPremium(true);
+              setPlans(prev => prev.map(p => ({ ...p, current: p.name === 'Premium' })));
+              setStatusMsg('Payment Confirmed! Premium Plan is now active.');
+              setTimeout(() => setStatusMsg(''), 10000);
+            }
+          }
+        )
+        .subscribe();
+
+      return () => {
+        supabase.removeChannel(channel);
+      };
+    };
+
+    const cleanup = setupRealtime();
+    return () => {
+      cleanup.then(fn => fn && fn());
+    };
+  }, []);
+
+  const fetchProfile = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
+    const { data } = await supabase
+      .from('profiles')
+      .select('country_code, country_name, is_premium')
+      .eq('id', user.id)
+      .single();
+
+    if (data) {
+      setIsPremium(data.is_premium || false);
+      if (data.is_premium) {
+        setPlans(prev => prev.map(p => ({ ...p, current: p.name === 'Premium' })));
+      }
+    }
+  };
+
+  const fetchTransactions = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
+    const { data } = await supabase
+      .from('payment_transactions')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false });
+
+    if (data) {
+      setTransactions(data);
+    }
+    setLoading(false);
+  };
+
+  const handleSubscribe = async () => {
+    setSubscribing(true);
+    setStatusMsg('');
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      setStatusMsg('Please sign in first');
+      setSubscribing(false);
+      return;
+    }
+
+    try {
+      // Amount is 19000 UGX (~$5.00) for Pesapal
+      const { data, error } = await supabase.functions.invoke('create-pesapal-payment', {
+        body: { 
+          amount: 19000, 
+          description: "Premium Subscription - 1 Month",
+          type: "subscription"
+        }
+      });
+
+      if (error) throw error;
+      if (data?.redirectUrl) {
+        setStatusMsg('Redirecting to Pesapal Payment Gateway...');
+        window.location.href = data.redirectUrl;
+      } else {
+        throw new Error('No redirect URL received');
+      }
+    } catch (err: any) {
+      console.error("Payment Error:", err);
+      setStatusMsg('Payment failed to start: ' + (err.message || 'Unknown error'));
+      setSubscribing(false);
+    }
+  };
+
+
+  return (
+    <div className={styles.wrapper}>
+      <Navbar />
+      <div className={styles.main}>
+        <Sidebar aria-label="Main Sidebar" />
+        <div className={styles.container}>
+          <div className={styles.header}>
+            <h1>Billing & Payments</h1>
+            <p>Manage your subscriptions and payment methods.</p>
+            {statusMsg && (
+              <div className={`${styles.statusBanner} ${statusMsg.includes('Success') ? styles.bannerSuccess : styles.bannerError}`}>
+                {statusMsg}
+              </div>
+            )}
+          </div>
+
+          <div className={styles.grid}>
+            {/* Current Plan */}
+            <div className={styles.card}>
+              <div className={styles.cardHeader}>
+                <ShieldCheck size={24} className={styles.icon} />
+                <h2>Current Plan</h2>
+              </div>
+              <div className={styles.planInfo}>
+                <div className={styles.planName}>
+                  {plans.find(p => p.current)?.name}
+                </div>
+                <div className={styles.planPrice}>
+                  {plans.find(p => p.current)?.price}
+                </div>
+              </div>
+              <button
+                className={styles.upgradeBtn}
+                onClick={handleSubscribe}
+                disabled={subscribing || isPremium}
+              >
+                {isPremium ? 'Currently Active' : subscribing ? 'Processing...' : 'Subscribe - $5.00/mo'}
+              </button>
+
+            </div>
+
+            {/* Payment Method / Card Selection */}
+            <div className={`${styles.card} ${styles.paymentCardSection}`}>
+              <div className={styles.cardHeader}>
+                <CreditCard size={24} className={styles.icon} />
+                <h2>Payment Card</h2>
+              </div>
+
+              <div className={styles.paymentInfo}>
+                <div className={styles.creditCard}>
+                  <div className={styles.cardGlass}></div>
+                  <div className={styles.cardChip} />
+                  <div className={styles.cardType}>VISA</div>
+                  <div className={styles.cardNumber}>•••• •••• •••• 4242</div>
+                  <div className={styles.cardBottom}>
+                    <div className={styles.cardHolder}>
+                      <span>Card Holder</span>
+                      <strong>JOHN DOE</strong>
+                    </div>
+                    <div className={styles.cardExpiry}>
+                      <span>Expires</span>
+                      <strong>12/26</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div className={styles.cardActions}>
+                  <button className={styles.primaryActionBtn} onClick={() => alert('Add/Update Card feature coming soon!')}>
+                    <Plus size={18} /> Update Card
+                  </button>
+                  <button className={styles.secondaryActionBtn}>Set as Default</button>
+                </div>
+              </div>
+            </div>
+
+            {/* Transaction History */}
+            <div className={`${styles.card} ${styles.fullWidth}`}>
+              <div className={styles.cardHeader}>
+                <History size={24} className={styles.icon} />
+                <h2>Transaction History</h2>
+              </div>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {transactions.length > 0 ? (
+                    transactions.map((tx) => (
+                      <tr key={tx.id}>
+                        <td>{new Date(tx.created_at).toLocaleDateString()}</td>
+                        <td>{tx.description || (tx.type === 'donation' ? 'Creator Donation' : 'Premium Subscription')}</td>
+                        <td>{tx.amount?.toLocaleString()} {tx.currency || 'UGX'}</td>
+                        <td>
+                          <span className={tx.status === 'succeeded' || tx.status === 'COMPLETED' ? styles.statusSuccess : tx.status === 'PENDING' ? styles.statusPending : styles.statusError}>
+                            {tx.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={4} className={styles.emptyState}>
+                        {loading ? 'Loading history...' : 'No transactions found'}
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,20 @@
+# supabase/config.toml
+
+[api]
+port = 54321
+external_url = "http://localhost:54321"
+
+[db]
+port = 54322
+shadow_port = 54320
+
+[studio]
+port = 54323
+
+[functions]
+# Settings for Edge Functions
+[functions.hello-world]
+verify_jwt = true
+
+[functions.video-finder]
+verify_jwt = false

@@ -1,0 +1,163 @@
+.wrapper {
+  min-height: 100vh;
+}
+
+.main {
+  display: flex;
+  padding-top: var(--nav-height);
+}
+
+.container {
+  flex: 1;
+  padding: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 32px;
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.titleRow h1 {
+  font-size: 2rem;
+  color: var(--text-primary);
+}
+
+.markReadBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.markReadBtn:hover {
+  background: var(--glass-border);
+  color: var(--text-primary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  transition: transform 0.2s;
+}
+
+.item:hover {
+  transform: translateX(4px);
+}
+
+.unread {
+  border-left: 4px solid var(--accent);
+  background: rgba(var(--accent-rgb), 0.05);
+}
+
+.actorAvatar {
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+
+.actorAvatar img, .placeholderAvatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.placeholderAvatar {
+  background: var(--glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.typeIconBadge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 24px;
+  height: 24px;
+  background: var(--bg-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewIcon { color: #3b82f6; }
+.likeIcon { color: #ef4444; }
+.followIcon { color: #10b981; }
+.commentIcon { color: var(--accent); }
+
+.content {
+  flex: 1;
+}
+
+.content p {
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.time {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.videoThumbnail {
+  width: 80px;
+  height: 50px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.videoThumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 0;
+  color: var(--text-secondary);
+  gap: 16px;
+}
+
+.empty p {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "imports": {
+    "std/": "https://deno.land/std@0.224.0/",
+    "s3/": "npm:@aws-sdk/client-s3@3.540.0",
+    "s3-presigner/": "npm:@aws-sdk/s3-request-presigner@3.540.0",
+    "supabase": "npm:@supabase/supabase-js@2.49.1"
+  }
+}

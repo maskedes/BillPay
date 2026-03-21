@@ -1,0 +1,152 @@
+import { supabase } from './supabase';
+import { unstable_cache } from 'next/cache';
+
+export interface Video {
+  id: string;
+  user_id: string;
+  video_url: string;
+  thumbnail_url: string | null;
+  caption: string | null;
+  duration: number | null;
+  category: string | null; // Added category column support
+  type: 'video' | 'image';
+  likes_count: number;
+  comments_count: number;
+  views_count?: number;
+  is_premium?: boolean;
+  created_at: string;
+  profiles?: {
+    username: string | null;
+    avatar_url: string | null;
+    is_verified?: boolean;
+  };
+}
+
+export type SortOption = 'newest' | 'oldest' | 'longest' | 'shortest';
+
+export const getVideos = unstable_cache(
+  async (
+    sortBy: SortOption = 'newest', 
+    category?: string, 
+    search?: string,
+    limit: number = 48,
+    page: number = 0
+  ) => {
+    let query = supabase
+      .from('videos')
+      .select(`
+        *,
+        profiles:user_id (
+          username,
+          avatar_url,
+          is_verified
+        )
+      `, { count: 'exact' });
+
+    if (category) {
+      query = query.eq('category', category);
+    }
+
+    if (search && search.trim().length > 0) {
+      // Basic text search using ILIKE for title/caption/category
+      query = query.or(`caption.ilike.%${search}%,category.ilike.%${search}%`);
+    }
+
+    if (sortBy === 'newest') {
+      query = query.order('created_at', { ascending: false });
+    } else if (sortBy === 'oldest') {
+      query = query.order('created_at', { ascending: true });
+    } else if (sortBy === 'longest') {
+      query = query.order('duration', { ascending: false });
+    } else if (sortBy === 'shortest') {
+      query = query.order('duration', { ascending: true });
+    }
+
+    // Add pagination
+    const from = page * limit;
+    const to = from + limit - 1;
+    query = query.range(from, to);
+
+    const { data, error, count } = await query;
+
+    if (error) {
+      console.error('Error fetching videos:', error);
+      return { videos: [], count: 0 };
+    }
+
+    return { 
+      videos: (data as Video[]) || [], 
+      count: count || 0 
+    };
+  },
+  ['videos-grid'],
+  { revalidate: 60, tags: ['videos'] }
+);
+
+
+
+
+export async function getVideoById(id: string) {
+  const { data, error } = await supabase
+    .from('videos')
+    .select(`
+      *,
+      profiles:user_id (
+        username,
+        avatar_url,
+        is_verified
+      )
+    `)
+    .eq('id', id)
+    .single();
+
+  if (error) {
+    console.error('Error fetching video:', error);
+    return null;
+  }
+
+  return data as Video;
+}
+
+export async function getLikedVideos(userId: string) {
+  const { data, error } = await supabase
+    .from('likes')
+    .select(`
+      video:video_id (
+        *,
+        profiles:user_id (
+          username,
+          avatar_url,
+          is_verified
+        )
+      )
+    `)
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Error fetching liked videos:', error);
+    return [];
+  }
+
+  // @ts-ignore
+  return data.map(item => item.video) as Video[];
+}
+
+export async function getVideosByUsername(username: string) {
+  const { data, error } = await supabase
+    .from('videos')
+    .select(`
+      *,
+      profiles!inner(username, avatar_url, is_verified)
+    `)
+    .eq('profiles.username', username)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Error fetching creator videos:', error);
+    return [];
+  }
+
+  return data as Video[];
+}

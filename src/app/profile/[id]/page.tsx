@@ -1,0 +1,149 @@
+import Navbar from '@/components/layout/Navbar';
+import Sidebar from '@/components/layout/Sidebar';
+import VideoCard from '@/components/video/VideoCard';
+import { supabase } from '@/lib/supabase';
+import { getLikedVideos } from '@/lib/videoService';
+import { CheckCircle2, Users, Play, Heart } from 'lucide-react';
+import Link from 'next/link';
+import styles from './Profile.module.css';
+
+async function getProfile(id: string) {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', id)
+    .single();
+    
+  if (error) return null;
+  return data;
+}
+
+async function getProfileVideos(id: string) {
+  const { data, error } = await supabase
+    .from('videos')
+    .select('*')
+    .eq('user_id', id)
+    .order('created_at', { ascending: false });
+    
+  if (error) return [];
+  return data;
+}
+
+export default async function ProfilePage({ 
+  params,
+  searchParams
+}: { 
+  params: { id: string },
+  searchParams: { tab?: string }
+}) {
+  const profile = await getProfile(params.id);
+  const currentTab = searchParams.tab || 'videos';
+  
+  let videos = [];
+  if (currentTab === 'liked') {
+    videos = await getLikedVideos(params.id);
+  } else {
+    videos = await getProfileVideos(params.id);
+  }
+
+  const { data: { user: authUser } } = await supabase.auth.getUser();
+  const isOwnProfile = authUser?.id === params.id;
+
+  if (!profile) {
+    return (
+      <div className={styles.wrapper}>
+        <Navbar />
+        <div className={styles.container}>
+          <h1>Profile not found</h1>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.wrapper}>
+      <Navbar />
+      <div className={styles.mainContent}>
+        <Sidebar />
+        <div className={styles.container}>
+          <div className={styles.header}>
+            <div className={styles.banner}>
+              <div className={styles.avatarLarge}>
+                {profile.avatar_url ? (
+                   <img src={profile.avatar_url} alt={profile.username} />
+                ) : (
+                   profile.username?.charAt(0) || '?'
+                )}
+              </div>
+            </div>
+            
+            <div className={styles.profileInfo}>
+              <div className={styles.nameRow}>
+                <h1>{profile.username || 'Anonymous Creator'}</h1>
+                {profile.is_verified && <CheckCircle2 size={24} className={styles.verified} />}
+                {!isOwnProfile && <button className="premium-btn">FOLLOW</button>}
+                {isOwnProfile && <button className={styles.editBtn}>EDIT PROFILE</button>}
+              </div>
+              
+              <div className={styles.statsRow}>
+                <div className={styles.statChip}>
+                  <Users size={18} />
+                  <span>{profile.follower_count || 0} Followers</span>
+                </div>
+                <div className={styles.statChip}>
+                  <Play size={18} />
+                  <span>{videos.length} {currentTab === 'liked' ? 'Likes' : 'Videos'}</span>
+                </div>
+                <div className={styles.statChip}>
+                  <Heart size={18} />
+                  <span>{profile.following_count || 0} Following</span>
+                </div>
+              </div>
+              
+              <div className={styles.bio}>
+                <p>{profile.bio || "This creator hasn't added a bio yet."}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.tabs}>
+            <Link 
+              href={`/profile/${params.id}`} 
+              className={currentTab === 'videos' ? styles.tabActive : styles.tab}
+            >
+              Videos
+            </Link>
+            <Link 
+              href={`/profile/${params.id}?tab=liked`} 
+              className={currentTab === 'liked' ? styles.tabActive : styles.tab}
+            >
+              Liked Clips
+            </Link>
+          </div>
+
+          <div className={styles.videoGrid}>
+            {videos.map((video) => (
+              <VideoCard 
+                key={video.id}
+                id={video.id}
+                thumbnail={video.thumbnail_url || 'https://images.unsplash.com/photo-1614850523296-e8c041de24c6?q=80&w=1000&auto=format&fit=crop'}
+                duration="00:00"
+                title={video.caption || 'Untitled Content'}
+                author={video.profiles?.username || 'Anonymous'}
+                views={`${video.likes_count}`}
+                postedAt={new Date(video.created_at).toLocaleDateString()}
+                verified={video.profiles?.is_verified || false}
+              />
+            ))}
+            
+            {videos.length === 0 && (
+              <div className={styles.emptyState}>
+                <p>No {currentTab === 'liked' ? 'liked clips' : 'videos'} found.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
