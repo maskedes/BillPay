@@ -2,13 +2,13 @@
 
 import Link from 'next/link';
 import { Search, Compass, Menu, User, Bell, Upload, LogOut, X, TrendingUp, Hash, Settings, CreditCard, Shield, Moon, Globe, Sun } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { supabase } from '@/lib/supabase';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import styles from './Navbar.module.css';
 
-export default function Navbar() {
+function NavbarContent() {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
@@ -421,5 +421,13 @@ export default function Navbar() {
         </div>
       )}
     </>
+  );
+}
+
+export default function Navbar() {
+  return (
+    <Suspense fallback={<div className={styles.navbarPlaceholder} />}>
+      <NavbarContent />
+    </Suspense>
   );
 }
