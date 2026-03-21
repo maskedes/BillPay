@@ -22,7 +22,7 @@ const formatCount = (num: number) => {
 
 export default async function VideoDetailPage({ params }: { params: { id: string } }) {
   const video = await getVideoById(params.id);
-  const relatedVideos = await getVideos();
+  const { videos: relatedVideos } = await getVideos();
   const { data: { user } } = await supabase.auth.getUser();
   const isOwner = user?.id === video?.user_id;
   

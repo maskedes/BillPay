@@ -1,6 +1,6 @@
 const PESAPAL_CONSUMER_KEY = "T/Gqoz0dgjACfRIRKaRuELc2xPiNuPQh";
 const PESAPAL_CONSUMER_SECRET = "/FTarFitG8dpxO98PY1Hhz9KI5w=";
-const PESAPAL_ENV = "sandbox"; // Change to 'live' if needed
+const PESAPAL_ENV: "sandbox" | "live" = "sandbox"; // Change to 'live' if needed
 
 const PESAPAL_BASE_URL = PESAPAL_ENV === 'live' 
   ? 'https://pay.pesapal.com/v3' 
