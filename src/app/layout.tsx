@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@/styles/globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import AgeVerification from "@/components/ui/AgeVerification";
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   title: "Lumina | Premium Video Streaming",
@@ -20,6 +21,7 @@ export default function RootLayout({
           <AgeVerification />
           <main>{children}</main>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
