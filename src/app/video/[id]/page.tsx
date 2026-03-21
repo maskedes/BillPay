@@ -66,15 +66,23 @@ export default async function VideoDetailPage({ params }: { params: { id: string
           <div className={styles.playerWrapper}>
             <div className={styles.mockPlayer}>
               {canWatch ? (
-                <video 
-                  src={video.video_url} 
-                  controls 
-                  autoPlay
-                  muted
-                  playsInline
-                  className={styles.mainVideo}
-                  poster={video.thumbnail_url || undefined}
-                />
+                video.type === 'image' ? (
+                  <img 
+                    src={video.video_url} 
+                    alt={video.caption || 'Image'} 
+                    className={styles.mainImage}
+                  />
+                ) : (
+                  <video 
+                    src={video.video_url} 
+                    controls 
+                    autoPlay
+                    muted
+                    playsInline
+                    className={styles.mainVideo}
+                    poster={video.thumbnail_url || undefined}
+                  />
+                )
               ) : (
                 <div className={styles.premiumLock}>
                   <div className={styles.lockIcon}>💎</div>
