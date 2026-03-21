@@ -28,6 +28,11 @@ export default async function Home({
   const showExternal = !currentCategory && (!currentType || currentType === 'video');
   const externalQuery = (currentQuery && currentQuery.trim().length > 0) ? currentQuery.trim() : 'trending';
 
+  const categories = [
+    'Hardcore', 'Amateur', 'Anal', 'POV', 'Creampie', 'Group Sex', 'Teen', 'MILF',
+    'Blowjob', 'Busty', 'Big Booty', 'Ebony', 'Interracial', 'Latina', 'Mature', 'Trans', 'VR'
+  ];
+
   const totalPages = Math.ceil((totalCount || 0) / limit);
 
   const sortOptions: { label: string; value: SortOption }[] = [
@@ -55,10 +60,28 @@ export default async function Home({
               {currentCategory ? `${currentCategory} Selection` : 'Trending'}
             </h1>
             
+            <div className={styles.categoriesBar}>
+              <Link 
+                href="/" 
+                className={`${styles.categoryPill} ${!currentCategory ? styles.categoryActive : ''}`}
+              >
+                All
+              </Link>
+              {categories.map(cat => (
+                <Link 
+                  key={cat}
+                  href={`/?category=${encodeURIComponent(cat)}`}
+                  className={`${styles.categoryPill} ${currentCategory === cat ? styles.categoryActive : ''}`}
+                >
+                  {cat}
+                </Link>
+              ))}
+            </div>
+
             <div className={styles.filtersWrapper}>
               <div className={styles.filters}>
-                <Link href="/" className={!searchParams.sortBy && !searchParams.category ? styles.active : ''}>
-                  All
+                <Link href="/" className={!searchParams.sortBy && !searchParams.category && !searchParams.type ? styles.active : ''}>
+                  Explore
                 </Link>
                 <Link href="/?type=video" className={searchParams.type === 'video' ? styles.active : ''}>
                   Videos
