@@ -11,7 +11,7 @@ export default async function ExternalVideoPage({
   searchParams: { url: string; title: string; thumb: string } 
 }) {
   const { url, title, thumb } = searchParams;
-  const relatedVideos = await getVideos();
+  const { videos: relatedVideos } = await getVideos();
   const isEmbed = url.includes('embed') || url.includes('player');
 
   return (
