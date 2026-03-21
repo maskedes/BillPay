@@ -245,13 +245,6 @@ export default function Navbar() {
               onClick={() => setShowUserMenu(!showUserMenu)}
             >
               <div className={styles.profileWrapper}>
-                {countryCode && (
-                  <img 
-                    src={getFlagUrl(countryCode)} 
-                    alt={countryCode}
-                    className={styles.flagImg}
-                  />
-                )}
                 <User size={20} />
               </div>
             </button>
