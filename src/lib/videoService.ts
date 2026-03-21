@@ -130,7 +130,7 @@ export async function getLikedVideos(userId: string) {
   }
 
   // @ts-ignore
-  return data.map(item => item.video) as Video[];
+  return (data || []).map(item => (item as any).video) as Video[];
 }
 
 export async function getVideosByUsername(username: string) {

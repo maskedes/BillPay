@@ -7,6 +7,8 @@ import { CheckCircle2, Users, Play, Heart } from 'lucide-react';
 import Link from 'next/link';
 import styles from './Profile.module.css';
 
+export const dynamic = 'force-dynamic';
+
 async function getProfile(id: string) {
   const { data, error } = await supabase
     .from('profiles')
@@ -26,7 +28,7 @@ async function getProfileVideos(id: string) {
     .order('created_at', { ascending: false });
     
   if (error) return [];
-  return data;
+  return data || [];
 }
 
 export default async function ProfilePage({ 
