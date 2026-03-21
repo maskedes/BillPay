@@ -10,7 +10,7 @@ interface ActionButtonsProps {
   creatorId: string;
   initialLikes: number;
   isOwner: boolean;
-  onDelete?: () => void;
+  onDelete?: () => void | Promise<void>;
 }
 
 export default function ActionButtons({ videoId, creatorId, initialLikes, isOwner, onDelete }: ActionButtonsProps) {

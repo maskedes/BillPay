@@ -24,7 +24,7 @@ export default function AgeVerification() {
     <div className={styles.overlay}>
       <div className={styles.modal}>
         <div className={styles.brand}>
-          E-porns<span>.</span>
+          Lumina<span>.</span>
         </div>
         <h1>Age Verification Required</h1>
         <p>

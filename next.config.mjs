@@ -9,6 +9,7 @@ const nextConfig = {
       'api.dicebear.com'
     ],
   },
+  reactStrictMode: true,
 };
 
 export default nextConfig;

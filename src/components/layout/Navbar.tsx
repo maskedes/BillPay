@@ -185,7 +185,7 @@ export default function Navbar() {
             <Menu size={24} />
           </button>
           <Link href="/" className={styles.logo}>
-            E-porns
+            Lumina
           </Link>
         </div>
 
@@ -204,11 +204,11 @@ export default function Navbar() {
         </div>
 
         <div className={styles.right}>
-          <a href="http://localhost:5173" target="_blank" rel="noopener noreferrer">
+          <Link href="/upload">
             <button className={styles.iconBtn} aria-label="Go to Creator Studio">
               <Upload size={20} />
             </button>
-          </a>
+          </Link>
           
           <div className={styles.popoverWrapper}>
             <button 
@@ -295,7 +295,7 @@ export default function Navbar() {
           <div className={styles.drawer} onClick={(e) => e.stopPropagation()}>
             <div className={styles.drawerHeader}>
               <Link href="/" className={styles.logo} onClick={() => setShowDrawer(false)}>
-                E-porns
+                Lumina
               </Link>
               <button 
                 className={styles.closeBtn} 

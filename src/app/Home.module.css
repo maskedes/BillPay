@@ -41,21 +41,30 @@
   gap: 12px;
 }
 
-.filters button {
+.filters a {
   background: var(--bg-secondary);
   border: 1px solid var(--glass-border);
-  padding: 8px 16px;
+  padding: 8px 20px;
   border-radius: 99px;
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  display: inline-block;
 }
 
-.filters button.active {
+.filters a:hover {
+  background: var(--glass-bg);
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.filters a.active {
   background: white;
   color: black;
   border-color: white;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
 }
 
 .sortSection {

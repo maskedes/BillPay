@@ -6,13 +6,13 @@ import VideoCard from './VideoCard';
 import { Video } from '@/lib/videoService';
 
 interface RealtimeVideoGridProps {
-  initialVideos: any[];
+  initialVideos: Video[];
   currentCategory?: string;
   currentType?: 'video' | 'image' | 'account';
 }
 
 export default function RealtimeVideoGrid({ initialVideos, currentCategory, currentType }: RealtimeVideoGridProps) {
-  const [videos, setVideos] = useState<any[]>(initialVideos);
+  const [videos, setVideos] = useState<Video[]>(initialVideos);
 
   useEffect(() => {
     // Sync when initialVideos change from server
@@ -33,7 +33,7 @@ export default function RealtimeVideoGrid({ initialVideos, currentCategory, curr
           console.log('Realtime update:', payload);
           
           if (payload.eventType === 'INSERT') {
-            const newVideo = payload.new;
+            const newVideo = payload.new as Video;
             // Check if it matches current category AND type filter
             const categoryMatch = !currentCategory || newVideo.category === currentCategory;
             const typeMatch = !currentType || newVideo.type === currentType;
@@ -44,8 +44,9 @@ export default function RealtimeVideoGrid({ initialVideos, currentCategory, curr
           } else if (payload.eventType === 'DELETE') {
             setVideos((prev) => prev.filter((v) => v.id !== payload.old.id));
           } else if (payload.eventType === 'UPDATE') {
+            const updatedVideo = payload.new as Video;
             setVideos((prev) =>
-              prev.map((v) => (v.id === payload.new.id ? { ...v, ...payload.new } : v))
+              prev.map((v) => (v.id === updatedVideo.id ? { ...v, ...updatedVideo } : v))
             );
           }
         }
