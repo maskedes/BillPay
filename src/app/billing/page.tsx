@@ -106,15 +106,16 @@ function BillingPageContent() {
     setSubscribing(true);
     setStatusMsg('');
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      setStatusMsg('Please sign in first');
+    const { data: { session } } = await supabase.auth.getSession();
+    
+    if (!user || !session?.access_token) {
+      setStatusMsg("You must be signed in to subscribe.");
       setSubscribing(false);
       return;
     }
 
     try {
       // Amount is 19000 UGX (~$5.00) for Pesapal
-      const { data: { session } } = await supabase.auth.getSession();
       const { data, error } = await supabase.functions.invoke('create-pesapal-payment', {
         headers: {
           Authorization: `Bearer ${session?.access_token}`,
@@ -266,18 +267,24 @@ function BillingPageContent() {
                 </thead>
                 <tbody>
                   {transactions.length > 0 ? (
-                    transactions.map((tx) => (
-                      <tr key={tx.id}>
-                        <td>{new Date(tx.created_at).toLocaleDateString()}</td>
-                        <td>{tx.description || (tx.type === 'donation' ? 'Creator Donation' : 'Premium Subscription')}</td>
-                        <td>{tx.amount?.toLocaleString()} {tx.currency || 'UGX'}</td>
-                        <td>
-                          <span className={tx.status === 'succeeded' || tx.status === 'COMPLETED' ? styles.statusSuccess : tx.status === 'PENDING' ? styles.statusPending : styles.statusError}>
-                            {tx.status}
-                          </span>
-                        </td>
-                      </tr>
-                    ))
+                    transactions.map((tx) => {
+                      const normalizedStatus = tx.status?.toUpperCase();
+                      const statusClass = normalizedStatus === 'COMPLETED' || normalizedStatus === 'SUCCEEDED' ? styles.statusSuccess
+                                        : normalizedStatus === 'PENDING' ? styles.statusPending
+                                        : styles.statusError;
+                      return (
+                        <tr key={tx.id}>
+                          <td>{new Date(tx.created_at).toLocaleDateString()}</td>
+                          <td>{tx.description || (tx.type === 'donation' ? 'Creator Donation' : 'Premium Subscription')}</td>
+                          <td>{tx.amount?.toLocaleString()} {tx.currency || 'UGX'}</td>
+                          <td>
+                            <span className={statusClass}>
+                              {tx.status}
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })
                   ) : (
                     <tr>
                       <td colSpan={4} className={styles.emptyState}>
