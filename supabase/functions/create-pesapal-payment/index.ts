@@ -11,6 +11,35 @@ const PESAPAL_BASE_URL = PESAPAL_ENV === 'live'
   ? 'https://pay.pesapal.com/v3' 
   : 'https://cybqa.pesapal.com/pesapalv3'
 
+// In-memory cache for Deno isolates (survives warm starts)
+let cachedToken: string | null = null;
+let tokenExpiry = 0;
+
+async function getPesapalToken() {
+  if (cachedToken && Date.now() < tokenExpiry) {
+    console.log("Using cached Pesapal token");
+    return cachedToken;
+  }
+
+  console.log("Fetching new Pesapal token");
+  const authRes = await fetch(`${PESAPAL_BASE_URL}/api/Auth/RequestToken`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      consumer_key: PESAPAL_CONSUMER_KEY,
+      consumer_secret: PESAPAL_CONSUMER_SECRET
+    })
+  });
+
+  const authData = await authRes.json();
+  if (!authData.token) throw new Error('Failed to get Pesapal token');
+
+  cachedToken = authData.token;
+  // Tokens are usually valid for 1 hour, we buffer to 55 minutes
+  tokenExpiry = Date.now() + (55 * 60 * 1000); 
+  return cachedToken;
+}
+
 if (!PESAPAL_CONSUMER_KEY || !PESAPAL_CONSUMER_SECRET || !PESAPAL_IPN_ID) {
   console.error("CRITICAL: Pesapal secrets are missing!", {
     hasKey: !!PESAPAL_CONSUMER_KEY,
@@ -42,24 +71,17 @@ serve(async (req) => {
     const body = await req.json()
     const { amount, description, type, metadata } = body
 
-    if (!amount) throw new Error('Amount is required')
+    const PRICING: Record<string, number> = {
+      'subscription': 19000, // Fixed price: 19,000 UGX (~$5)
+      // For donations, we still accept the client amount, but we can add min/max limits here if needed
+      'donation': amount 
+    }
+
+    const finalAmount = PRICING[type]
+    if (!finalAmount || finalAmount <= 0) throw new Error('Invalid payment amount or type')
 
     // 1. Get Pesapal Auth Token
-    const authRes = await fetch(`${PESAPAL_BASE_URL}/api/Auth/RequestToken`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        consumer_key: PESAPAL_CONSUMER_KEY,
-        consumer_secret: PESAPAL_CONSUMER_SECRET
-      })
-    })
-
-    const authData = await authRes.json()
-    if (!authData.token) {
-      console.error("Auth Failed:", authData)
-      throw new Error(`Pesapal Auth Failed: ${authData.error?.code || 'Invalid Credentials'}`)
-    }
-    const token = authData.token
+    const token = await getPesapalToken();
 
     // 2. Auto-Register IPN if not provided
     let notificationId = Deno.env.get('PESAPAL_NOTIFICATION_ID')
@@ -110,7 +132,7 @@ serve(async (req) => {
     const orderRequest = {
       id: merchantReference,
       currency: "UGX", 
-      amount: amount,
+      amount: finalAmount,
       description: description || "Premium Subscription",
       callback_url: appCallbackUrl,
       notification_id: notificationId,
@@ -157,7 +179,7 @@ serve(async (req) => {
         user_id: user.id,
         order_tracking_id: orderData.order_tracking_id,
         merchant_reference: merchantReference,
-        amount: amount,
+        amount: finalAmount,
         currency: 'UGX', // Consistent with order
         description: description,
         status: 'PENDING',

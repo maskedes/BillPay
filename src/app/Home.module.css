@@ -14,10 +14,12 @@
   padding: 24px;
   margin-left: var(--sidebar-width);
   transition: all 0.3s ease;
+  max-width: 1800px;
+  margin-inline: auto;
 }
 
 .sectionHeader {
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 .sectionHeader h1 {
@@ -38,30 +40,31 @@
 
 .categoriesBar {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
-  padding: 12px 0;
-  margin-bottom: 24px;
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  padding: 8px 0;
+  margin-bottom: 20px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
 }
 
 .categoriesBar::-webkit-scrollbar {
-  display: none; /* Hide scrollbar for Chrome, Safari and Opera */
+  display: none;
 }
 
 .categoryPill {
   white-space: nowrap;
-  background: var(--bg-secondary);
-  border: 1px solid var(--glass-border);
-  padding: 6px 16px;
-  border-radius: 99px;
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #222;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: #ccc;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.1s;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .categoryPill:hover {
@@ -81,6 +84,17 @@
 .filters {
   display: flex;
   gap: 12px;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  padding: 4px 0;
+  width: 100%;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
 }
 
 .filters a {
@@ -94,6 +108,7 @@
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
   display: inline-block;
+  white-space: nowrap;
 }
 
 .filters a:hover {
@@ -120,6 +135,16 @@
 .sortButtons {
   display: flex;
   gap: 8px;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  padding: 4px 0;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+}
+
+.sortButtons::-webkit-scrollbar {
+  display: none;
 }
 
 .sortBtn {
@@ -131,6 +156,7 @@
   font-size: 0.85rem;
   font-weight: 600;
   transition: all 0.2s;
+  white-space: nowrap;
 }
 
 .sortBtn:hover {
@@ -145,8 +171,8 @@
 
 .videoGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 32px 16px;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(160px, 20vw, 280px), 1fr));
+  gap: clamp(10px, 2vw, 20px);
 }
 
 .separator {
@@ -175,6 +201,7 @@
   border: 1px dashed var(--glass-border);
 }
 
+/* Specific Device Overrides */
 @media (max-width: 1024px) {
   .container {
     margin-left: 0;
@@ -186,24 +213,47 @@
   .filtersWrapper {
     flex-direction: column;
     align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .sortSection {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .sortButtons {
+    width: 100%;
   }
 }
 
 @media (max-width: 640px) {
-  .videoGrid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  
   .container {
-    padding: 12px;
+    padding: 16px;
   }
 
   .sectionHeader h1 {
     font-size: 1.5rem;
   }
+
+  .categoriesBar {
+    margin: 0 -16px 16px -16px;
+    padding: 8px 16px;
+  }
+  
+  .filters, .sortButtons {
+    margin-right: -16px;
+    padding-right: 16px;
+  }
 }
 
+@media (max-width: 375px) {
+  .container {
+    padding: 10px;
+  }
+}
+
+/* Content Pagination */
 .pagination {
   display: flex;
   justify-content: center;
@@ -252,4 +302,3 @@
   display: flex;
   gap: 8px;
 }
-

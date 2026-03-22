@@ -53,25 +53,49 @@ serve(async (req) => {
 
       if (fetchError || !transaction) {
         console.error('Transaction not found for reference:', merchantReference, fetchError)
-        return new Response('Transaction not found', { status: 200 })
+        // Return 500 so Dodo retries (record might not be created yet)
+        return new Response('Transaction not found', { status: 500 })
       }
 
-      // Only update if not already completed
-      if (transaction.status !== 'COMPLETED') {
-        const { error: updateError } = await supabaseAdmin
-          .from('payment_transactions')
-          .update({
-            status: 'COMPLETED',
-            order_tracking_id: dodoPaymentId,
-            raw_response: paymentData,
-            updated_at: new Date().toISOString()
-          })
-          .eq('id', transaction.id)
+      // SECURITY: Verify internal amount and gateway amount for subscriptions
+      const PREMIUM_PLAN_PRICE = 19000;
+      const gatewayAmount = paymentData.total_amount; // Dodo's actual paid amount
 
-        if (updateError) {
-          console.error('Error updating transaction:', updateError)
-          throw updateError
+      if (transaction.type !== 'donation') {
+         // Check 1: Internal record must match premium price
+         if (transaction.amount !== PREMIUM_PLAN_PRICE) {
+            console.error(`SECURITY: Internal amount mismatch for ${merchantReference}. Expected: ${PREMIUM_PLAN_PRICE}, DB: ${transaction.amount}`);
+            return new Response('Invalid Internal Amount', { status: 400 })
+         }
+         // Check 2: Actual paid amount must match premium price
+         if (gatewayAmount !== PREMIUM_PLAN_PRICE) {
+            console.error(`SECURITY: Gateway paid amount mismatch for ${merchantReference}. Expected: ${PREMIUM_PLAN_PRICE}, Provider: ${gatewayAmount}`);
+            return new Response('Provider Payment Amount Mismatch', { status: 400 })
+         }
+      }
+
+      // 3. Update Database with Atomic Guard
+      const { data: updatedTx, error: updateError } = await supabaseAdmin
+        .from('payment_transactions')
+        .update({
+          status: 'COMPLETED',
+          order_tracking_id: dodoPaymentId,
+          raw_response: paymentData,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', transaction.id)
+        .neq('status', 'COMPLETED') // ATOMIC GUARD
+        .select()
+        .single()
+
+      if (updateError) {
+        if (updateError.code === 'PGRST116') {
+          console.log(`Transaction ${merchantReference} already processed. Skipping.`);
+          return new Response('Already processed', { status: 200 });
         }
+        console.error('Error updating transaction:', updateError)
+        throw updateError
+      }
 
         // 4. Handle based on Type
         if (transaction.type === 'donation') {
@@ -116,10 +140,16 @@ serve(async (req) => {
 
         } else {
           // Default to premium upgrade if it's not a donation
-          console.log(`Upgrading user ${transaction.user_id} to premium`)
+          const expiryDate = new Date();
+          expiryDate.setDate(expiryDate.getDate() + 30); // 30-day subscription
+
+          console.log(`Upgrading user ${transaction.user_id} to premium until ${expiryDate.toISOString()}`)
           await supabaseAdmin
             .from('profiles')
-            .update({ is_premium: true })
+            .update({ 
+               is_premium: true,
+               premium_expires_at: expiryDate.toISOString()
+            })
             .eq('id', transaction.user_id)
 
           await supabaseAdmin.from('notifications').insert({

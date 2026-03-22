@@ -6,6 +6,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { supabase } from '@/lib/supabase';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
+import SettingsModal from '@/components/ui/SettingsModal';
 import styles from './Navbar.module.css';
 
 function NavbarContent() {
@@ -13,11 +14,21 @@ function NavbarContent() {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
   const [showProfilePanel, setShowProfilePanel] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   const [user, setUser] = useState<any>(null);
   const { theme, toggleTheme } = useTheme();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+
+  useEffect(() => {
+    if (showDrawer || showProfilePanel) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+    return () => { document.body.style.overflow = 'auto'; };
+  }, [showDrawer, showProfilePanel]);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [categorySearch, setCategorySearch] = useState('');
@@ -206,7 +217,7 @@ function NavbarContent() {
         <div className={styles.right}>
           <Link href="/upload">
             <button className={styles.iconBtn} aria-label="Go to Creator Studio">
-              <Upload size={20} />
+              <Upload size={18} />
             </button>
           </Link>
           
@@ -216,7 +227,7 @@ function NavbarContent() {
               aria-label="Notifications"
               onClick={toggleNotifications}
             >
-              <Bell size={20} />
+              <Bell size={18} />
               {unreadCount > 0 && <span className={styles.badge}>{unreadCount}</span>}
             </button>
             
@@ -245,7 +256,7 @@ function NavbarContent() {
               onClick={() => setShowUserMenu(!showUserMenu)}
             >
               <div className={styles.profileWrapper}>
-                <User size={20} />
+                <User size={18} />
               </div>
             </button>
 
@@ -285,9 +296,21 @@ function NavbarContent() {
               />
             )}
             <button className="premium-btn" onClick={() => router.push('/billing')}>GO PREMIUM</button>
+            <button 
+              className={styles.iconBtn} 
+              aria-label="Settings"
+              onClick={() => setShowSettings(true)}
+            >
+              <Settings size={18} />
+            </button>
           </div>
         </div>
       </nav>
+
+      <SettingsModal 
+        isOpen={showSettings} 
+        onClose={() => setShowSettings(false)} 
+      />
 
       {/* Side Drawer Panel */}
       {showDrawer && (
@@ -388,13 +411,31 @@ function NavbarContent() {
                 <Link href={`/profile/${user?.id}`} className={styles.viewProfileBtn} onClick={() => setShowProfilePanel(false)}>
                   View Public Profile
                 </Link>
+
+                {/* Mobile-only actions relocated from Navbar */}
+                <div className={styles.mobileOnlyActions}>
+                   <Link href="/billing" className={styles.premiumDrawerBtn} onClick={() => setShowProfilePanel(false)}>
+                      GO PREMIUM
+                   </Link>
+                   <Link href="/upload" className={styles.drawerLink} onClick={() => setShowProfilePanel(false)}>
+                      <Upload size={20} /> Upload Content
+                   </Link>
+                </div>
               </div>
 
               <div className={styles.divider} />
 
               <div className={styles.drawerSection}>
                 <h3 className={styles.drawerSubTitle}>Account</h3>
-                <Link href="/settings" className={styles.drawerLink} onClick={() => setShowProfilePanel(false)}><Settings size={20} /> Settings</Link>
+                <button 
+                  className={styles.drawerLink} 
+                  onClick={() => {
+                    setShowProfilePanel(false);
+                    setShowNotifications(true);
+                  }}
+                >
+                  <Bell size={20} /> Notifications
+                </button>
                 <Link href="/billing" className={styles.drawerLink} onClick={() => setShowProfilePanel(false)}><CreditCard size={20} /> Billing & Premium</Link>
                 <button className={styles.drawerLink}><Shield size={20} /> Privacy & Safety</button>
               </div>

@@ -12,13 +12,13 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 24px;
-  z-index: 1000;
+  z-index: 200;
 }
 
 .left {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
 }
 
 .logo {
@@ -33,8 +33,10 @@
 }
 
 .center {
-  flex: 0 1 600px;
-  margin: 0 24px;
+  margin: 0 12px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
 }
 
 .searchBar {
@@ -44,7 +46,9 @@
   display: flex;
   align-items: center;
   padding: 0 16px;
-  height: 44px;
+  height: 40px;
+  width: 100%;
+  max-width: clamp(140px, 40vw, 600px);
   transition: all 0.3s ease;
 }
 
@@ -63,20 +67,20 @@
   border: none;
   color: var(--text-primary);
   width: 100%;
-  font-size: 0.95rem;
+  font-size: clamp(13px, 1.25vw, 15px);
   outline: none;
 }
 
 .right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .premiumContainer {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .iconBtn {
@@ -246,13 +250,10 @@
 
 .drawerOverlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: rgba(0, 0, 0, 0.7);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   z-index: 2000;
   animation: fadeIn 0.3s ease;
 }
@@ -263,12 +264,28 @@
   left: 0;
   bottom: 0;
   width: 300px;
+  max-width: calc(100vw - 40px);
   background: var(--bg-primary);
   border-right: 1px solid var(--glass-border);
   box-shadow: 20px 0 50px rgba(0,0,0,0.5);
   display: flex;
   flex-direction: column;
   animation: slideRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 480px) {
+  .drawer {
+    width: 280px;
+    max-width: calc(100vw - 20px);
+  }
+  
+  .drawerContent {
+    padding: 16px;
+  }
+  
+  .drawerSection {
+    gap: 4px;
+  }
 }
 
 .drawerHeader {
@@ -427,6 +444,31 @@
   color: #ef4444 !important;
 }
 
+.mobileOnlyActions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.premiumDrawerBtn {
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  color: black;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 800;
+  text-align: center;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+@media (min-width: 769px) {
+  .mobileOnlyActions {
+    display: none;
+  }
+}
+
 .logoutText:hover {
   background: rgba(239, 68, 68, 0.1) !important;
   color: #ef4444 !important;
@@ -464,8 +506,14 @@
     display: none;
   }
   
-  .navbar {
-    padding: 0 16px;
+  .premiumContainer {
+    display: none;
+  }
+
+  /* Hide Upload, Notifications (if not critical), and Settings Gear on mobile */
+  .right > a,
+  .right > .iconBtn:not(.profileBtn) {
+    display: none;
   }
 
   .premium-btn {
@@ -474,15 +522,40 @@
 }
 
 @media (max-width: 480px) {
+  .navbar {
+    padding: 0 12px;
+    height: var(--nav-height);
+  }
+  
   .left {
-    gap: 12px;
+    gap: 8px;
   }
   
   .logo {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
+    white-space: nowrap;
   }
 
   .right {
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .iconBtn {
+    padding: 4px;
+  }
+
+  /* Compact the premium container further on tiny screens */
+  .flagImgClickable {
+    width: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo {
+    font-size: 1rem;
+  }
+  
+  .right {
+     gap: 4px;
   }
 }

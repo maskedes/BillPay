@@ -11,6 +11,9 @@
   flex: 1;
   margin-left: var(--sidebar-width);
   padding: 0 0 40px 0;
+  max-width: 1600px;
+  margin-inline: auto;
+  width: 100%;
 }
 
 .header {
@@ -19,7 +22,7 @@
 }
 
 .banner {
-  height: 240px;
+  height: clamp(160px, 25vw, 260px);
   background: linear-gradient(135deg, #1a1a1a, #050505);
   border-bottom: 1px solid var(--glass-border);
   position: relative;
@@ -27,17 +30,17 @@
 
 .avatarLarge {
   position: absolute;
-  bottom: -60px;
-  left: 40px;
-  width: 140px;
-  height: 140px;
+  bottom: clamp(-60px, -6vw, -50px);
+  left: clamp(16px, 4vw, 40px);
+  width: clamp(80px, 10vw, 140px);
+  height: clamp(80px, 10vw, 140px);
   border-radius: 50%;
   background: var(--bg-secondary);
   border: 4px solid var(--bg-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 3rem;
+  font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 800;
   overflow: hidden;
   box-shadow: 0 8px 16px rgba(0,0,0,0.5);
@@ -61,7 +64,7 @@
 }
 
 .nameRow h1 {
-  font-size: 2.2rem;
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
   letter-spacing: -0.04em;
 }
 
@@ -93,10 +96,18 @@
 
 .tabs {
   display: flex;
-  gap: 32px;
-  padding: 0 40px;
+  gap: clamp(12px, 3vw, 32px);
+  padding: 0 clamp(16px, 3vw, 40px);
   margin-bottom: 32px;
   border-bottom: 1px solid var(--glass-border);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tab, .tabActive {
@@ -105,6 +116,9 @@
   font-size: 1rem;
   color: var(--text-secondary);
   border-bottom: 2px solid transparent;
+  scroll-snap-align: start;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tabActive {
@@ -148,17 +162,9 @@
 }
 
 @media (max-width: 640px) {
-  .banner {
-    height: 180px;
-  }
+  /* Removed rigid banner overrides - now handled by fluid clamp() */
   
-  .avatarLarge {
-    width: 100px;
-    height: 100px;
-    bottom: -50px;
-    left: 20px;
-    font-size: 2rem;
-  }
+  /* Removed rigid avatar overrides - now handled by fluid clamp() */
 
   .profileInfo {
     padding: 60px 20px 0;
@@ -170,9 +176,7 @@
     gap: 8px;
   }
 
-  .nameRow h1 {
-    font-size: 1.5rem;
-  }
+  /* Removed rigid name overrides - now handled by fluid clamp() */
   
   .statsRow {
     flex-wrap: wrap;
@@ -186,8 +190,8 @@
   }
   
   .tabs {
-    padding: 0 16px;
-    gap: 16px;
-    overflow-x: auto;
+    /* Fluid gap and padding now handle this automatically */
+    margin-right: -16px;
+    margin-left: -16px;
   }
 }

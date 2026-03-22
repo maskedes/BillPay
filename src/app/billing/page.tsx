@@ -8,37 +8,52 @@ import Navbar from '@/components/layout/Navbar';
 import Sidebar from '@/components/layout/Sidebar';
 import { CreditCard, Plus, ShieldCheck, History } from 'lucide-react';
 import styles from './Billing.module.css';
+import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 
 
-export default function BillingPage() {
+function BillingPageContent() {
   const [subscribing, setSubscribing] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
   const [isPremium, setIsPremium] = useState(false);
   const [transactions, setTransactions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const searchParams = useSearchParams();
 
-  const [plans, setPlans] = useState([
-    { name: 'Basic', price: 'Free', current: true },
-    { name: 'Premium', price: '19,000 UGX ($5.00)', current: false },
-    { name: 'Creator Pro', price: '95,000 UGX ($24.99)', current: false }
-  ]);
+  const PLANS = [
+    { name: 'Basic', price: 'Free' },
+    { name: 'Premium', price: '19,000 UGX ($5.00)' },
+    { name: 'Creator Pro', price: '95,000 UGX ($24.99)' }
+  ];
+
+  const currentPlan = isPremium ? 'Premium' : 'Basic';
 
   useEffect(() => {
-    fetchProfile();
-    fetchTransactions();
+    let channel: any;
 
-    // Realtime listener for subscription updates
-    const setupRealtime = async () => {
+    const init = async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
 
-      const channel = supabase
+      // Handle redirect back from Pesapal
+      if (searchParams.get('payment_returned') === 'true') {
+        setStatusMsg('Verifying your payment... This may take a few seconds.');
+        setTimeout(() => setStatusMsg(''), 15000);
+      }
+
+      await Promise.all([
+        fetchProfile(user.id),
+        fetchTransactions(user.id)
+      ]);
+
+      // Realtime listener for subscription updates
+      channel = supabase
         .channel('billing_updates')
         .on(
           'postgres_changes',
           { event: 'INSERT', schema: 'public', table: 'payment_transactions', filter: `user_id=eq.${user.id}` },
           () => {
-            fetchTransactions();
+            fetchTransactions(user.id);
           }
         )
         .on(
@@ -47,51 +62,38 @@ export default function BillingPage() {
           (payload) => {
             if (payload.new.is_premium) {
               setIsPremium(true);
-              setPlans(prev => prev.map(p => ({ ...p, current: p.name === 'Premium' })));
               setStatusMsg('Payment Confirmed! Premium Plan is now active.');
               setTimeout(() => setStatusMsg(''), 10000);
             }
           }
         )
         .subscribe();
-
-      return () => {
-        supabase.removeChannel(channel);
-      };
     };
 
-    const cleanup = setupRealtime();
+    init();
+
     return () => {
-      cleanup.then(fn => fn && fn());
+      if (channel) supabase.removeChannel(channel);
     };
   }, []);
 
-  const fetchProfile = async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-
+  const fetchProfile = async (userId: string) => {
     const { data } = await supabase
       .from('profiles')
       .select('country_code, country_name, is_premium')
-      .eq('id', user.id)
+      .eq('id', userId)
       .single();
 
     if (data) {
       setIsPremium(data.is_premium || false);
-      if (data.is_premium) {
-        setPlans(prev => prev.map(p => ({ ...p, current: p.name === 'Premium' })));
-      }
     }
   };
 
-  const fetchTransactions = async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-
+  const fetchTransactions = async (userId: string) => {
     const { data } = await supabase
       .from('payment_transactions')
       .select('*')
-      .eq('user_id', user.id)
+      .eq('user_id', userId)
       .order('created_at', { ascending: false });
 
     if (data) {
@@ -114,7 +116,6 @@ export default function BillingPage() {
       // Amount is 19000 UGX (~$5.00) for Pesapal
       const { data, error } = await supabase.functions.invoke('create-pesapal-payment', {
         body: { 
-          amount: 19000, 
           description: "Premium Subscription - 1 Month",
           type: "subscription"
         }
@@ -135,6 +136,23 @@ export default function BillingPage() {
   };
 
 
+  if (loading && transactions.length === 0) {
+    return (
+      <div className={styles.wrapper}>
+        <Navbar />
+        <div className={styles.main}>
+          <Sidebar />
+          <div className={styles.container}>
+            <div className={styles.loadingState}>
+               <div className={styles.spinner}></div>
+               <p>Fetching your billing data...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.wrapper}>
       <Navbar />
@@ -145,7 +163,7 @@ export default function BillingPage() {
             <h1>Billing & Payments</h1>
             <p>Manage your subscriptions and payment methods.</p>
             {statusMsg && (
-              <div className={`${styles.statusBanner} ${statusMsg.includes('Success') ? styles.bannerSuccess : styles.bannerError}`}>
+              <div className={`${styles.statusBanner} ${statusMsg.toLowerCase().includes('confirmed') || statusMsg.toLowerCase().includes('success') ? styles.bannerSuccess : styles.bannerError}`}>
                 {statusMsg}
               </div>
             )}
@@ -160,10 +178,10 @@ export default function BillingPage() {
               </div>
               <div className={styles.planInfo}>
                 <div className={styles.planName}>
-                  {plans.find(p => p.current)?.name}
+                  {currentPlan}
                 </div>
                 <div className={styles.planPrice}>
-                  {plans.find(p => p.current)?.price}
+                  {PLANS.find(p => p.name === currentPlan)?.price}
                 </div>
               </div>
               <button
@@ -210,11 +228,28 @@ export default function BillingPage() {
               </div>
             </div>
 
-            {/* Transaction History */}
             <div className={`${styles.card} ${styles.fullWidth}`}>
               <div className={styles.cardHeader}>
-                <History size={24} className={styles.icon} />
-                <h2>Transaction History</h2>
+                <div className={styles.headerLeft}>
+                  <History size={24} className={styles.icon} />
+                  <h2>Transaction History</h2>
+                </div>
+                <button 
+                  className={styles.refreshBtn}
+                  onClick={async () => {
+                    const { data: { user } } = await supabase.auth.getUser();
+                    if (user) {
+                      setLoading(true);
+                      await Promise.all([fetchProfile(user.id), fetchTransactions(user.id)]);
+                      setLoading(false);
+                      setStatusMsg('Status refreshed successfully.');
+                      setTimeout(() => setStatusMsg(''), 3000);
+                    }
+                  }}
+                  disabled={loading}
+                >
+                  {loading ? 'Refreshing...' : 'Refresh Status'}
+                </button>
               </div>
               <table className={styles.table}>
                 <thead>
@@ -253,5 +288,13 @@ export default function BillingPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function BillingPage() {
+  return (
+    <Suspense fallback={<div>Loading billing page...</div>}>
+      <BillingPageContent />
+    </Suspense>
   );
 }

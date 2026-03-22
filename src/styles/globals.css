@@ -12,7 +12,26 @@
   --glass-border: rgba(255, 255, 255, 0.08);
   --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
   --nav-height: 72px;
-  --sidebar-width: 240px;
+  --sidebar-width: clamp(200px, 18vw, 260px);
+  
+  /* Safe Area Insets for iPhones and modern Androids */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --sidebar-width: 72px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 60px;
+    --sidebar-width: 0px;
+  }
 }
 
 [data-theme='light'] {
@@ -31,13 +50,26 @@
   box-sizing: border-box;
 }
 
+html, body {
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  width: 100%;
+  position: relative;
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: 'Outfit', sans-serif;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
-  overflow-x: hidden;
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -60,12 +92,13 @@ button {
 .premium-btn {
   background: linear-gradient(135deg, var(--accent), #ff2400);
   color: white;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.95rem;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.8rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 4px 15px rgba(var(--accent-rgb), 0.3);
+  letter-spacing: 0.02em;
 }
 
 .premium-btn:hover {
