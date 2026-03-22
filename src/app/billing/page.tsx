@@ -114,7 +114,11 @@ function BillingPageContent() {
 
     try {
       // Amount is 19000 UGX (~$5.00) for Pesapal
+      const { data: { session } } = await supabase.auth.getSession();
       const { data, error } = await supabase.functions.invoke('create-pesapal-payment', {
+        headers: {
+          Authorization: `Bearer ${session?.access_token}`,
+        },
         body: { 
           description: "Premium Subscription - 1 Month",
           type: "subscription"

@@ -8,7 +8,11 @@ export const initiatePremiumPayment = async (amount: number = 3500) => {
       throw new Error('You must be logged in to upgrade to premium');
     }
 
+    const { data: { session } } = await supabase.auth.getSession();
     const { data, error } = await supabase.functions.invoke('create-pesapal-payment', {
+      headers: {
+        Authorization: `Bearer ${session?.access_token}`,
+      },
       body: { 
         amount: amount || 19000, 
         description: 'Lumina Studio Premium Subscription',

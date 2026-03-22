@@ -38,7 +38,11 @@ export default function DonateButton({ videoId, creatorId }: DonateButtonProps) 
       }
 
       // 1. Call Dodo Edge Function for Donation
+      const { data: { session } } = await supabase.auth.getSession();
       const { data, error } = await supabase.functions.invoke('create-dodo-payment', {
+        headers: {
+          Authorization: `Bearer ${session?.access_token}`,
+        },
         body: { 
           product_id: 'pdt_0NauzhnDOGG1oNbZcLl3V', // The user's Dodo product ID
           amount: parsedAmount, 

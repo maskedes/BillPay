@@ -14,7 +14,11 @@ export interface ExternalVideo {
 export async function fetchExternalFeeds(query: string = 'trending'): Promise<ExternalVideo[]> {
   try {
     // Now using our Native Scraper (video-finder) for all external content
+    const { data: { session } } = await supabase.auth.getSession();
     const { data, error } = await supabase.functions.invoke('video-finder', {
+      headers: {
+        Authorization: `Bearer ${session?.access_token}`,
+      },
       body: { 
         query
       }
@@ -47,7 +51,11 @@ export async function fetchExternalFeeds(query: string = 'trending'): Promise<Ex
 
 export async function crossCheckVideo(title: string): Promise<ExternalVideo[]> {
   try {
+    const { data: { session } } = await supabase.auth.getSession();
     const { data, error } = await supabase.functions.invoke('video-finder', {
+      headers: {
+         Authorization: `Bearer ${session?.access_token}`,
+      },
       body: { query: title }
     });
 
