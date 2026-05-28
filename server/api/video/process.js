@@ -16,9 +16,9 @@ const upload = multer({ dest: os.tmpdir() });
 
 // Env vars
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://qpcajgjkqdgwonazgcpu.supabase.co';
-const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const SUPABASE_SERVICE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
 // Anon key is public/publishable — safe to hardcode as fallback
-const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_A237N5hzAB3d3TDL7drpXw_8kcrl765';
+const SUPABASE_ANON_KEY = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_A237N5hzAB3d3TDL7drpXw_8kcrl765').trim();
 // Internal secret for r2-manager requests (make configurable)
 const R2_MANAGER_INTERNAL_SECRET = process.env.R2_MANAGER_INTERNAL_SECRET || 'LUMINA_INTERNAL_SYNC_SECRET_2026';
 // Network timeouts (ms)
