@@ -15,7 +15,7 @@
   ],
   "functions": {
     "api/video/process.js": {
-      "maxDuration": 600,
+      "maxDuration": 300,
       "memory": 2048
     }
   }

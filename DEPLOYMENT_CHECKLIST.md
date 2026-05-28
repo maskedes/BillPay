@@ -190,15 +190,18 @@ curl -X POST https://your-supabase-url/functions/v1/video-reprocess-trigger \
 ### Option B: Supabase pg_cron (Built-in)
 In Supabase SQL editor:
 
-```sql
--- Enable pg_cron extension (one time)
-CREATE EXTENSION IF NOT EXISTS pg_cron;
+First, create a helper function that stores your service key **securely** (replace `YOUR_ACTUAL_SERVICE_KEY` with your real key):
 
--- Create scheduled job
-SELECT cron.schedule(
-  'trigger_video_reprocessing',
-  '*/15 * * * *',  -- Every 15 minutes
-  $$
+```sql
+-- Step 1: Create a helper function to securely call the API
+CREATE OR REPLACE FUNCTION trigger_video_reprocessing()
+RETURNS TEXT
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+  result TEXT;
+BEGIN
   SELECT net.http_post(
     'https://billpay.vercel.app/api/reprocess_trigger',
     jsonb_build_object(
@@ -207,15 +210,48 @@ SELECT cron.schedule(
       'concurrency', 2
     ),
     jsonb_build_object(
-      'Authorization', 'Bearer ' || current_setting('app.supabase_service_key'),
+      'Authorization', 'Bearer YOUR_ACTUAL_SERVICE_KEY_HERE',
+      'Content-Type', 'application/json'
+    )
+  ) INTO result;
+  
+  RETURN result;
+END;
+$$;
+
+-- Step 2: Schedule it (every 15 minutes)
+SELECT cron.schedule(
+  'trigger_video_reprocessing',
+  '*/15 * * * *',
+  $$SELECT trigger_video_reprocessing()$$
+);
+
+-- View scheduled jobs
+SELECT * FROM cron.job;
+```
+
+> **⚠️ Security note:** The service key is stored in the function definition, which is only accessible to superusers/postgres role. This is reasonably secure for pg_cron usage.
+
+**Alternative:** Use the Supabase edge function instead (Option A is recommended):
+
+```sql
+SELECT cron.schedule(
+  'trigger_video_reprocessing_via_edge',
+  '*/15 * * * *',
+  $$
+  SELECT net.http_post(
+    'https://qpcajgjkqdgwonazgcpu.supabase.co/functions/v1/video-reprocess-trigger',
+    jsonb_build_object(
+      'batchSize', 5,
+      'concurrency', 2
+    ),
+    jsonb_build_object(
+      'Authorization', 'Bearer YOUR_ACTUAL_SERVICE_KEY_HERE',
       'Content-Type', 'application/json'
     )
   ) AS request_id;
   $$
 );
-
--- View scheduled jobs
-SELECT * FROM cron.job;
 ```
 
 ### Option C: GitHub Actions (Self-hosted)

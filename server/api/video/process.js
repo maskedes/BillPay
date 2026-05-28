@@ -24,6 +24,14 @@ const R2_MANAGER_INTERNAL_SECRET = process.env.R2_MANAGER_INTERNAL_SECRET || 'LU
 // Network timeouts (ms)
 const AXIOS_TIMEOUT = parseInt(process.env.VIDEO_PROCESS_AXIOS_TIMEOUT_MS || '30000', 10);
 
+// Headers for Supabase REST API calls (uses secret key as apikey)
+function supabaseHeaders() {
+  return {
+    'apikey': SUPABASE_SERVICE_KEY,
+    'Content-Type': 'application/json'
+  };
+}
+
 module.exports = async (req, res) => {
   // Handle CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -101,9 +109,7 @@ module.exports = async (req, res) => {
               status: status || 'published'
             }, {
               headers: {
-                'Authorization': `Bearer ${SUPABASE_SERVICE_KEY}`,
-                'apikey': SUPABASE_ANON_KEY,
-                'Content-Type': 'application/json',
+                ...supabaseHeaders(),
                 'Prefer': 'return=representation'
               }
             });
@@ -200,9 +206,7 @@ module.exports = async (req, res) => {
               status: status || 'published'
             }, {
               headers: {
-                'Authorization': `Bearer ${SUPABASE_SERVICE_KEY}`,
-                'apikey': SUPABASE_ANON_KEY,
-                'Content-Type': 'application/json',
+                ...supabaseHeaders(),
                 'Prefer': 'return=representation'
               }
             });
@@ -392,9 +396,7 @@ module.exports = async (req, res) => {
                 status: isUnsafe ? 'flagged' : (status || 'published')
               }, {
                 headers: {
-                  'Authorization': `Bearer ${SUPABASE_SERVICE_KEY}`,
-                  'apikey': SUPABASE_ANON_KEY,
-                  'Content-Type': 'application/json',
+                  ...supabaseHeaders(),
                   'Prefer': 'return=representation'
                 }
               });

@@ -46,7 +46,7 @@ serve(async (req: Request) => {
     console.log(`Processing reprocess jobs: batchSize=${batchSize}, concurrency=${concurrency}`);
 
     // Trigger the worker endpoint on the server
-    const triggerRes = await fetch(`${serverBaseUrl}/api/reprocess_worker`, {
+    const triggerRes = await fetch(`${serverBaseUrl}/api/reprocess?action=worker`, {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${supabaseServiceKey}`,

@@ -189,17 +189,17 @@ Body:
 
 ### Option B: Use Supabase pg_cron Extension
 
-Enable the `pg_cron` extension in your Supabase database:
+First, create a **helper function** with your actual service key:
 
 ```sql
--- Create extension (one time)
-CREATE EXTENSION IF NOT EXISTS pg_cron;
-
--- Create scheduled job to trigger video reprocessing
-SELECT cron.schedule(
-  'trigger_video_reprocessing',
-  '*/15 * * * *',  -- Every 15 minutes
-  $$
+CREATE OR REPLACE FUNCTION trigger_video_reprocessing()
+RETURNS TEXT
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+  result TEXT;
+BEGIN
   SELECT net.http_post(
     'https://billpay.vercel.app/api/reprocess_trigger',
     jsonb_build_object(
@@ -208,11 +208,20 @@ SELECT cron.schedule(
       'concurrency', 2
     ),
     jsonb_build_object(
-      'Authorization', 'Bearer ' || current_setting('app.supabase_service_key'),
+      'Authorization', 'Bearer YOUR_ACTUAL_SERVICE_KEY',
       'Content-Type', 'application/json'
     )
-  ) AS request_id;
-  $$
+  ) INTO result;
+  
+  RETURN result;
+END;
+$$;
+
+-- Create scheduled job to trigger video reprocessing
+SELECT cron.schedule(
+  'trigger_video_reprocessing',
+  '*/15 * * * *',  -- Every 15 minutes
+  $$SELECT trigger_video_reprocessing()$$
 );
 
 -- View scheduled jobs
