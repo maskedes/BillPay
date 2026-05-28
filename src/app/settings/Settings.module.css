@@ -9,9 +9,10 @@
 
 .container {
   flex: 1;
-  padding: 40px;
+  padding: 40px 24px;
   max-width: 800px;
   margin: 0 auto;
+  width: 100%;
 }
 
 .header {
@@ -159,6 +160,22 @@ input:checked + .slider:before {
   border-color: var(--accent);
 }
 
+.textInputFull {
+  background: var(--bg-primary);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  padding: 10px 16px;
+  width: 100%;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.textInputFull:focus {
+  border-color: var(--accent);
+}
+
 .currentFlagContainer {
   display: flex;
   align-items: center;
@@ -167,8 +184,9 @@ input:checked + .slider:before {
 
 .settingsFlag {
   width: 24px;
-  height: auto;
-  border-radius: 4px;
+  height: 16px;
+  border-radius: 2px;
+  object-fit: cover;
   filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
   border: 1px solid var(--glass-border);
 }
@@ -244,4 +262,208 @@ input:checked + .slider:before {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 24px 20px;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .selectInput {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .footer {
+    justify-content: stretch;
+  }
+
+  .saveBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px 12px;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .section {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .sectionHeader h2 {
+    font-size: 1rem;
+  }
+
+  .textInput {
+    width: 100%;
+  }
+
+  .switch {
+    flex-shrink: 0;
+  }
+
+  .deleteBtn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.themeOptionsGrid {
+  display: flex;
+  gap: 8px;
+}
+
+.themeOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--bg-primary);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.themeOption:hover {
+  background: var(--glass);
+  color: var(--text-primary);
+}
+
+.themeActive {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.phoneControlRow {
+  padding-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.infoBox {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.infoBox p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.loadingState {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+.statusBadge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(34, 197, 194, 0.2);
+}
+
+.controlStack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 280px;
+}
+
+.inputWithBtn {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.inputWithBtn .textInput {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+}
+
+.otpBtn {
+  background: white;
+  color: black;
+  border: none;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.otpBtn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.otpBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancelBtn {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  padding: 6px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.cancelBtn:hover {
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+@media (max-width: 640px) {
+  .controlStack {
+    width: 100%;
+  }
 }

@@ -194,4 +194,34 @@
     margin-right: -16px;
     margin-left: -16px;
   }
+
+  .profileSettingsBtn {
+    display: flex !important;
+  }
+}
+
+.ownerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profileSettingsBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  color: var(--text-primary);
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.profileSettingsBtn:hover {
+  background: var(--glass-border);
+  color: var(--accent);
+  transform: rotate(45deg);
 }

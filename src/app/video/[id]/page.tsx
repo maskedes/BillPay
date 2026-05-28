@@ -1,7 +1,8 @@
 import Navbar from '@/components/layout/Navbar';
+import Sidebar from '@/components/layout/Sidebar';
 import VideoCard from '@/components/video/VideoCard';
 import { getVideos, getVideoById } from '@/lib/videoService';
-import { ThumbsUp, ThumbsDown, Share2, MoreHorizontal, CheckCircle2, Trash2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import Tags from '@/components/ui/Tags';
 import Link from 'next/link';
@@ -10,8 +11,10 @@ import FollowButton from '@/components/video/FollowButton';
 import CommentSection from '@/components/video/CommentSection';
 import ActionButtons from '@/components/video/ActionButtons';
 import PremiumUpgradeButton from '@/components/video/PremiumUpgradeButton';
+import ModernPlayer from '@/components/video/ModernPlayer';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
+import Footer from '@/components/layout/Footer';
 import styles from './VideoDetail.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -28,7 +31,6 @@ export default async function VideoDetailPage({ params }: { params: { id: string
   const { data: { user } } = await supabase.auth.getUser();
   const isOwner = user?.id === video?.user_id;
   
-  // Fetch viewer profile to check premium status
   const { data: viewerProfile } = user 
     ? await supabase.from('profiles').select('is_premium').eq('id', user.id).single()
     : { data: null };
@@ -39,28 +41,23 @@ export default async function VideoDetailPage({ params }: { params: { id: string
     return (
       <div className={styles.wrapper}>
         <Navbar />
+        <Sidebar />
         <div className={styles.mainContent}>
           <h1>Video not found</h1>
         </div>
+        <div className={styles.footerWrapper}><Footer /></div>
       </div>
     );
   }
 
-  // Server Action for deletion
-  async function deleteVideo() {
-    "use server";
-    const { error } = await supabase.from('videos').delete().eq('id', params.id);
-    if (!error) {
-       // Redirect logic would go here, usually using redirect from next/navigation
-    }
-  }
-
-  const mockTags = ['Exclusive', 'Trending', 'HighDef', 'Premium', 'Cinematic', 'VisualArt'];
+  const tags = video.tags ? video.tags.split(',').map(t => t.trim()).filter(Boolean) : [];
 
   return (
     <div className={styles.wrapper}>
       <Navbar />
+      <Sidebar />
       <ViewTracker videoId={params.id} />
+      
       <div className={styles.mainContent}>
         <div className={styles.primaryContent}>
           <div className={styles.playerWrapper}>
@@ -73,14 +70,10 @@ export default async function VideoDetailPage({ params }: { params: { id: string
                     className={styles.mainImage}
                   />
                 ) : (
-                  <video 
+                  <ModernPlayer 
                     src={video.video_url} 
-                    controls 
-                    autoPlay
-                    muted
-                    playsInline
-                    className={styles.mainVideo}
                     poster={video.thumbnail_url || undefined}
+                    autoPlay
                   />
                 )
               ) : (
@@ -97,33 +90,32 @@ export default async function VideoDetailPage({ params }: { params: { id: string
           <div className={styles.videoInfo}>
             <h1 className={styles.title}>{video.caption || 'Untitled Video'}</h1>
             <div className={styles.actionRow}>
-              <div className={styles.leftActions}>
-                <div className={styles.channelInfo}>
-                  <Link href={`/actor/${encodeURIComponent(video.profiles?.username || 'Anonymous')}`} className={styles.avatarLink}>
-                    <div className={styles.avatar}>
-                      {video.profiles?.avatar_url ? (
-                        <img src={video.profiles.avatar_url} alt={video.profiles.username || 'Avatar'} className={styles.avatarImg} />
-                      ) : (
-                        video.profiles?.username?.charAt(0) || 'A'
-                      )}
-                      {video.profiles?.is_verified && (
-                        <div className={styles.avatarVerifiedBadge}>
-                          <CheckCircle2 size={10} fill="var(--accent)" color="white" />
-                        </div>
-                      )}
+              <div className={styles.channelInfo}>
+                <Link href={`/actor/${encodeURIComponent(video.profiles?.username || 'Anonymous')}`} className={styles.avatarLink}>
+                  <div className={styles.avatar}>
+                    {video.profiles?.avatar_url ? (
+                      <img src={video.profiles.avatar_url} alt={video.profiles.username || 'Avatar'} className={styles.avatarImg} />
+                    ) : (
+                      video.profiles?.username?.charAt(0) || 'A'
+                    )}
+                    
+                    {video.profiles?.is_verified && (
+                      <div className={styles.avatarVerifiedBadge}>
+                        <CheckCircle2 size={10} fill="var(--accent)" color="white" />
+                      </div>
+                    )}
+                    {!isOwner && <FollowButton followingId={video.user_id} variant="avatar" />}
+                  </div>
+                </Link>
+                <div>
+                  <Link href={`/actor/${encodeURIComponent(video.profiles?.username || 'Anonymous')}`} className={styles.authorLink}>
+                    <div className={styles.authorRow}>
+                      <h3 className={styles.author}>{video.profiles?.username || 'Anonymous'}</h3>
+                      {video.profiles?.is_verified && <CheckCircle2 size={16} className={styles.verifiedIcon} />}
                     </div>
                   </Link>
-                  <div>
-                    <Link href={`/actor/${encodeURIComponent(video.profiles?.username || 'Anonymous')}`} className={styles.authorLink}>
-                      <div className={styles.authorRow}>
-                        <h3 className={styles.author}>{video.profiles?.username || 'Anonymous'}</h3>
-                        {video.profiles?.is_verified && <CheckCircle2 size={16} className={styles.verifiedIcon} />}
-                      </div>
-                    </Link>
-                    <p className={styles.subs}>Verified Content Creator</p>
-                  </div>
+                  <p className={styles.subs}>Verified Content Creator</p>
                 </div>
-                {!isOwner && <FollowButton followingId={video.user_id} />}
               </div>
               
               <ActionButtons 
@@ -134,22 +126,17 @@ export default async function VideoDetailPage({ params }: { params: { id: string
                 onDelete={async () => {
                    'use server'
                    try {
-                     // 1. Delete from R2 storage first to prevent auto-sync restore
                      if (video.video_url) {
                        const urlObj = new URL(video.video_url);
                        const key = urlObj.pathname.startsWith('/') ? urlObj.pathname.substring(1) : urlObj.pathname;
-                       
                        if (key) {
                          await supabase.functions.invoke('r2-manager', {
                            body: { action: 'delete-file', key: key }
                          });
                        }
                      }
-
-                     // 2. Clear from database
                      const { error } = await supabase.from('videos').delete().eq('id', params.id);
                      if (error) throw error;
-
                      revalidatePath('/');
                      revalidatePath(`/video/${params.id}`);
                      redirect('/');
@@ -165,7 +152,7 @@ export default async function VideoDetailPage({ params }: { params: { id: string
                 <span>{formatCount(video.likes_count)} likes</span>
                 <span>{new Date(video.created_at).toLocaleDateString()}</span>
               </div>
-              <Tags tags={mockTags} />
+              <Tags tags={tags} />
               <p className={styles.description}>
                 {video.caption || 'No description provided.'}
               </p>
@@ -188,15 +175,21 @@ export default async function VideoDetailPage({ params }: { params: { id: string
                 title={v.caption || ''}
                 author={v.profiles?.username || ''}
                 authorAvatar={v.profiles?.avatar_url || ''}
-                views={v.views_count || 0}
+                views={`${v.likes_count || 0}`}
                 postedAt={new Date(v.created_at).toLocaleDateString()}
                 verified={v.profiles?.is_verified}
                 isPremium={v.is_premium}
+                variant="compact"
               />
             ))}
           </div>
         </aside>
       </div>
+
+      <div className={styles.footerWrapper}>
+        <Footer />
+      </div>
     </div>
   );
 }
+

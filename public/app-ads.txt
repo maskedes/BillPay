@@ -1,0 +1,9 @@
+# App-ads.txt for your developer website
+# Google AdMob (provided)
+google.com, pub-7286495714519996, DIRECT, f08c47fec0942fa0
+
+# Microsoft Advertising / Bing - replace placeholders with your account values
+# Example: microsoft.com, YOUR_PUBLISHER_ID, DIRECT, CERT_AUTH_ID
+# microsoft.com, <your-microsoft-publisher-id>, DIRECT, <cert-authority-id>
+
+# Add other ad networks you use following the IAB app-ads.txt spec

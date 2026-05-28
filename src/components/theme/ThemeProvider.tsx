@@ -27,6 +27,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const syncTheme = async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
+        // Initial fetch
         const { data } = await supabase
           .from('profiles')
           .select('theme_preference')
@@ -34,21 +35,47 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           .single();
         
         if (data?.theme_preference) {
-          setTheme(data.theme_preference as Theme);
-          document.documentElement.setAttribute('data-theme', data.theme_preference);
-          localStorage.setItem('theme', data.theme_preference);
+          applyTheme(data.theme_preference as Theme);
         }
+
+        // Realtime listener for theme changes
+        const channel = supabase
+          .channel(`profile-theme-${user.id}`)
+          .on(
+            'postgres_changes',
+            { 
+              event: 'UPDATE', 
+              schema: 'public', 
+              table: 'profiles', 
+              filter: `id=eq.${user.id}` 
+            },
+            (payload) => {
+              if (payload.new.theme_preference) {
+                applyTheme(payload.new.theme_preference as Theme);
+              }
+            }
+          )
+          .subscribe();
+
+        return () => {
+          supabase.removeChannel(channel);
+        };
       }
     };
     syncTheme();
   }, []);
 
-  const toggleTheme = async () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
+  const applyTheme = (newTheme: Theme) => {
     setTheme(newTheme);
     document.documentElement.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
+  };
 
+  const toggleTheme = async () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(newTheme); // Instant local update
+
+    // Persist to Supabase — Realtime will sync all open sessions
     const { data: { user } } = await supabase.auth.getUser();
     if (user) {
       await supabase

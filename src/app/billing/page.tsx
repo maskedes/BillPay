@@ -18,6 +18,8 @@ function BillingPageContent() {
   const [isPremium, setIsPremium] = useState(false);
   const [transactions, setTransactions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showIframe, setShowIframe] = useState(false);
+  const [iframeUrl, setIframeUrl] = useState('');
   const searchParams = useSearchParams();
 
   const PLANS = [
@@ -51,9 +53,10 @@ function BillingPageContent() {
         .channel('billing_updates')
         .on(
           'postgres_changes',
-          { event: 'INSERT', schema: 'public', table: 'payment_transactions', filter: `user_id=eq.${user.id}` },
+          { event: '*', schema: 'public', table: 'payment_transactions', filter: `user_id=eq.${user.id}` },
           () => {
             fetchTransactions(user.id);
+            fetchProfile(user.id); // Refresh profile status too
           }
         )
         .on(
@@ -102,34 +105,37 @@ function BillingPageContent() {
     setLoading(false);
   };
 
-  const handleSubscribe = async () => {
+  const handleSubscribe = async (amount: number = 19000, currency: string = 'UGX', description: string = "Premium Subscription - 1 Month") => {
     setSubscribing(true);
     setStatusMsg('');
-    const { data: { user } } = await supabase.auth.getUser();
     const { data: { session } } = await supabase.auth.getSession();
     
-    if (!user || !session?.access_token) {
+    if (!session?.user || !session?.access_token) {
       setStatusMsg("You must be signed in to subscribe.");
       setSubscribing(false);
       return;
     }
 
     try {
-      // Amount is 19000 UGX (~$5.00) for Pesapal
+      // Calling Supabase Edge Function directly
       const { data, error } = await supabase.functions.invoke('create-pesapal-payment', {
-        headers: {
-          Authorization: `Bearer ${session?.access_token}`,
-        },
         body: { 
-          description: "Premium Subscription - 1 Month",
-          type: "subscription"
+          amount,
+          currency,
+          description,
+          user_email: session.user.email
         }
       });
 
       if (error) throw error;
-      if (data?.redirectUrl) {
-        setStatusMsg('Redirecting to Pesapal Payment Gateway...');
-        window.location.href = data.redirectUrl;
+
+      const redirectUrl = data.redirectUrl || data.redirect_url;
+      setSubscribing(false);
+
+      if (redirectUrl) {
+        setIframeUrl(redirectUrl);
+        setShowIframe(true);
+        setStatusMsg('');
       } else {
         throw new Error('No redirect URL received');
       }
@@ -191,7 +197,7 @@ function BillingPageContent() {
               </div>
               <button
                 className={styles.upgradeBtn}
-                onClick={handleSubscribe}
+                onClick={() => handleSubscribe(19000, "UGX", "Premium Subscription - 1 Month")}
                 disabled={subscribing || isPremium}
               >
                 {isPremium ? 'Currently Active' : subscribing ? 'Processing...' : 'Subscribe - $5.00/mo'}
@@ -225,8 +231,12 @@ function BillingPageContent() {
                 </div>
 
                 <div className={styles.cardActions}>
-                  <button className={styles.primaryActionBtn} onClick={() => alert('Add/Update Card feature coming soon!')}>
-                    <Plus size={18} /> Update Card
+                  <button 
+                    className={styles.primaryActionBtn} 
+                    onClick={() => handleSubscribe(1000, "UGX", "Card Verification / Update")}
+                    disabled={subscribing}
+                  >
+                    <Plus size={18} /> {subscribing ? 'Processing...' : 'Update Card'}
                   </button>
                   <button className={styles.secondaryActionBtn}>Set as Default</button>
                 </div>
@@ -298,6 +308,22 @@ function BillingPageContent() {
           </div>
         </div>
       </div>
+
+      {showIframe && (
+        <div className={styles.iframeOverlay} onClick={() => setShowIframe(false)}>
+          <div className={styles.iframeContent} onClick={e => e.stopPropagation()}>
+            <div className={styles.iframeHeader}>
+              <h3>Complete Payment</h3>
+              <button className={styles.closeBtn} onClick={() => setShowIframe(false)}>×</button>
+            </div>
+            <iframe 
+              src={iframeUrl} 
+              className={styles.pesapalIframe} 
+              title="Pesapal Payment"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

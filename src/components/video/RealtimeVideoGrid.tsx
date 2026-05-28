@@ -15,7 +15,7 @@ export default function RealtimeVideoGrid({ initialVideos, currentCategory, curr
   const [videos, setVideos] = useState<Video[]>(initialVideos);
 
   useEffect(() => {
-    // Sync when initialVideos change from server
+    // Sync when initialVideos change from parent (InfiniteFeed)
     setVideos(initialVideos);
   }, [initialVideos]);
 
@@ -30,11 +30,8 @@ export default function RealtimeVideoGrid({ initialVideos, currentCategory, curr
           table: 'videos'
         },
         (payload) => {
-          console.log('Realtime update:', payload);
-          
           if (payload.eventType === 'INSERT') {
             const newVideo = payload.new as Video;
-            // Check if it matches current category AND type filter
             const categoryMatch = !currentCategory || newVideo.category === currentCategory;
             const typeMatch = !currentType || newVideo.type === currentType;
             
@@ -68,13 +65,14 @@ export default function RealtimeVideoGrid({ initialVideos, currentCategory, curr
           videoUrl={video.video_url}
           duration={video.duration ? `${Math.floor(video.duration / 60)}:${(video.duration % 60).toString().padStart(2, '0')}` : ""}
           title={video.caption || ''}
-          author={video.profiles?.username || ''}
+          author={video.profiles?.username || video.author_name || ''}
           authorAvatar={video.profiles?.avatar_url || ''}
           views={`${video.likes_count || 0}`}
-          postedAt={video.created_at ? new Date(video.created_at).toLocaleDateString() : ''}
+          postedAt={video.is_external ? video.external_source || 'External' : new Date(video.created_at).toLocaleDateString()}
           verified={video.profiles?.is_verified}
           contentType={video.type}
           isPremium={video.is_premium}
+          externalUrl={video.is_external ? video.video_url : undefined}
         />
       ))}
     </>

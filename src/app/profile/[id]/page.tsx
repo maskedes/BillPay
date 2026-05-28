@@ -3,7 +3,9 @@ import Sidebar from '@/components/layout/Sidebar';
 import VideoCard from '@/components/video/VideoCard';
 import { supabase } from '@/lib/supabase';
 import { getLikedVideos } from '@/lib/videoService';
-import { CheckCircle2, Users, Play, Heart } from 'lucide-react';
+import { CheckCircle2, Users, Play, Heart, Settings } from 'lucide-react';
+import AccountSettingsCard from '@/components/video/AccountSettingsCard';
+import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
 import styles from './Profile.module.css';
 
@@ -84,7 +86,14 @@ export default async function ProfilePage({
                 <h1>{profile.username || 'Anonymous Creator'}</h1>
                 {profile.is_verified && <CheckCircle2 size={24} className={styles.verified} />}
                 {!isOwnProfile && <button className="premium-btn">FOLLOW</button>}
-                {isOwnProfile && <button className={styles.editBtn}>EDIT PROFILE</button>}
+                {isOwnProfile && (
+                  <div className={styles.ownerActions}>
+                    <button className={styles.editBtn}>EDIT PROFILE</button>
+                    <Link href="/settings" className={styles.profileSettingsBtn} title="Account Settings" aria-label="Account Settings">
+                      <Settings size={20} />
+                    </Link>
+                  </div>
+                )}
               </div>
               
               <div className={styles.statsRow}>
@@ -105,6 +114,14 @@ export default async function ProfilePage({
               <div className={styles.bio}>
                 <p>{profile.bio || "This creator hasn't added a bio yet."}</p>
               </div>
+
+              {isOwnProfile && (
+                <AccountSettingsCard 
+                  username={profile.username} 
+                  isVerified={profile.is_verified}
+                  hasPhoneVerified={!!profile.verified_phone}
+                />
+              )}
             </div>
           </div>
 
@@ -147,6 +164,7 @@ export default async function ProfilePage({
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

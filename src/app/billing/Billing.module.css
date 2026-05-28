@@ -321,6 +321,64 @@
   .fullWidth {
     grid-column: span 1;
   }
+  .container {
+    padding: 24px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px 12px;
+  }
+
+  .creditCard {
+    height: 170px;
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .cardNumber {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+
+  .cardType {
+    font-size: 1.2rem;
+    top: 20px;
+    right: 20px;
+  }
+
+  .cardActions {
+    flex-direction: column;
+  }
+
+  .primaryActionBtn,
+  .secondaryActionBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .table {
+    font-size: 0.8rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 10px 8px;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .planName {
+    font-size: 1.2rem;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 12px;
+  }
 }
 
 .refreshBtn {
@@ -372,4 +430,110 @@
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+/* ===================== */
+/* PESAPAL IFRAME MODAL  */
+/* ===================== */
+
+.iframeOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.25s ease;
+}
+
+.iframeContent {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-secondary, #0f172a);
+  border: 1px solid var(--glass-border, rgba(255,255,255,0.1));
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.iframeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--glass-border, rgba(255,255,255,0.08));
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.iframeHeader h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iframeHeader h3::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.closeBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--glass, rgba(255,255,255,0.06));
+  border: 1px solid var(--glass-border, rgba(255,255,255,0.08));
+  color: var(--text-primary, #fff);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.closeBtn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+}
+
+.pesapalIframe {
+  width: 100%;
+  height: 580px;
+  border: none;
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 480px) {
+  .iframeContent {
+    border-radius: 16px;
+    max-height: 90vh;
+  }
+  .pesapalIframe {
+    height: calc(90vh - 70px);
+  }
 }

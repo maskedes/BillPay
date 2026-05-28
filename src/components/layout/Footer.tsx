@@ -11,7 +11,10 @@ export default function Footer() {
       <div className={styles.container}>
         <div className={styles.grid}>
           <div className={styles.column}>
-            <h3 className={styles.logo}>Lumina</h3>
+            <div className={styles.logoContainer}>
+              <img src="/logo.png" alt="Lumina Logo" className={styles.logoImage} />
+              <span className={styles.logoText}>Lumina Pornz</span>
+            </div>
             <p className={styles.tagline}>Porn Entertainment.</p>
             <div className={styles.rtaLabel}>
               <Shield size={20} className={styles.rtaIcon} />
@@ -19,7 +22,7 @@ export default function Footer() {
                 <span className={styles.rtaBadge}>RTA Rated</span>
                 <p className={styles.rtaText}>
                   Restricted to Adults. Parents, find content blocking info 
-                  <a href="https://www.rtalabel.org" target="_blank" rel="noopener noreferrer"> here</a>.
+                  <a href="https://www.rtalabel.org" target="_blank" rel="noopener noreferrer"> RTA content rating policy</a>.
                 </p>
               </div>
             </div>
@@ -37,7 +40,6 @@ export default function Footer() {
             <h4>Support</h4>
             <Link href="/help">Help Center</Link>
             <Link href="/billing">Premium & Billing</Link>
-            <Link href="/safety">Safety Center</Link>
             <Link href="/contact">Contact Us</Link>
           </div>
 
@@ -46,18 +48,15 @@ export default function Footer() {
             <Link href="/models">Models & Creators</Link>
             <Link href="/live">Live Streaming</Link>
             <Link href="/upload">Creator Studio</Link>
-            <Link href="/api">Official API</Link>
           </div>
         </div>
 
         <div className={styles.bottom}>
-          <p>© {currentYear} Lumina Platform. All rights reserved.</p>
+          <p>© {currentYear} Lumina Pornz. All rights reserved.</p>
           <div className={styles.bottomLinks}>
             <div className={styles.metaItem}>
-              <Smartphone size={14} /> Android App
             </div>
             <div className={styles.metaItem}>
-              <Globe size={14} /> Global Server (v1.0.4)
             </div>
           </div>
         </div>

@@ -20,6 +20,7 @@ interface VideoCardProps {
   videoUrl?: string;
   contentType?: 'video' | 'image' | 'account';
   isPremium?: boolean;
+  variant?: 'standard' | 'compact';
 }
 
 function VideoCard({
@@ -35,7 +36,8 @@ function VideoCard({
   externalUrl,
   videoUrl,
   contentType = 'video',
-  isPremium = false
+  isPremium = false,
+  variant = 'standard'
 }: VideoCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -45,7 +47,9 @@ function VideoCard({
     if (isHovered && videoRef.current) {
       // Small delay before playing to prevent accidental plays while scrolling
       hoverTimeoutRef.current = setTimeout(() => {
-        videoRef.current?.play().catch(() => {});
+        if (videoRef.current?.src && videoRef.current.src.length > 0) {
+          videoRef.current.play().catch(() => {});
+        }
       }, 400);
     } else if (!isHovered && videoRef.current) {
       if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
@@ -68,95 +72,67 @@ function VideoCard({
   };
 
   return (
-    <div 
-      className={`${styles.card} ${isAccount ? styles.accountCard : ''}`}
+    <Link 
+      href={href} 
+      className={`${styles.card} ${isAccount ? styles.accountCard : ''} ${variant === 'compact' ? styles.compact : ''}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <Link href={href} className={styles.thumbnailLink}>
-        <div className={styles.thumbnailContainer}>
-          {videoUrl && isHovered && contentType === 'video' && (
-            <video
-              ref={videoRef}
-              src={videoUrl}
-              muted
-              loop
-              playsInline
-              className={styles.previewVideo}
-            />
-          )}
-          {thumbnail?.startsWith('http') ? (
-             /* Standard img tag for external thumbnails to bypass Referrer blocks */
-             <img 
-               src={thumbnail} 
-               alt={title} 
-               className={`${styles.thumbnail} ${isAccount ? styles.avatarThumbnail : ''}`}
-               referrerPolicy="no-referrer"
-               loading="lazy"
-             />
-          ) : thumbnail ? (
-            <Image 
-              src={thumbnail} 
-              alt={title} 
-              fill 
-              className={`${styles.thumbnail} ${isAccount ? styles.avatarThumbnail : ''}`}
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            />
-          ) : (
-            <div className={styles.thumbnailPlaceholder}>
-              {contentType === 'video' ? '🎬' : '📷'}
-            </div>
-          )}
-          {contentType === 'video' && <div className={styles.duration}>{duration}</div>}
-          <div className={styles.qualityBadge}>
-            {isAccount ? 'Creator' : contentType === 'image' ? 'IMG' : (isPremium ? 'PREMIUM' : '4K')}
+      <div className={styles.thumbnailContainer}>
+        {videoUrl && isHovered && contentType === 'video' && (
+          <video
+            ref={videoRef}
+            src={videoUrl}
+            muted
+            loop
+            playsInline
+            className={styles.previewVideo}
+          />
+        )}
+        {thumbnail ? (
+          <Image 
+            src={thumbnail} 
+            alt={title} 
+            fill 
+            className={`${styles.thumbnail} ${isAccount ? styles.avatarThumbnail : ''}`}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            referrerPolicy="no-referrer"
+            priority={false}
+          />
+        ) : (
+          <div className={styles.thumbnailPlaceholder}>
+            {contentType === 'video' ? '🎬' : '📷'}
           </div>
-          <div className={styles.overlay}>
-            {contentType === 'video' ? <Play fill="white" size={32} /> : isAccount ? <User size={32} /> : null}
-          </div>
+        )}
+        {contentType === 'video' && <div className={styles.duration}>{duration}</div>}
+        <div className={styles.qualityBadge}>
+          {isAccount ? 'Creator' : contentType === 'image' ? 'IMG' : (isPremium ? 'PREMIUM' : '4K')}
         </div>
-      </Link>
-      
+        <div className={styles.overlay}>
+           <div className={styles.playCircle}>
+             {contentType === 'video' ? <Play fill="white" size={variant === 'compact' ? 16 : 24} /> : isAccount ? <User size={24} /> : null}
+           </div>
+        </div>
+      </div>
+    
       <div className={styles.content}>
-        <Link href={`/actor/${encodeURIComponent(author)}`} className={styles.avatarLink} onClick={(e) => e.stopPropagation()}>
+        <h3 className={styles.title} title={title}>{title}</h3>
+        <div className={styles.meta}>
           <div className={styles.avatar}>
             {authorAvatar ? (
-              <img src={authorAvatar} alt={author} className={styles.avatarImage} loading="lazy" />
+              <img src={authorAvatar} alt={author} />
             ) : (
-              author.charAt(0)
-            )}
-            {verified && (
-              <div className={styles.verifiedBadgeOverlay}>
-                <CheckCircle2 size={10} fill="var(--accent)" color="white" />
-              </div>
+              author.charAt(0).toUpperCase()
             )}
           </div>
-        </Link>
-        <div className={styles.info}>
-          <Link href={href} className={styles.titleLink}>
-            <h3 className={styles.title}>{title}</h3>
-          </Link>
-          <div className={styles.authorRow}>
-            <Link
-              href={`/actor/${encodeURIComponent(author)}`}
-              className={styles.author}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {author}
-            </Link>
-            {verified && <CheckCircle2 size={12} className={styles.verifiedIcon} />}
-          </div>
+          <span className={styles.author}>{author}</span>
           <div className={styles.stats}>
             <span>{formatViews(views)} views</span>
-            <span className={styles.dot}>•</span>
-            <span>{postedAt}</span>
           </div>
         </div>
-        <button className={styles.moreBtn} aria-label="More actions">
-          <MoreVertical size={18} />
-        </button>
       </div>
-    </div>
+    </Link>
+
   );
 }
 

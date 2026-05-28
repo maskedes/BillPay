@@ -1,15 +1,17 @@
 "use client";
 
-export const dynamic = 'force-dynamic';
-
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Navbar from '@/components/layout/Navbar';
+import Sidebar from '@/components/layout/Sidebar';
+import Footer from '@/components/layout/Footer';
 import ExternalAutoFeed from '@/components/video/ExternalAutoFeed';
 import VideoCard from '@/components/video/VideoCard';
 import { getVideosByUsername, Video } from '@/lib/videoService';
 import { User } from 'lucide-react';
 import styles from './ActorProfile.module.css';
+
+export const dynamic = 'force-dynamic';
 
 export default function ActorProfilePage() {
   const params = useParams();
@@ -29,7 +31,9 @@ export default function ActorProfilePage() {
   return (
     <div className={styles.wrapper}>
       <Navbar />
-      <main className={styles.main}>
+      <Sidebar />
+      
+      <main className={styles.container}>
         <div className={styles.profileHeader}>
           <div className={styles.avatar}>
             {localVideos[0]?.profiles?.avatar_url ? (
@@ -49,7 +53,6 @@ export default function ActorProfilePage() {
         </div>
 
         <div className={styles.videoGrid}>
-          {/* Render local videos first */}
           {localVideos.map((v) => (
             <VideoCard 
               key={v.id}
@@ -60,17 +63,21 @@ export default function ActorProfilePage() {
               title={v.caption || ''}
               author={v.profiles?.username || ''}
               authorAvatar={v.profiles?.avatar_url || ''}
-              views={v.views_count || 0}
+              views={`${v.likes_count || 0}`}
               postedAt={new Date(v.created_at).toLocaleDateString()}
               verified={v.profiles?.is_verified}
               isPremium={v.is_premium}
             />
           ))}
 
-          {/* Fallback to external feed if needed, or just combine them */}
           <ExternalAutoFeed enabled={true} intervalMs={3000} maxItems={20} query={name} />
         </div>
       </main>
+
+      <div className={styles.footerWrapper}>
+        <Footer />
+      </div>
     </div>
   );
 }
+

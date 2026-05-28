@@ -61,9 +61,10 @@ export default function LoginPage() {
       <div className={styles.card}>
         <div className={styles.header}>
           <Link href="/" className={styles.logo}>
-            E-porns<span>.</span>
+            <img src="/logo.png" alt="Lumina Logo" className={styles.logoImage} />
+            <span className={styles.logoText}>Lumina</span>
           </Link>
-          <h1>{isLogin ? 'Welcome Back' : 'Join E-porns'}</h1>
+          <h1>{isLogin ? 'Welcome Back' : 'Join Lumina Pornz'}</h1>
           <p>{isLogin ? 'Log in to your creator account' : 'Start your journey as a creator'}</p>
         </div>
 

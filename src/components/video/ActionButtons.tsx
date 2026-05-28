@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquare, Share2, MoreHorizontal, Trash2 } from 'lucide-react';
+import { MessageSquare, Share2, Trash2 } from 'lucide-react';
 import LikeButton from './LikeButton';
 import DonateButton from './DonateButton';
 import styles from '@/app/video/[id]/VideoDetail.module.css';
@@ -58,9 +58,7 @@ export default function ActionButtons({ videoId, creatorId, initialLikes, isOwne
         </button>
       )}
 
-      <button className={styles.actionBtn} aria-label="More options">
-        <MoreHorizontal size={20} />
-      </button>
+
     </div>
   );
 }

@@ -115,4 +115,50 @@
   .heroSection h1 {
     font-size: 2rem;
   }
+
+  .container {
+    padding: 24px 16px;
+  }
+
+  .actionArea {
+    padding: 32px 20px;
+  }
+
+  .actionArea h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px 12px;
+  }
+
+  .heroSection h1 {
+    font-size: 1.6rem;
+  }
+
+  .heroSection p {
+    font-size: 1rem;
+  }
+
+  .iconCircle {
+    width: 72px;
+    height: 72px;
+  }
+
+  .featureCard {
+    padding: 20px;
+  }
+
+  .actionArea {
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+
+  .mainBtn {
+    width: 100%;
+    text-align: center;
+    padding: 14px 24px;
+  }
 }

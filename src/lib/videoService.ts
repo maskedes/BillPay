@@ -8,13 +8,19 @@ export interface Video {
   thumbnail_url: string | null;
   caption: string | null;
   duration: number | null;
-  category: string | null; // Added category column support
+  category: string | null;
   type: 'video' | 'image';
   likes_count: number;
   comments_count: number;
   views_count?: number;
   is_premium?: boolean;
+  is_external?: boolean;
+  external_url?: string;
+  external_source?: string;
+  author_name?: string;
   created_at: string;
+  tags: string | null;
+  subtags: string | null;
   profiles?: {
     username: string | null;
     avatar_url: string | null;
@@ -30,7 +36,9 @@ export const getVideos = unstable_cache(
     category?: string, 
     search?: string,
     limit: number = 48,
-    page: number = 0
+    lastCreatedAt?: string,
+    lastId?: string,
+    type?: 'video' | 'image'
   ) => {
     let query = supabase
       .from('videos')
@@ -48,8 +56,11 @@ export const getVideos = unstable_cache(
     }
 
     if (search && search.trim().length > 0) {
-      // Basic text search using ILIKE for title/caption/category
-      query = query.or(`caption.ilike.%${search}%,category.ilike.%${search}%`);
+      query = query.or(`caption.ilike.%${search}%,category.ilike.%${search}%,tags.ilike.%${search}%`);
+    }
+    
+    if (type && (type === 'video' || type === 'image')) {
+      query = query.eq('type', type);
     }
 
     if (sortBy === 'newest') {
@@ -62,10 +73,16 @@ export const getVideos = unstable_cache(
       query = query.order('duration', { ascending: true });
     }
 
-    // Add pagination
-    const from = page * limit;
-    const to = from + limit - 1;
-    query = query.range(from, to);
+    // Cursor-based pagination
+    if (lastCreatedAt) {
+      if (sortBy === 'newest') {
+        query = query.lt('created_at', lastCreatedAt);
+      } else if (sortBy === 'oldest') {
+        query = query.gt('created_at', lastCreatedAt);
+      }
+    }
+
+    query = query.limit(limit);
 
     const { data, error, count } = await query;
 
@@ -82,9 +99,6 @@ export const getVideos = unstable_cache(
   ['videos-grid'],
   { revalidate: 60, tags: ['videos'] }
 );
-
-
-
 
 export async function getVideoById(id: string) {
   const { data, error } = await supabase

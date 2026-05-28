@@ -22,12 +22,6 @@ export const initiatePremiumPayment = async (amount: number = 3500) => {
 
     if (error) throw error;
     
-    if (data?.redirectUrl) {
-      // For web, we redirect the window. 
-      // For mobile (if this was React Native), we would use WebBrowser.
-      window.location.href = data.redirectUrl;
-    }
-
     return data;
   } catch (error) {
     console.error('Payment initiation failed:', error);

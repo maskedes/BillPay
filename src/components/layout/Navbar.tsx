@@ -1,12 +1,11 @@
 "use client";
 
 import Link from 'next/link';
-import { Search, Compass, Menu, User, Bell, Upload, LogOut, X, TrendingUp, Hash, Settings, CreditCard, Shield, Moon, Globe, Sun } from 'lucide-react';
+import { Search, Compass, Menu, User, Bell, Upload, LogOut, X, TrendingUp, Hash, Settings, CreditCard, Shield, Moon, Globe, Sun, Radio } from 'lucide-react';
 import { useState, useEffect, Suspense } from 'react';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { supabase } from '@/lib/supabase';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
-import SettingsModal from '@/components/ui/SettingsModal';
 import styles from './Navbar.module.css';
 
 function NavbarContent() {
@@ -14,7 +13,9 @@ function NavbarContent() {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
   const [showProfilePanel, setShowProfilePanel] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
+  const [isSortExpanded, setIsSortExpanded] = useState(false);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+  const [toast, setToast] = useState<{message: string, type: string} | null>(null);
   const [user, setUser] = useState<any>(null);
   const { theme, toggleTheme } = useTheme();
   const router = useRouter();
@@ -76,7 +77,12 @@ function NavbarContent() {
 
       if (authUser) {
         fetchNotifications(authUser.id);
-        setupRealtime(authUser.id);
+        
+        // Only setup realtime if enabled
+        const notifsEnabled = localStorage.getItem('notifications-enabled') !== 'false';
+        if (notifsEnabled) {
+          setupRealtime(authUser.id);
+        }
       }
     };
     init();
@@ -110,8 +116,17 @@ function NavbarContent() {
         table: 'notifications',
         filter: `user_id=eq.${userId}`
       }, (payload) => {
-        setNotifications(prev => [payload.new, ...prev.slice(0, 4)]);
+        const newNotif = payload.new as any;
+        setNotifications(prev => [newNotif, ...prev.slice(0, 4)]);
         setUnreadCount(c => c + 1);
+        
+        // Custom Toast logic
+        const message = newNotif.type === 'like' ? 'New Like received!' : 
+                        newNotif.type === 'comment' ? 'New Comment on your video' : 
+                        'New interaction detected';
+        
+        setToast({ message, type: newNotif.type });
+        setTimeout(() => setToast(null), 4000);
       })
       .subscribe();
   };
@@ -179,6 +194,24 @@ function NavbarContent() {
     c.toLowerCase().includes(categorySearch.trim().toLowerCase())
   );
 
+  const sortOptions = [
+    { label: 'Newest', value: 'newest' },
+    { label: 'Oldest', value: 'oldest' },
+    { label: 'Longest', value: 'longest' },
+    { label: 'Shortest', value: 'shortest' },
+  ];
+
+  const currentSort = searchParams.get('sortBy') || 'newest';
+
+  const handleSortClick = (value: string | undefined) => {
+    const next = new URLSearchParams(searchParams.toString());
+    if (value) next.set('sortBy', value);
+    else next.delete('sortBy');
+    next.set('page', '1');
+    router.push(`/?${next.toString()}`);
+    setIsSortExpanded(false);
+  };
+
   return (
     <>
       <nav className={styles.navbar}>
@@ -196,25 +229,91 @@ function NavbarContent() {
             <Menu size={24} />
           </button>
           <Link href="/" className={styles.logo}>
-            Lumina
+            <img src="/logo.png" alt="Lumina Logo" className={styles.logoImage} />
+            <span className={styles.logoText}>LUMINA</span>
           </Link>
+
+          <div className={styles.navLinks}>
+            <Link href="/" className={`${styles.navLink} ${pathname === '/' && !searchParams.get('sortBy') ? styles.navLinkActive : ''}`}>
+              Discover
+            </Link>
+            <Link href="/?sortBy=newest" className={`${styles.navLink} ${searchParams.get('sortBy') === 'newest' ? styles.navLinkActive : ''}`}>
+              Trending
+            </Link>
+            <Link href="/live" className={`${styles.navLink} ${pathname === '/live' ? styles.navLinkActive : ''}`}>
+              Live
+            </Link>
+          </div>
         </div>
 
-        <div className={styles.center}>
+
+        <div className={`${styles.center} ${isMobileSearchOpen ? styles.centerMobileActive : ''}`}>
           <div className={styles.searchBar}>
+             <button 
+               className={styles.closeSearchBtn} 
+               onClick={() => setIsMobileSearchOpen(false)}
+               aria-label="Close search"
+               title="Close search"
+             >
+               <X size={20} />
+             </button>
+            <Search className={styles.searchIcon} size={18} />
             <input
               type="text"
               placeholder="Search..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            <button aria-label="Search">
-              <Search size={20} />
-            </button>
           </div>
         </div>
 
         <div className={styles.right}>
+          {/* Mobile Search Toggle */}
+          <button 
+            className={styles.mobileSearchBtn} 
+            onClick={() => setIsMobileSearchOpen(true)}
+            aria-label="Open search"
+          >
+            <Search size={22} />
+          </button>
+          {/* Global Explore & Sort Widget */}
+          {pathname === '/' && (
+            <div className={`${styles.globalSortWrapper} ${isSortExpanded ? styles.expanded : ''}`}>
+               <button 
+                 className={styles.exploreBtn}
+                 onClick={() => {
+                   if (isSortExpanded) setIsSortExpanded(false);
+                   const next = new URLSearchParams();
+                   router.push('/');
+                 }}
+               >
+                 <Compass size={18} className={styles.exploreIcon} />
+                 <span>Explore</span>
+               </button>
+               
+               <div className={styles.sortStatus} onClick={() => setIsSortExpanded(!isSortExpanded)}>
+                 <span className={styles.sortLabel}>Sort:</span>
+                 <span className={styles.currentSortText}>
+                   {sortOptions.find(o => o.value === currentSort)?.label || 'Newest'}
+                 </span>
+               </div>
+
+               {isSortExpanded && (
+                 <div className={styles.sortDropdown}>
+                   {sortOptions.map(opt => (
+                     <button 
+                       key={opt.value}
+                       className={`${styles.sortItem} ${currentSort === opt.value ? styles.activeSort : ''}`}
+                       onClick={() => handleSortClick(opt.value)}
+                     >
+                       {opt.label}
+                     </button>
+                   ))}
+                 </div>
+               )}
+            </div>
+          )}
+
           <Link href="/upload">
             <button className={styles.iconBtn} aria-label="Go to Creator Studio">
               <Upload size={18} />
@@ -223,11 +322,11 @@ function NavbarContent() {
           
           <div className={styles.popoverWrapper}>
             <button 
-              className={styles.iconBtn} 
+              className={`${styles.iconBtn} ${styles.alwaysVisible}`} 
               aria-label="Notifications"
               onClick={toggleNotifications}
             >
-              <Bell size={18} />
+              <Bell size={20} />
               {unreadCount > 0 && <span className={styles.badge}>{unreadCount}</span>}
             </button>
             
@@ -296,21 +395,17 @@ function NavbarContent() {
               />
             )}
             <button className="premium-btn" onClick={() => router.push('/billing')}>GO PREMIUM</button>
-            <button 
-              className={styles.iconBtn} 
-              aria-label="Settings"
-              onClick={() => setShowSettings(true)}
-            >
-              <Settings size={18} />
-            </button>
+            <Link href="/settings">
+              <button 
+                className={styles.iconBtn} 
+                aria-label="Settings"
+              >
+                <Settings size={18} />
+              </button>
+            </Link>
           </div>
         </div>
       </nav>
-
-      <SettingsModal 
-        isOpen={showSettings} 
-        onClose={() => setShowSettings(false)} 
-      />
 
       {/* Side Drawer Panel */}
       {showDrawer && (
@@ -318,7 +413,8 @@ function NavbarContent() {
           <div className={styles.drawer} onClick={(e) => e.stopPropagation()}>
             <div className={styles.drawerHeader}>
               <Link href="/" className={styles.logo} onClick={() => setShowDrawer(false)}>
-                Lumina
+                <img src="/logo.png" alt="Lumina Logo" className={styles.logoImage} />
+                <span className={styles.logoText}>Lumina Pornz</span>
               </Link>
               <button 
                 className={styles.closeBtn} 
@@ -336,6 +432,9 @@ function NavbarContent() {
                 </Link>
                 <Link href="/" className={styles.drawerLink} onClick={() => setShowDrawer(false)}>
                   <TrendingUp size={20} /> Trending
+                </Link>
+                <Link href="/live" className={styles.drawerLink} onClick={() => setShowDrawer(false)}>
+                  <Radio size={20} /> Live shows
                 </Link>
               </div>
 
@@ -378,13 +477,23 @@ function NavbarContent() {
           <div className={`${styles.drawer} ${styles.rightDrawer}`} onClick={(e) => e.stopPropagation()}>
             <div className={styles.drawerHeader}>
               <h2 className={styles.drawerTitle}>Account Management</h2>
-              <button 
-                className={styles.closeBtn} 
-                onClick={() => setShowProfilePanel(false)}
-                aria-label="Close profile panel"
-              >
-                <X size={24} />
-              </button>
+              <div className={styles.drawerHeaderActions}>
+                <Link 
+                  href="/settings" 
+                  className={styles.settingsIconBtn} 
+                  onClick={() => setShowProfilePanel(false)}
+                  aria-label="Account Settings"
+                >
+                  <Settings size={22} />
+                </Link>
+                <button 
+                  className={styles.closeBtn} 
+                  onClick={() => setShowProfilePanel(false)}
+                  aria-label="Close profile panel"
+                >
+                  <X size={24} />
+                </button>
+              </div>
             </div>
 
             <div className={styles.drawerContent}>
@@ -408,9 +517,14 @@ function NavbarContent() {
                    )}
                 </div>
 
-                <Link href={`/profile/${user?.id}`} className={styles.viewProfileBtn} onClick={() => setShowProfilePanel(false)}>
-                  View Public Profile
-                </Link>
+                <div className={styles.profileActionRow}>
+                  <Link href={`/profile/${user?.id}`} className={styles.viewProfileBtn} onClick={() => setShowProfilePanel(false)}>
+                    View Public Profile
+                  </Link>
+                  <Link href="/settings" className={styles.miniSettingsBtn} onClick={() => setShowProfilePanel(false)}>
+                    <Settings size={18} />
+                  </Link>
+                </div>
 
                 {/* Mobile-only actions relocated from Navbar */}
                 <div className={styles.mobileOnlyActions}>
@@ -443,22 +557,32 @@ function NavbarContent() {
               <div className={styles.divider} />
 
               <div className={styles.drawerSection}>
-                <h3 className={styles.drawerSubTitle}>Preferences</h3>
-                <button className={styles.drawerLink} onClick={toggleTheme}>
-                  {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-                  {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-                </button>
-              </div>
-
-              <div className={styles.divider} />
-
-              <div className={styles.drawerSection}>
                 <button onClick={handleLogout} className={`${styles.drawerLink} ${styles.logoutText}`}>
                   <LogOut size={20} /> Logout
                 </button>
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Realtime Toast Notification */}
+      {toast && (
+        <div className={styles.notificationToast}>
+          <div className={styles.toastIcon}>
+            {toast.type === 'like' ? <TrendingUp size={16} /> : <Search size={16} />}
+          </div>
+          <div className={styles.toastContent}>
+            <p>{toast.message}</p>
+          </div>
+          <button 
+            onClick={() => setToast(null)} 
+            className={styles.toastClose}
+            aria-label="Close notification"
+            title="Close notification"
+          >
+            <X size={14} />
+          </button>
         </div>
       )}
     </>

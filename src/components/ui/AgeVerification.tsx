@@ -26,7 +26,7 @@ export default function AgeVerification() {
         <div className={styles.brand}>
           Lumina<span>.</span>
         </div>
-        <h1>Age Verification Required</h1>
+        <h2>Age Verification Required</h2>
         <p>
           This website contains adult-oriented content. You must be at least 18 years old or the age 
           of majority in the jurisdiction from which you are accessing this website to continue.

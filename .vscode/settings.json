@@ -2,5 +2,7 @@
   "deno.enable": true,
   "deno.enablePaths": ["supabase/functions"],
   "deno.importMap": "supabase/functions/import_map.json",
-  "deno.config": "supabase/functions/deno.json"
+  "deno.config": "supabase/functions/deno.json",
+  "chat.mcp.gallery.enabled": true,
+  "chat.mcp.assisted.nuget.enabled": true
 }

@@ -7,9 +7,10 @@ import styles from '@/app/video/[id]/VideoDetail.module.css';
 
 interface FollowButtonProps {
   followingId: string;
+  variant?: 'default' | 'avatar';
 }
 
-export default function FollowButton({ followingId }: FollowButtonProps) {
+export default function FollowButton({ followingId, variant = 'default' }: FollowButtonProps) {
   const [isFollowing, setIsFollowing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
@@ -43,16 +44,14 @@ export default function FollowButton({ followingId }: FollowButtonProps) {
 
   const handleFollow = async () => {
     if (!currentUserId) {
-      alert("Please login to follow creators!");
+      // alert("Please login to follow creators!");
       return;
     }
 
     if (currentUserId === followingId) {
-      alert("You cannot follow yourself!");
       return;
     }
 
-    // Optimistic Update: Instantaneous UI change!
     const wasFollowing = isFollowing;
     setIsFollowing(!wasFollowing);
 
@@ -81,11 +80,28 @@ export default function FollowButton({ followingId }: FollowButtonProps) {
     } catch (err) {
       console.error('Follow error:', err);
       setIsFollowing(wasFollowing);
-      alert("Something went wrong. Please try again.");
     }
   };
 
-  if (loading) return null;
+  if (loading || (currentUserId === followingId)) return null;
+
+  if (variant === 'avatar') {
+    if (isFollowing) return null; // TikTok hide follow button if already following? Or change icon.
+    
+    return (
+      <button 
+        className={styles.avatarFollowBtn} 
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          handleFollow();
+        }}
+        aria-label="Follow"
+      >
+        <span className={styles.plusIcon}>+</span>
+      </button>
+    );
+  }
 
   return (
     <button 
