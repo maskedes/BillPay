@@ -1,3 +1,4 @@
+process.noDeprecation = true;
 const { createClient } = require('@supabase/supabase-js');
 
 module.exports = async function handler(req, res) {

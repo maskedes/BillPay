@@ -1,3 +1,4 @@
+process.noDeprecation = true;
 const { sendSMS } = require('../lib/at');
 const { createClient } = require('@supabase/supabase-js');
 

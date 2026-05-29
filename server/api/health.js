@@ -1,3 +1,4 @@
+process.noDeprecation = true;
 // Health check / API list (Supabase dependency removed)
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');

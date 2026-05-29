@@ -1,5 +1,6 @@
 // Combined reprocess endpoint: enqueue, worker, monitor, trigger
 // Use ?action=enqueue|worker|monitor|trigger
+process.noDeprecation = true; // Suppress url.parse deprecation warning from deps
 const axios = require('axios');
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;

@@ -25,6 +25,10 @@ CREATE INDEX IF NOT EXISTS idx_reprocess_jobs_created_at ON public.reprocess_job
 -- Enable RLS
 ALTER TABLE public.reprocess_jobs ENABLE ROW LEVEL SECURITY;
 
+-- Grant permissions for service_role (required for internal server access)
+GRANT ALL ON TABLE public.reprocess_jobs TO postgres, service_role;
+GRANT ALL ON TABLE public.reprocess_jobs TO anon, authenticated;
+
 -- Policy: service key can do everything, public can only see their own jobs
 CREATE POLICY "Service can manage all jobs" ON public.reprocess_jobs
   USING (true)

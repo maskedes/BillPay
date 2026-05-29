@@ -1,3 +1,4 @@
+process.noDeprecation = true;
 const { createClient } = require('@supabase/supabase-js');
 const { getTransactionStatus } = require('../lib/pesapal');
 

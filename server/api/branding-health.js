@@ -1,3 +1,4 @@
+process.noDeprecation = true;
 // Checks reachability of the BRANDING_VIDEO_URL (server-side)
 export default async function handler(req, res) {
   const url = process.env.BRANDING_VIDEO_URL;

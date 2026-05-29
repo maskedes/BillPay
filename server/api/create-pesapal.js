@@ -1,3 +1,4 @@
+process.noDeprecation = true;
 const { createClient } = require('@supabase/supabase-js');
 const { getAuthToken, PESAPAL_URLS } = require('../lib/pesapal');
 

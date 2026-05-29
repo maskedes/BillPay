@@ -1,3 +1,4 @@
+process.noDeprecation = true;
 // Simple API route that redirects to the R2-hosted branding video.
 // If you set process.env.BRANDING_VIDEO_URL to the uploaded video URL, this handler redirects to it.
 
