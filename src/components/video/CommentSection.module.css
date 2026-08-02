@@ -4,6 +4,7 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: 24px;
+  overflow: hidden;
 }
 
 .title {
@@ -25,6 +26,9 @@
   padding: 8px 8px 8px 18px;
   border-radius: 99px;
   transition: all var(--transition);
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .commentForm:focus-within {
@@ -60,6 +64,36 @@
 .sendBtn:disabled {
   opacity: 0.4;
   background: var(--text-secondary);
+}
+
+/* Responsive: keep input inside box on small screens */
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+    margin-top: 20px;
+  }
+
+  .commentForm {
+    padding: 6px 6px 6px 14px;
+    gap: 8px;
+    border-radius: 24px;
+  }
+
+  .input {
+    font-size: 0.85rem;
+    min-width: 0;
+  }
+
+  .sendBtn {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .title {
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
 }
 
 .commentItem {

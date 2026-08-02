@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { Gift, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import styles from './DonateButton.module.css';
 
@@ -73,7 +73,9 @@ export default function DonateButton({ videoId, creatorId }: DonateButtonProps) 
         onClick={() => setIsOpen(true)}
         aria-label="Donate to creator"
       >
-        <Gift size={20} className={styles.giftIcon} /> 
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" className={styles.giftIcon} viewBox="0 0 16 16">
+          <path d="M3 2.5a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 0v.006c0 .07 0 .27-.038.494H15a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2.038A3 3 0 0 1 3 2.506zm1.068.5H7v-.5a1.5 1.5 0 1 0-3 0c0 .085.002.274.045.43zM9 3h2.932l.023-.07c.043-.156.045-.345.045-.43a1.5 1.5 0 0 0-3 0zm6 4v7.5a1.5 1.5 0 0 1-1.5 1.5H9V7zM2.5 16A1.5 1.5 0 0 1 1 14.5V7h6v9z"/>
+        </svg>
         <span className={styles.btnText}>Donate</span>
       </button>
 
@@ -90,7 +92,9 @@ export default function DonateButton({ videoId, creatorId }: DonateButtonProps) 
             </button>
             
             <div className={styles.modalHeader}>
-              <Gift size={32} className={styles.headerIcon} />
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" className={styles.headerIcon} viewBox="0 0 16 16">
+                <path d="M3 2.5a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 0v.006c0 .07 0 .27-.038.494H15a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2.038A3 3 0 0 1 3 2.506zm1.068.5H7v-.5a1.5 1.5 0 1 0-3 0c0 .085.002.274.045.43zM9 3h2.932l.023-.07c.043-.156.045-.345.045-.43a1.5 1.5 0 0 0-3 0zm6 4v7.5a1.5 1.5 0 0 1-1.5 1.5H9V7zM2.5 16A1.5 1.5 0 0 1 1 14.5V7h6v9z"/>
+              </svg>
               <h2>Support the Creator</h2>
               <p>Your donation helps creators keep making great content.</p>
             </div>

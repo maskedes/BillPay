@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { Search, Compass, Menu, User, Bell, Upload, LogOut, X, TrendingUp, Hash, Settings, CreditCard, Shield, Moon, Globe, Sun, Radio } from 'lucide-react';
+import { Search, Compass, Menu, Upload, LogOut, X, TrendingUp, Hash, CreditCard, Shield, Moon, Globe, Sun, Radio } from 'lucide-react';
 import { useState, useEffect, Suspense } from 'react';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { supabase } from '@/lib/supabase';
@@ -86,6 +86,32 @@ function NavbarContent() {
       }
     };
     init();
+
+    // Listen for country changes from settings page
+    const handleCountryChange = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.countryCode) {
+        setCountryCode(detail.countryCode);
+        localStorage.setItem('user-country', detail.countryCode);
+      }
+    };
+    window.addEventListener('countryChanged', handleCountryChange);
+    return () => {
+      window.removeEventListener('countryChanged', handleCountryChange);
+    };
+  }, []);
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest(`.${styles.popoverWrapper}`)) {
+        setShowNotifications(false);
+        setShowUserMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   const fetchNotifications = async (userId: string) => {
@@ -229,7 +255,7 @@ function NavbarContent() {
             <Menu size={24} />
           </button>
           <Link href="/" className={styles.logo}>
-            <img src="/logo.png" alt="Lumina Logo" className={styles.logoImage} />
+            <img src="/favicon.svg" alt="Lumina Logo" className={styles.logoImage} />
             <span className={styles.logoText}>LUMINA</span>
           </Link>
 
@@ -314,93 +340,79 @@ function NavbarContent() {
             </div>
           )}
 
-          <Link href="/upload">
-            <button className={styles.iconBtn} aria-label="Go to Creator Studio">
-              <Upload size={18} />
-            </button>
-          </Link>
+          <button
+            className={styles.iconBtn}
+            aria-label="Go to Creator Studio"
+            onClick={() => {
+              if (!user) {
+                window.dispatchEvent(new Event('auth-required'));
+                return;
+              }
+              router.push('/upload');
+            }}
+          >
+            <Upload size={18} />
+          </button>
           
-          <div className={styles.popoverWrapper}>
-            <button 
-              className={`${styles.iconBtn} ${styles.alwaysVisible}`} 
-              aria-label="Notifications"
-              onClick={toggleNotifications}
-            >
-              <Bell size={20} />
-              {unreadCount > 0 && <span className={styles.badge}>{unreadCount}</span>}
-            </button>
-            
-            {showNotifications && (
-              <div className={styles.dropdown}>
-                <div className={styles.dropdownHeader}>
-                  <h3>Notifications</h3>
-                  <Link href="/notifications" className={styles.viewAll} onClick={() => setShowNotifications(false)}>View All</Link>
-                </div>
-                {notifications.length > 0 ? notifications.map(n => (
-                  <Link href="/notifications" key={n.id} className={styles.notiItem} onClick={() => setShowNotifications(false)}>
-                    <p>{n.type === 'view' ? 'Someone watched your video' : n.type === 'like' ? 'Someone liked your video' : 'New interaction'}</p>
-                    <span>{new Date(n.created_at).toLocaleTimeString()}</span>
-                  </Link>
-                )) : (
-                  <p className={styles.emptyText}>No new notifications</p>
-                )}
-              </div>
-            )}
-          </div>
+          <button
+            className={`${styles.iconBtn} ${styles.alwaysVisible}`}
+            aria-label="Notifications"
+            onClick={() => {
+              if (!user) {
+                window.dispatchEvent(new Event('auth-required'));
+                return;
+              }
+              router.push('/notifications');
+            }}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2m.995-14.901a1 1 0 1 0-1.99 0A5 5 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901"/>
+            </svg>
+            {unreadCount > 0 && <span className={styles.badge}>{unreadCount}</span>}
+          </button>
 
+          {countryCode && (
+            <img 
+              src={getFlagUrl(countryCode)} 
+              alt={countryCode} 
+              className={styles.flagImgClickable}
+              title={`Detected region: ${countryCode}`}
+            />
+          )}
+          
           <div className={styles.popoverWrapper}>
             <button 
               className={styles.iconBtn} 
               aria-label="User Profile"
-              onClick={() => setShowUserMenu(!showUserMenu)}
+              onClick={() => {
+                if (user) {
+                  // Authenticated → go to manage account
+                  router.push('/account');
+                } else {
+                  // Not authenticated → show login/signup modal
+                  window.dispatchEvent(new Event('auth-required'));
+                }
+              }}
             >
               <div className={styles.profileWrapper}>
-                <User size={18} />
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                  <path fillRule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                </svg>
               </div>
             </button>
-
-            {showUserMenu && (
-              <div className={styles.dropdown}>
-                {user ? (
-                  <>
-                    <button 
-                      className={styles.menuItem} 
-                      onClick={() => {
-                        openProfilePanel();
-                      }}
-                    >
-                      <User size={18} /> My Profile
-                    </button>
-                    <button onClick={handleLogout} className={styles.menuItem}>
-                      <LogOut size={18} /> Logout
-                    </button>
-                  </>
-                ) : (
-                  <Link href="/login" className={styles.menuItem}>
-                    <User size={18} /> Login / Sign Up
-                  </Link>
-                )}
-              </div>
-            )}
           </div>
           
           <div className={styles.premiumContainer}>
-            {countryCode && (
-              <img 
-                src={getFlagUrl(countryCode)} 
-                alt={countryCode} 
-                className={styles.flagImgClickable}
-                title={`Premium available in ${countryCode} - Click to subscribe`}
-                onClick={() => router.push('/billing')}
-              />
-            )}
             <button className="premium-btn" onClick={() => router.push('/billing')}>GO PREMIUM</button>
             <Link href="/settings">
               <button 
                 className={styles.iconBtn} 
                 aria-label="Settings"
               >
-                <Settings size={18} />
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/>
+                </svg>
               </button>
             </Link>
           </div>
@@ -413,7 +425,7 @@ function NavbarContent() {
           <div className={styles.drawer} onClick={(e) => e.stopPropagation()}>
             <div className={styles.drawerHeader}>
               <Link href="/" className={styles.logo} onClick={() => setShowDrawer(false)}>
-                <img src="/logo.png" alt="Lumina Logo" className={styles.logoImage} />
+                <img src="/favicon.svg" alt="Lumina Logo" className={styles.logoImage} />
                 <span className={styles.logoText}>Lumina Pornz</span>
               </Link>
               <button 
@@ -484,7 +496,9 @@ function NavbarContent() {
                   onClick={() => setShowProfilePanel(false)}
                   aria-label="Account Settings"
                 >
-                  <Settings size={22} />
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/>
+                  </svg>
                 </Link>
                 <button 
                   className={styles.closeBtn} 
@@ -502,7 +516,9 @@ function NavbarContent() {
                    {user?.user_metadata?.avatar_url ? (
                      <img src={user.user_metadata.avatar_url} alt="Avatar" />
                    ) : (
-                     user?.email?.charAt(0).toUpperCase() || <User size={40} />
+                     user?.email?.charAt(0).toUpperCase() || (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" viewBox="0 0 16 16"><path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/><path fillRule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/></svg>
+                  )
                    )}
                 </div>
                 <h3>{user?.user_metadata?.full_name || user?.user_metadata?.username || user?.email?.split('@')[0] || 'User'}</h3>
@@ -522,7 +538,9 @@ function NavbarContent() {
                     View Public Profile
                   </Link>
                   <Link href="/settings" className={styles.miniSettingsBtn} onClick={() => setShowProfilePanel(false)}>
-                    <Settings size={18} />
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/>
+                    </svg>
                   </Link>
                 </div>
 
@@ -548,7 +566,9 @@ function NavbarContent() {
                     setShowNotifications(true);
                   }}
                 >
-                  <Bell size={20} /> Notifications
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2m.995-14.901a1 1 0 1 0-1.99 0A5 5 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901"/>
+                  </svg> Notifications
                 </button>
                 <Link href="/billing" className={styles.drawerLink} onClick={() => setShowProfilePanel(false)}><CreditCard size={20} /> Billing & Premium</Link>
                 <button className={styles.drawerLink}><Shield size={20} /> Privacy & Safety</button>

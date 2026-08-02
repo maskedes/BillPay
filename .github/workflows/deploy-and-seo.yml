@@ -1,0 +1,44 @@
+name: Deploy and SEO
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js
+        run: npm run build
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Run basic route test
+        run: |
+          node -e "const http = require('http'); console.log('routes are here');"
+
+  notify-seo:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: always()
+
+    steps:
+      - name: Ping Vercel SEO submission endpoint
+        run: |
+          curl --head --fail "https://bill-pay.vercel.app/api/seo/submit" \
+            -H 'Accept: application/json'

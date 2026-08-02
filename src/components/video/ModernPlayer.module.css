@@ -19,11 +19,11 @@
 .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, transparent 40%, transparent 60%, rgba(0,0,0,0.4) 100%);
+  background: linear-gradient(0deg, rgba(0,0,0,0.35) 0%, transparent 35%, transparent 65%, rgba(0,0,0,0.25) 100%);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 10;
 }
 
@@ -44,24 +44,21 @@
 }
 
 .centerIcon {
-  background: rgba(var(--accent-rgb), 0.9);
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 32px rgba(var(--accent-rgb), 0.4);
   transition: transform 0.2s ease;
 }
 
 .centerControls:hover .centerIcon {
-  transform: scale(1.1);
+  transform: scale(1.15);
 }
 
 .bottomBar {
-  padding: 24px;
-  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  padding: 16px 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
 }
 
 .progressContainer {
@@ -91,7 +88,7 @@
 .leftGroup, .rightGroup {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
 }
 
 .iconBtn {
@@ -135,5 +132,55 @@
 .retryBtn:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.4);
+}
+
+/* ── Responsive: tablet ── */
+@media (max-width: 768px) {
+  .centerIcon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bottomBar {
+    padding: 16px;
+  }
+
+  .leftGroup, .rightGroup {
+    gap: 14px;
+  }
+
+  .progressContainer {
+    margin-bottom: 14px;
+  }
+}
+
+/* ── Responsive: mobile ── */
+@media (max-width: 480px) {
+  .centerIcon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .bottomBar {
+    padding: 10px 8px;
+  }
+
+  .leftGroup, .rightGroup {
+    gap: 8px;
+  }
+
+  .progressContainer {
+    height: 3px;
+    margin-bottom: 8px;
+  }
+
+  .iconBtn {
+    opacity: 0.9;
+  }
+
+  .iconBtn svg {
+    width: 18px;
+    height: 18px;
+  }
 }
 

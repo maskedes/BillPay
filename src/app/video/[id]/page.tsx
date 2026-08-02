@@ -99,11 +99,6 @@ export default async function VideoDetailPage({ params }: { params: { id: string
                       video.profiles?.username?.charAt(0) || 'A'
                     )}
                     
-                    {video.profiles?.is_verified && (
-                      <div className={styles.avatarVerifiedBadge}>
-                        <CheckCircle2 size={10} fill="var(--accent)" color="white" />
-                      </div>
-                    )}
                     {!isOwner && <FollowButton followingId={video.user_id} variant="avatar" />}
                   </div>
                 </Link>
@@ -111,7 +106,7 @@ export default async function VideoDetailPage({ params }: { params: { id: string
                   <Link href={`/actor/${encodeURIComponent(video.profiles?.username || 'Anonymous')}`} className={styles.authorLink}>
                     <div className={styles.authorRow}>
                       <h3 className={styles.author}>{video.profiles?.username || 'Anonymous'}</h3>
-                      {video.profiles?.is_verified && <CheckCircle2 size={16} className={styles.verifiedIcon} />}
+                      {video.profiles?.is_verified && <img src="/verified-badge.png" alt="Verified" className={styles.verifiedIcon} />}
                     </div>
                   </Link>
                   <p className={styles.subs}>Verified Content Creator</p>
@@ -147,19 +142,11 @@ export default async function VideoDetailPage({ params }: { params: { id: string
               />
             </div>
             
-            <div className={styles.descriptionBox}>
-              <div className={styles.meta}>
-                <span>{formatCount(video.likes_count)} likes</span>
-                <span>{new Date(video.created_at).toLocaleDateString()}</span>
-              </div>
-              <Tags tags={tags} />
-              <p className={styles.description}>
-                {video.caption || 'No description provided.'}
-              </p>
-            </div>
+
 
             <CommentSection videoId={params.id} />
           </div>
+
         </div>
 
         <aside className={styles.secondaryContent}>
@@ -175,7 +162,7 @@ export default async function VideoDetailPage({ params }: { params: { id: string
                 title={v.caption || ''}
                 author={v.profiles?.username || ''}
                 authorAvatar={v.profiles?.avatar_url || ''}
-                views={`${v.likes_count || 0}`}
+                views={`${v.views_count || v.likes_count || 0}`}
                 postedAt={new Date(v.created_at).toLocaleDateString()}
                 verified={v.profiles?.is_verified}
                 isPremium={v.is_premium}

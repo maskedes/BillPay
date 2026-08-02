@@ -89,13 +89,11 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #6b21a8, var(--accent));
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
   font-size: 1.1rem;
-  overflow: visible;
   border: 2px solid var(--glass-border);
   flex-shrink: 0;
   transition: border-color var(--transition);
@@ -107,6 +105,51 @@
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatarVerifiedBadge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.verifiedBadgeImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.avatarFollowBtn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent, #8b5cf6);
+  border: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  font-size: 0.65rem;
+  font-weight: 700;
+  transition: transform 0.15s ease;
+  line-height: 1;
+}
+
+.avatarFollowBtn:hover {
+  transform: scale(1.2);
 }
 
 .author {
@@ -119,7 +162,9 @@
 }
 
 .verifiedIcon {
-  color: var(--accent);
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
 }
 
 .subs {
@@ -167,8 +212,8 @@
 }
 
 .sideGrid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 12px;
 }
 
@@ -190,9 +235,63 @@
   margin-bottom: 24px;
 }
 
-@media (max-width: 1200px) {
+/* ── Action Buttons ── */
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.actionBtn:hover {
+  background: rgba(var(--accent-rgb), 0.15);
+  border-color: rgba(var(--accent-rgb), 0.4);
+  color: var(--accent);
+}
+
+.actionBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.liked {
+  background: rgba(var(--accent-rgb), 0.15);
+  border-color: rgba(var(--accent-rgb), 0.4);
+  color: var(--accent);
+}
+
+.rightActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.deleteBtn {
+  border-color: rgba(255, 77, 77, 0.3) !important;
+}
+
+.deleteBtn:hover {
+  background: rgba(255, 77, 77, 0.15) !important;
+  border-color: rgba(255, 77, 77, 0.5) !important;
+}
+
+@media (max-width: 1400px) {
   .secondaryContent {
     width: 100%;
+  }
+
+  .sideGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 }
 
@@ -200,59 +299,83 @@
   .mainContent {
     padding: 16px;
   }
-  
-  .sideGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 16px;
-  }
 }
 
-/* Mobile: compact action buttons (like/comment/share/donate) */
+/* ── Mobile: compact action buttons (like/comment/share/donate) ── */
 @media (max-width: 480px) {
   .actionRow {
     gap: 8px;
-    align-items: center;
+    align-items: stretch;
   }
 
   .actionRow > .channelInfo {
-    flex: 1 1 0;
+    flex: 1 1 100%;
     min-width: 0;
-    margin-right: 8px;
+    margin-bottom: 2px;
   }
 
-  .actionRow > div:last-child {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .actionRow > div:last-child button {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 8px;
-    border-radius: 10px;
-    background: var(--bg-card);
-    border: 1px solid var(--glass-border);
-    color: var(--text-primary);
-    font-weight: 600;
-    min-width: 40px;
+  .avatar {
+    width: 36px;
     height: 36px;
   }
 
-  /* Hide textual labels/counts to save space; keep icons visible */
-  .actionRow > div:last-child button span {
-    display: none;
+  .author {
+    font-size: 0.85rem;
   }
 
-  /* Make SVG icons inherit color and scale nicely */
-  .actionRow > div:last-child button svg {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 18px;
-    fill: none;
-    stroke: currentColor;
+  .title {
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+
+  .descriptionBox {
+    padding: 12px;
+    margin-top: 10px;
+  }
+
+  .description {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .meta {
+    font-size: 0.78rem;
+  }
+
+  /* Right actions: force into a tight flex row that wraps to 2 rows if needed */
+  .rightActions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  /* All buttons: pill → rounded-rect, compact */
+  .actionBtn,
+  .rightActions button {
+    padding: 5px 10px !important;
+    border-radius: 10px !important;
+    font-size: 0.78rem !important;
+    gap: 5px !important;
+    min-width: 34px;
+    height: 32px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  /* Hide text labels (keep icons only) */
+  .actionBtn span,
+  .rightActions button span {
+    display: none !important;
+  }
+
+  /* Uniform SVG icon size */
+  .actionBtn svg,
+  .rightActions button svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex-shrink: 0;
   }
 }
 

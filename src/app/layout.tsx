@@ -12,6 +12,14 @@ const AgeVerification = dynamic(() => import("@/components/ui/AgeVerification"),
   ssr: false,
 });
 
+const CookieConsent = dynamic(() => import("@/components/ui/CookieConsent"), {
+  ssr: false,
+});
+
+const AuthModal = dynamic(() => import("@/components/ui/AuthModal"), {
+  ssr: false,
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://lumina.qd.je'),
   title: {
@@ -22,8 +30,11 @@ export const metadata: Metadata = {
   applicationName: "Lumina Pornz",
   authors: [{ name: "Lumina Team" }],
   keywords: ["video streaming", "premium content", "billpay", "lumina", "creators"],
+  other: {
+    "RATING": "RTA-5042-1996-1400-1577-RTA",
+  },
   verification: {
-    google: "2pvaEoJgPcH3QAEb9qp3UfVl7_bvXmvu2Tomlq2MT0Q",
+    google: "google7fd2a7d70091e49f.html",
     yandex: "0e14b3bdd52f78d7",
   },
   openGraph: {
@@ -48,10 +59,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "any" },
       { url: "/favicon.png", type: "image/png", sizes: "32x32" }
     ],
-    apple: "/favicon.png",
+    apple: "/favicon.svg",
   }
 };
 
@@ -79,12 +91,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <meta name="google-site-verification" content="P3HEIVpIfOjyuvny3l6sDw-_Xx6VHWX4TlWLVHOacuo" />
+        <script src="https://analytics.ahrefs.com/analytics.js" data-key="veInkisBTXod+sttF23lIw" async></script>
         {supabaseUrl && (
           <>
             <link rel="preconnect" href={supabaseUrl} crossOrigin="anonymous" />
             <link rel="dns-prefetch" href={supabaseUrl} />
             <link rel="preconnect" href="https://pub-6de60f78482f425fb30f09693438335d.r2.dev" crossOrigin="anonymous" />
-            <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+            <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+            <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
             <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
           </>
         )}
@@ -109,6 +124,7 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <AgeVerification />
+          <AuthModal />
           <AdLogic />
           <h1 className="sr-only">Lumina Pornz - Premium Streaming & High-Performance Video Platform</h1>
           <main>{children}</main>
@@ -134,7 +150,6 @@ export default function RootLayout({
               src="https://www.profitablecpmratenetwork.com/wikuukbajm?key=5165e08d7f20581abc3556c62d6fc96d" 
               strategy="afterInteractive"
             />
-            <div id="container-fbe802a2ed4e372bc0c6e50d3747b233"></div>
           </>
         )}
       </body>

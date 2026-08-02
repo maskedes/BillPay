@@ -72,14 +72,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }));
 
-    const tagRoutes = popularTags.map((tag) => ({
-      url: `${baseUrl}/?q=${encodeURIComponent(tag)}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.5,
-    }));
-
-    return [...staticRoutes, ...profileRoutes, ...videoRoutes, ...categoryRoutes, ...tagRoutes];
+    // Avoid exposing search result and query URLs in the sitemap.
+    // Search pages use query params (e.g. `/?q=...`) and are poor candidates for indexing.
+    // Return only core static, profile and video routes here.
+    return [...staticRoutes, ...profileRoutes, ...videoRoutes];
   } catch (e) {
     return staticRoutes;
   }

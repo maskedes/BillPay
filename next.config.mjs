@@ -29,7 +29,7 @@ const nextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: *; font-src 'self' data:; connect-src 'self' * https://pub-6de60f78482f425fb30f09693438335d.r2.dev; media-src 'self' blob: https://pub-6de60f78482f425fb30f09693438335d.r2.dev; frame-src 'self' *;",
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.vercel-scripts.com https://*.infolinks.com https://*.profitablecpmratenetwork.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: *; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' * https://pub-6de60f78482f425fb30f09693438335d.r2.dev; media-src 'self' blob: https://pub-6de60f78482f425fb30f09693438335d.r2.dev; frame-src 'self' *;",
           },
         ],
       },

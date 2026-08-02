@@ -47,7 +47,7 @@ export default function Footer() {
             <h4>Explore</h4>
             <Link href="/models">Models & Creators</Link>
             <Link href="/live">Live Streaming</Link>
-            <Link href="/upload">Creator Studio</Link>
+            <a href="https://e-porn-dashboard.vercel.app" target="_blank" rel="noopener noreferrer">Creator Studio</a>
           </div>
         </div>
 

@@ -7,6 +7,11 @@
   gap: 0.5rem;
 }
 
+/* Hide entire wrapper when no ad content is loaded */
+.adWrapper:has(.adContent:empty) {
+  display: none;
+}
+
 .adLabel {
   font-size: 0.7rem;
   text-transform: uppercase;
@@ -20,8 +25,7 @@
   max-width: 1200px;
   min-height: 100px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px border;
-  border-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 12px;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -31,6 +35,19 @@
   overflow: hidden;
   position: relative;
   transition: all 0.3s ease;
+}
+
+/* When empty (no ad loaded), collapse completely - no black box */
+.adContent:empty {
+  min-height: 0 !important;
+  height: 0;
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
 }
 
 .adContent:hover {
@@ -51,5 +68,10 @@
   .adContent {
     min-height: 60px;
     border-radius: 8px;
+  }
+
+  .adContent:empty {
+    min-height: 0 !important;
+    height: 0;
   }
 }

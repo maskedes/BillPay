@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Play, Pause, Volume2, VolumeX, Maximize, RotateCcw } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, RotateCcw } from 'lucide-react';
 import styles from './ModernPlayer.module.css';
 
 interface ModernPlayerProps {
@@ -19,7 +19,6 @@ const ModernPlayer = ({ src, poster, autoPlay = true }: ModernPlayerProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const originalSrcRef = useRef<string>(src);
-  const [isPreroll, setIsPreroll] = useState(false);
 
   const resetControlsTimeout = useCallback(() => {
     if (controlsTimeoutRef.current) {
@@ -30,7 +29,7 @@ const ModernPlayer = ({ src, poster, autoPlay = true }: ModernPlayerProps) => {
       if (videoRef.current && !videoRef.current.paused) {
         setShowControls(false);
       }
-    }, 3000); // 3 seconds of dormancy
+    }, 1500); // 1.5 seconds of dormancy
   }, []);
 
   useEffect(() => {
@@ -47,17 +46,6 @@ const ModernPlayer = ({ src, poster, autoPlay = true }: ModernPlayerProps) => {
 
     const handleError = () => {
       console.error("ModernPlayer: Video failed to load.");
-      // If preroll failed, switch to main once
-      if (isPreroll && videoRef.current) {
-        console.warn('Preroll failed, switching to main video');
-        setIsPreroll(false);
-        videoRef.current.src = originalSrcRef.current || src;
-        // Restore user mute preference for main video
-        videoRef.current.muted = isMuted;
-        videoRef.current.load();
-        videoRef.current.play().catch(() => {});
-        return;
-      }
       setLoadError(true);
     };
 
@@ -66,59 +54,31 @@ const ModernPlayer = ({ src, poster, autoPlay = true }: ModernPlayerProps) => {
     video.addEventListener('timeupdate', handleTimeUpdate);
     video.addEventListener('error', handleError);
 
-    // AutoPlay logic - attempt preroll first, then main src
-    const PREROLL_ENDPOINT = '/api/branding-video';
-    const tryPlayMain = () => {
-      if (!video) return;
-      video.src = originalSrcRef.current || src;
-      setIsPreroll(false);
-      video.load();
-      video.play().catch((err) => {
-        if (err.name !== 'AbortError' && err.name !== 'NotSupportedError') {
-          console.warn('Autoplay main blocked/failed:', err);
-        }
-      });
-    };
-
+    // Direct autoplay (branding/preroll removed)
     if (autoPlay) {
       try {
-        video.src = PREROLL_ENDPOINT;
-        setIsPreroll(true);
-        // Mute preroll so browsers allow autoplay
-        video.muted = true;
+        video.src = originalSrcRef.current || src;
+        video.muted = true; // Mute so browsers allow autoplay
         video.load();
-        video.play().catch(() => {
-          // preroll couldn't autoplay; try main
-          tryPlayMain();
+        video.play().catch((err) => {
+          if (err.name !== 'AbortError' && err.name !== 'NotSupportedError') {
+            console.warn('Autoplay blocked/failed:', err);
+          }
         });
       } catch (err) {
-        tryPlayMain();
+        console.warn('Autoplay error:', err);
       }
     }
-
-    // When preroll ends, switch to main
-    const handleEnded = () => {
-      if (isPreroll && videoRef.current) {
-        setIsPreroll(false);
-        videoRef.current.src = originalSrcRef.current || src;
-        // Restore user mute preference for main video
-        videoRef.current.muted = isMuted;
-        videoRef.current.load();
-        videoRef.current.play().catch(() => {});
-      }
-    };
-
-    video.addEventListener('ended', handleEnded);
 
     return () => {
       video.removeEventListener('play', handlePlay);
       video.removeEventListener('pause', handlePause);
       video.removeEventListener('timeupdate', handleTimeUpdate);
       video.removeEventListener('error', handleError);
-      video.removeEventListener('ended', handleEnded);
+      // (ended listener removed with branding)
       if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
     };
-  }, [autoPlay, isPreroll, src]);
+  }, [autoPlay, src]);
 
   const togglePlay = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -195,9 +155,9 @@ const ModernPlayer = ({ src, poster, autoPlay = true }: ModernPlayerProps) => {
 
         <div className={styles.centerControls} onClick={togglePlay}>
           {isPlaying ? (
-             <Pause size={64} color="white" className={styles.centerIcon} />
+             <Pause size={24} color="white" className={styles.centerIcon} />
           ) : (
-             <Play size={64} color="white" className={styles.centerIcon} fill="white" />
+             <Play size={24} color="white" className={styles.centerIcon} fill="white" />
           )}
         </div>
 
@@ -233,7 +193,9 @@ const ModernPlayer = ({ src, poster, autoPlay = true }: ModernPlayerProps) => {
                 title="Fullscreen"
                 aria-label="Fullscreen"
               >
-                <Maximize size={24} />
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" className="bi bi-arrows-fullscreen" viewBox="0 0 16 16">
+                  <path fillRule="evenodd" d="M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707m4.344 0a.5.5 0 0 1 .707 0l4.096 4.096V11.5a.5.5 0 1 1 1 0v3.975a.5.5 0 0 1-.5.5H11.5a.5.5 0 0 1 0-1h2.768l-4.096-4.096a.5.5 0 0 1 0-.707m0-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707m-4.344 0a.5.5 0 0 1-.707 0L1.025 1.732V4.5a.5.5 0 0 1-1 0V.525a.5.5 0 0 1 .5-.5H4.5a.5.5 0 0 1 0 1H1.732l4.096 4.096a.5.5 0 0 1 0 .707"/>
+                </svg>
               </button>
             </div>
           </div>

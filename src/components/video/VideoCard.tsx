@@ -3,7 +3,7 @@
 import React, { memo, useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { MoreVertical, Play, CheckCircle2, User } from 'lucide-react';
+import { Play, User } from 'lucide-react';
 import styles from './VideoCard.module.css';
 
 interface VideoCardProps {
@@ -40,10 +40,28 @@ function VideoCard({
   variant = 'standard'
 }: VideoCardProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const [hoverPreviewsEnabled, setHoverPreviewsEnabled] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  // Read localStorage after mount (SSR-safe)
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      setHoverPreviewsEnabled(localStorage.getItem('video-previews') !== 'false');
+    }
+  }, []);
+
+  // Listen for setting changes from Settings page
+  useEffect(() => {
+    const handler = (e: Event) => {
+      setHoverPreviewsEnabled((e as CustomEvent).detail);
+    };
+    window.addEventListener('video-previews-changed', handler);
+    return () => window.removeEventListener('video-previews-changed', handler);
+  }, []);
+
+  useEffect(() => {
+    if (!hoverPreviewsEnabled) return;
     if (isHovered && videoRef.current) {
       // Small delay before playing to prevent accidental plays while scrolling
       hoverTimeoutRef.current = setTimeout(() => {
@@ -59,7 +77,7 @@ function VideoCard({
     return () => {
       if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     };
-  }, [isHovered]);
+  }, [isHovered, hoverPreviewsEnabled]);
   const isAccount = contentType === 'account';
   const href = isAccount ? `/profile/${id}` : (externalUrl ? `/video/external?url=${encodeURIComponent(externalUrl)}&title=${encodeURIComponent(title)}&thumb=${encodeURIComponent(thumbnail)}&type=${contentType}` : `/video/${id}`);
 
@@ -71,10 +89,12 @@ function VideoCard({
     return val;
   };
 
+  const displayTitle = title && title !== 'Untitled' ? title : 'Untitled Video';
+
   return (
     <Link 
       href={href} 
-      className={`${styles.card} ${isAccount ? styles.accountCard : ''} ${variant === 'compact' ? styles.compact : ''}`}
+      className={`${styles.card} ${variant === 'compact' ? styles.compact : ''}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -92,9 +112,9 @@ function VideoCard({
         {thumbnail ? (
           <Image 
             src={thumbnail} 
-            alt={title} 
+            alt={displayTitle} 
             fill 
-            className={`${styles.thumbnail} ${isAccount ? styles.avatarThumbnail : ''}`}
+            className={styles.thumbnail}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             referrerPolicy="no-referrer"
             priority={false}
@@ -105,9 +125,6 @@ function VideoCard({
           </div>
         )}
         {contentType === 'video' && <div className={styles.duration}>{duration}</div>}
-        <div className={styles.qualityBadge}>
-          {isAccount ? 'Creator' : contentType === 'image' ? 'IMG' : (isPremium ? 'PREMIUM' : '4K')}
-        </div>
         <div className={styles.overlay}>
            <div className={styles.playCircle}>
              {contentType === 'video' ? <Play fill="white" size={variant === 'compact' ? 16 : 24} /> : isAccount ? <User size={24} /> : null}
@@ -115,21 +132,12 @@ function VideoCard({
         </div>
       </div>
     
-      <div className={styles.content}>
-        <h3 className={styles.title} title={title}>{title}</h3>
-        <div className={styles.meta}>
-          <div className={styles.avatar}>
-            {authorAvatar ? (
-              <img src={authorAvatar} alt={author} />
-            ) : (
-              author.charAt(0).toUpperCase()
-            )}
-          </div>
-          <span className={styles.author}>{author}</span>
-          <div className={styles.stats}>
-            <span>{formatViews(views)} views</span>
-          </div>
-        </div>
+      <h3 className={styles.title} title={displayTitle}>{displayTitle}</h3>
+      <div className={styles.meta}>
+        <span className={styles.author}>{author || 'Anonymous'}</span>
+        {verified && <img src="/verified-badge.png" alt="Verified" className={styles.verifiedBadge} />}
+        <span className={styles.dot}>·</span>
+        <span>{formatViews(views)} views</span>
       </div>
     </Link>
 

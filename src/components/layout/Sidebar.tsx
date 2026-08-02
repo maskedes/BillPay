@@ -25,7 +25,7 @@ const navItems = [
   { href: '/live', label: 'Live', icon: Radio },
   { divider: true },
   { section: 'Creator' },
-  { href: '/upload', label: 'Creator Studio', icon: Upload },
+  { href: 'https://e-porn-dashboard.vercel.app', label: 'Creator Studio', icon: Upload },
 ];
 
 export default function Sidebar(props: SidebarProps) {

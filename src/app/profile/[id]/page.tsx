@@ -150,7 +150,7 @@ export default async function ProfilePage({
                 duration="00:00"
                 title={video.caption || 'Untitled Content'}
                 author={video.profiles?.username || 'Anonymous'}
-                views={`${video.likes_count}`}
+                views={`${video.views_count || video.likes_count || 0}`}
                 postedAt={new Date(video.created_at).toLocaleDateString()}
                 verified={video.profiles?.is_verified || false}
               />

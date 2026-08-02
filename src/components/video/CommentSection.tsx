@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
-import { Send, Trash2, MessageSquare, Reply, ChevronDown, ChevronUp, CheckCircle2 } from 'lucide-react';
+import { Send, Trash2, Reply, ChevronDown, ChevronUp, CheckCircle2 } from 'lucide-react';
 import styles from './CommentSection.module.css';
 
 interface Comment {
@@ -247,53 +247,55 @@ export default function CommentSection({ videoId }: CommentSectionProps) {
     </div>
   );
 
+  // Render nothing when collapsed — only the Comment button in ActionButtons can open it
+  if (!showSection) return null;
+
   return (
     <div className={styles.container}>
-      {/* Header — always visible, acts as toggle */}
-      <h3 className={styles.title} onClick={() => setShowSection(prev => !prev)} style={{ cursor: 'pointer' }}>
-        <MessageSquare size={20} />
+      {/* Header — acts as toggle to close */}
+      <h3 className={styles.title} onClick={() => setShowSection(false)} style={{ cursor: 'pointer' }}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6-.097 1.016-.417 2.13-.771 2.966-.079.186.074.394.273.362 2.256-.37 3.597-.938 4.18-1.234A9 9 0 0 0 8 15"/>
+        </svg>
         <span>Comments ({comments.length})</span>
-        {showSection ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+        <ChevronUp size={18} />
       </h3>
 
-      {/* Entire section hidden/shown */}
-      {showSection && (
-        <div className={styles.sectionBody}>
-          {/* Comment input */}
-          {userId ? (
-            <form onSubmit={handleSubmit} className={styles.commentForm}>
-              <input
-                id="comment-input"
-                type="text"
-                placeholder="Add a comment..."
-                className={styles.input}
-                value={newComment}
-                onChange={(e) => setNewComment(e.target.value)}
-                autoFocus
-              />
-              <button
-                type="submit"
-                className={styles.sendBtn}
-                disabled={!newComment.trim()}
-                title="Send comment"
-                aria-label="Send comment"
-              >
-                <Send size={18} />
-              </button>
-            </form>
-          ) : (
-            <p className={styles.loginHint}>Please login to post a comment.</p>
-          )}
+      <div className={styles.sectionBody}>
+        {/* Comment input */}
+        {userId ? (
+          <form onSubmit={handleSubmit} className={styles.commentForm}>
+            <input
+              id="comment-input"
+              type="text"
+              placeholder="Add a comment..."
+              className={styles.input}
+              value={newComment}
+              onChange={(e) => setNewComment(e.target.value)}
+              autoFocus
+            />
+            <button
+              type="submit"
+              className={styles.sendBtn}
+              disabled={!newComment.trim()}
+              title="Send comment"
+              aria-label="Send comment"
+            >
+              <Send size={18} />
+            </button>
+          </form>
+        ) : (
+          <p className={styles.loginHint}>Please login to post a comment.</p>
+        )}
 
-          {/* Comment list */}
-          <div className={styles.commentList}>
-            {topComments.map(comment => renderComment(comment))}
-            {topComments.length === 0 && !loading && (
-              <div className={styles.emptyState}>No comments yet. Be the first to share your thoughts!</div>
-            )}
-          </div>
+        {/* Comment list */}
+        <div className={styles.commentList}>
+          {topComments.map(comment => renderComment(comment))}
+          {topComments.length === 0 && !loading && (
+            <div className={styles.emptyState}>No comments yet. Be the first to share your thoughts!</div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

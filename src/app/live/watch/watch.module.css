@@ -1,0 +1,222 @@
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 10% 20%, rgba(255, 0, 85, 0.05) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, rgba(0, 204, 255, 0.05) 0%, transparent 40%);
+}
+
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px;
+  padding-top: calc(var(--nav-height, 64px) + 24px);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+    padding-top: calc(var(--nav-height, 64px) + 16px);
+  }
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #fff 0%, #888 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.liveTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ff0055;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: blink 1.4s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.playerBox {
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: var(--radius-lg, 16px);
+  overflow: hidden;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.streamTitle {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.watching {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #00ff88;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.providerTag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary, #888);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.15));
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.chatBox {
+  margin-top: 24px;
+  padding: 18px 20px;
+  background: var(--bg-card, #15151a);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+  border-radius: var(--radius-lg, 16px);
+}
+
+.chatBox h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.chatHint {
+  color: var(--text-secondary, #999);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* ---------------- Stream picker (no src) ---------------- */
+.picker {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--bg-card, #15151a);
+  border: 1px dashed var(--glass-border, rgba(255, 255, 255, 0.18));
+  border-radius: var(--radius-lg, 16px);
+}
+
+.pickerIcon {
+  color: #ff0055;
+  margin-bottom: 16px;
+}
+
+.picker h2 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.picker p {
+  color: var(--text-secondary, #999);
+  margin-bottom: 24px;
+}
+
+.demoList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto 24px;
+}
+
+.demoCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.demoCard:hover {
+  border-color: var(--accent, #ff0055);
+  background: rgba(255, 0, 85, 0.08);
+}
+
+.demoLive {
+  background: #ff0055;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.pasteRow {
+  max-width: 640px;
+  margin: 0 auto 12px;
+}
+
+.pasteInput {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.16));
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.pasteInput:focus {
+  border-color: var(--accent, #ff0055);
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #888);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.5;
+}

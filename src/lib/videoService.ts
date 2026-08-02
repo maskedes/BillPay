@@ -38,7 +38,8 @@ export const getVideos = unstable_cache(
     limit: number = 48,
     lastCreatedAt?: string,
     lastId?: string,
-    type?: 'video' | 'image'
+    type?: 'video' | 'image',
+    page?: number
   ) => {
     let query = supabase
       .from('videos')
@@ -59,8 +60,11 @@ export const getVideos = unstable_cache(
       query = query.or(`caption.ilike.%${search}%,category.ilike.%${search}%,tags.ilike.%${search}%`);
     }
     
-    if (type && (type === 'video' || type === 'image')) {
-      query = query.eq('type', type);
+    // Default to videos only unless images are explicitly requested
+    if (type === 'image') {
+      query = query.eq('type', 'image');
+    } else {
+      query = query.eq('type', 'video');
     }
 
     if (sortBy === 'newest') {
@@ -73,7 +77,7 @@ export const getVideos = unstable_cache(
       query = query.order('duration', { ascending: true });
     }
 
-    // Cursor-based pagination
+    // Cursor-based pagination (for infinite scroll)
     if (lastCreatedAt) {
       if (sortBy === 'newest') {
         query = query.lt('created_at', lastCreatedAt);
@@ -82,7 +86,14 @@ export const getVideos = unstable_cache(
       }
     }
 
-    query = query.limit(limit);
+    // Offset-based pagination (for page navigation)
+    if (page !== undefined && page > 0) {
+      const from = page * limit;
+      const to = from + limit - 1;
+      query = query.range(from, to);
+    } else {
+      query = query.limit(limit);
+    }
 
     const { data, error, count } = await query;
 
@@ -97,7 +108,7 @@ export const getVideos = unstable_cache(
     };
   },
   ['videos-grid'],
-  { revalidate: 60, tags: ['videos'] }
+  { revalidate: 60, tags: ['videos-v2'] }
 );
 
 export async function getVideoById(id: string) {

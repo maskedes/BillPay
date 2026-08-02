@@ -63,7 +63,7 @@ export default function ActorProfilePage() {
               title={v.caption || ''}
               author={v.profiles?.username || ''}
               authorAvatar={v.profiles?.avatar_url || ''}
-              views={`${v.likes_count || 0}`}
+              views={`${v.views_count || v.likes_count || 0}`}
               postedAt={new Date(v.created_at).toLocaleDateString()}
               verified={v.profiles?.is_verified}
               isPremium={v.is_premium}

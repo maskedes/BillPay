@@ -7,9 +7,9 @@ export default function PrivacyPage() {
   return (
     <div className={styles.wrapper}>
       <Navbar />
-      <main style={{ padding: '80px 24px', maxWidth: '800px', margin: '0 auto', color: '#fff', lineHeight: '1.6' }}>
-        <h1 style={{ marginBottom: '32px', fontSize: '2.5rem' }}>Privacy Policy</h1>
-        <p style={{ color: '#aaa', marginBottom: '24px' }}>Effective Date: April 2, 2026</p>
+      <main style={{ padding: '80px 24px', maxWidth: '800px', margin: '0 auto', lineHeight: '1.6' }}>
+        <h1 style={{ marginBottom: '32px', fontSize: '2.5rem', color: '#ff4d00' }}>Privacy Policy</h1>
+        <p style={{ color: '#666', marginBottom: '40px', fontSize: '0.9rem' }}>Effective Date: April 2, 2026</p>
         
         <section style={{ marginBottom: '40px' }}>
           <h2 style={{ fontSize: '1.5rem', marginBottom: '16px', color: '#ff4d00' }}>1. Information We Collect</h2>

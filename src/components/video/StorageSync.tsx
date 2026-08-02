@@ -1,27 +1,32 @@
 "use client";
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
 
 export default function StorageSync() {
   useEffect(() => {
-    // Attempt to trigger auto-sync on mount
+    let syncing = false;
+
     const triggerSync = async () => {
+      // Prevent overlapping sync calls (race condition guard)
+      if (syncing) return;
+      syncing = true;
       try {
-        // We call r2-manager to check for new videos in 'porn' and avatars in 'avatars'
         await supabase.functions.invoke('r2-manager', {
           body: { action: 'sync-all' }
         });
       } catch (err) {
         console.error('Storage sync failed:', err);
+      } finally {
+        syncing = false;
       }
     };
 
-    // Initial sync
+    // Initial sync on mount
     triggerSync();
 
-    // Set up a 1-second interval to keep the feed fresh as requested
-    const interval = setInterval(triggerSync, 1000);
+    // Sync every 30 seconds instead of every 1 second to prevent duplicates
+    const interval = setInterval(triggerSync, 30000);
 
     return () => clearInterval(interval);
   }, []);

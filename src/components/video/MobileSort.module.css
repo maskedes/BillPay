@@ -6,19 +6,19 @@
 .trigger {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  padding: 6px 12px;
-  color: var(--text-primary);
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  color: var(--text-secondary);
   font-size: 0.8rem;
-  font-weight: 700;
-  transition: all var(--transition);
+  font-weight: 600;
+  transition: color var(--transition);
+  cursor: pointer;
 }
 
 .trigger:hover {
-  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .overlay {

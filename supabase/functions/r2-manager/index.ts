@@ -164,6 +164,148 @@ serve(async (req: Request) => {
       }
     }
 
+    if (action === "r2-event") {
+      // Webhook handler for Cloudflare R2 Event Notifications
+      // Called by the Cloudflare Queue consumer worker when objects are created/deleted in R2
+      const { eventType, objectKey, objectSize, etag } = body;
+
+      if (!eventType || !objectKey) {
+        return new Response(
+          JSON.stringify({ error: "eventType and objectKey are required" }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      // Only process events for the main bucket under uploads/ prefix
+      if (!objectKey.startsWith("uploads/")) {
+        return new Response(
+          JSON.stringify({ message: "Ignored: not under uploads/ prefix", key: objectKey }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      // Skip system files
+      if (objectKey.includes("uploads/system/") || objectKey.includes("branded_")) {
+        return new Response(
+          JSON.stringify({ message: "Ignored: system or branded file", key: objectKey }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      const fullUrl = `${publicDomain.replace(/\/$/, "")}/${objectKey}`;
+      const parts = objectKey.split("/");
+      const userId = parts.length >= 3 ? parts[1] : null;
+      const filename = parts.pop() || "Untitled Video";
+      const fileExt = filename.split(".").pop()?.toLowerCase() || "";
+      const isImage = ["jpg", "jpeg", "png", "webp", "gif"].includes(fileExt);
+
+      // Skip image files (we don't store thumbnails anymore)
+      if (isImage) {
+        return new Response(
+          JSON.stringify({ message: "Ignored: image file", key: objectKey }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      // Validate userId is a proper UUID and exists in profiles
+      const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      if (!userId || !uuidRegex.test(userId)) {
+        return new Response(
+          JSON.stringify({ message: "Ignored: invalid user ID in path", key: objectKey }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      // Verify user exists in profiles
+      const { data: profile } = await serviceClient
+        .from("profiles")
+        .select("id")
+        .eq("id", userId)
+        .maybeSingle();
+
+      if (!profile) {
+        return new Response(
+          JSON.stringify({ message: "Ignored: user not found in profiles", key: objectKey }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      if (eventType === "object-create" || eventType === "object-update") {
+        // Check if this URL already exists in DB
+        const { data: existing } = await serviceClient
+          .from("videos")
+          .select("id")
+          .eq("video_url", fullUrl)
+          .maybeSingle();
+
+        if (existing) {
+          return new Response(
+            JSON.stringify({ message: "Already exists in DB", key: objectKey }),
+            { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        // Insert new video record
+        const { error: insertError } = await serviceClient.from("videos").insert({
+          user_id: userId,
+          video_url: fullUrl,
+          caption: filename,
+          type: "video",
+          created_at: new Date().toISOString(),
+        });
+
+        if (insertError) {
+          // Ignore duplicate key errors (race condition)
+          if (insertError.code === "23505") {
+            return new Response(
+              JSON.stringify({ message: "Duplicate skipped", key: objectKey }),
+              { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+            );
+          }
+          throw insertError;
+        }
+
+        return new Response(
+          JSON.stringify({ message: "Video synced", key: objectKey }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      if (eventType === "object-delete") {
+        // Delete the corresponding DB record
+        const { data: record, error: findError } = await serviceClient
+          .from("videos")
+          .select("id")
+          .eq("video_url", fullUrl)
+          .maybeSingle();
+
+        if (findError) throw findError;
+        if (!record) {
+          return new Response(
+            JSON.stringify({ message: "Not found in DB, nothing to delete", key: objectKey }),
+            { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        const { error: deleteError } = await serviceClient
+          .from("videos")
+          .delete()
+          .eq("id", record.id);
+
+        if (deleteError) throw deleteError;
+
+        return new Response(
+          JSON.stringify({ message: "Video record deleted", key: objectKey }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      return new Response(
+        JSON.stringify({ error: "Unknown event type", eventType }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     if (action === "sync-all") {
       // 1. Sync Videos (porn bucket)
       const videoListCommand = new ListObjectsV2Command({
@@ -200,11 +342,12 @@ serve(async (req: Request) => {
             caption: filename,
             type: type,
             created_at: item.LastModified?.toISOString() || new Date().toISOString(),
-          });
+          }, { onConflict: 'video_url', ignoreDuplicates: true });
           if (!error) {
             videoSynced++;
             existingUrls.add(url);
             existingTitles.add(`${userId}:${filename}`);
+
           }
         }
       }

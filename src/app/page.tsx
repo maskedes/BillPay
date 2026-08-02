@@ -14,6 +14,20 @@ import styles from './Home.module.css';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+export async function generateMetadata({ searchParams }: { searchParams: { q?: string } }) {
+  // Prevent indexing of search result pages (pages rendered from a `q` query parameter).
+  if (searchParams && searchParams.q) {
+    return {
+      robots: {
+        index: false,
+        follow: true,
+      },
+    };
+  }
+
+  return {};
+}
+
 export default async function Home({ 
   searchParams 
 }: { 

@@ -1,5 +1,5 @@
-// Combined reprocess endpoint: enqueue, worker, monitor, trigger
-// Use ?action=enqueue|worker|monitor|trigger
+// Combined reprocess endpoint: trigger, monitor
+// Use ?action=monitor|trigger
 process.noDeprecation = true; // Suppress url.parse deprecation warning from deps
 const axios = require('axios');
 
@@ -28,174 +28,18 @@ function supabaseHeaders() {
 }
 
 // ────────────────────────────────────────────
-// Action: enqueue — Queue a single video for processing
+// Helper: Check if a video URL already exists in the videos table
 // ────────────────────────────────────────────
-async function handleEnqueue(req, res) {
-  const { sourceUrl, originalR2Url, attachEndVideo = true, replaceOriginal = true } = req.body || {};
-  if (!sourceUrl) return res.status(400).json({ error: 'sourceUrl required' });
-
-  const payload = {
-    source_url: sourceUrl,
-    original_r2_url: originalR2Url || sourceUrl,
-    attach_end_video: attachEndVideo,
-    replace_original: replaceOriginal,
-    status: 'pending',
-    retry_count: 0,
-    max_retries: 3,
-    created_at: new Date().toISOString()
-  };
-
-  const insertRes = await axios.post(`${SUPABASE_URL}/rest/v1/reprocess_jobs`, payload, {
-    headers: supabaseHeaders(),
-    timeout: AXIOS_TIMEOUT
-  });
-
-  const job = insertRes.data?.[0];
-  return res.status(200).json({
-    success: true,
-    jobId: job?.id,
-    status: 'enqueued',
-    message: 'Video queued for processing',
-    job
-  });
-}
-
-// ────────────────────────────────────────────
-// Action: worker — Process pending jobs from the queue
-// ────────────────────────────────────────────
-async function handleWorker(req, res) {
-  const {
-    batchSize = 5,
-    concurrency = 2,
-    workerName = `worker-${Date.now()}`
-  } = req.body || {};
-
-  const baseUrl = process.env.SELF_BASE_URL || `https://${req.headers.host}`;
-
-  // Fetch pending jobs
-  const jobsRes = await axios.get(
-    `${SUPABASE_URL}/rest/v1/reprocess_jobs?` +
-    `status=eq.pending&` +
-    `order=created_at.asc&` +
-    `limit=${batchSize}`,
-    {
-      headers: supabaseHeaders(),
-      timeout: AXIOS_TIMEOUT
-    }
-  );
-
-  const jobs = jobsRes.data || [];
-  console.log(`[${workerName}] Found ${jobs.length} pending jobs`);
-
-  if (jobs.length === 0) {
-    return res.status(200).json({
-      success: true,
-      message: 'No pending jobs',
-      processed: 0,
-      results: []
-    });
+async function isVideoAlreadyProcessed(r2PublicUrl) {
+  try {
+    const res = await axios.get(
+      `${SUPABASE_URL}/rest/v1/videos?select=id&video_url=eq.${encodeURIComponent(r2PublicUrl)}&limit=1`,
+      { headers: supabaseHeaders(), timeout: AXIOS_TIMEOUT }
+    );
+    return (res.data || []).length > 0;
+  } catch {
+    return false;
   }
-
-  const queue = [...jobs];
-  const workers = new Array(concurrency).fill(null).map(async (_, workerIndex) => {
-    const workerResults = [];
-    while (queue.length > 0) {
-      const job = queue.shift();
-      const jobId = job.id;
-
-      try {
-        console.log(`[${workerName}:worker-${workerIndex}] Processing job ${jobId.substring(0, 8)}...`);
-
-        // Mark as processing
-        await axios.patch(
-          `${SUPABASE_URL}/rest/v1/reprocess_jobs?id=eq.${jobId}`,
-          {
-            status: 'processing',
-            started_at: new Date().toISOString(),
-            processed_by: workerName
-          },
-          {
-            headers: supabaseHeaders(),
-            timeout: AXIOS_TIMEOUT
-          }
-        );
-
-        // Process via video/process endpoint (pass as POST body)
-        const procRes = await axios.post(`${baseUrl}/api/video/process`, {
-          sourceUrl: job.source_url,
-          originalR2Url: job.original_r2_url,
-          attachEndVideo: job.attach_end_video,
-          replaceOriginal: job.replace_original
-        }, {
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${SUPABASE_SERVICE_KEY}`
-          },
-          timeout: 600000
-        });
-
-        const mergedUrl = procRes.data?.publicUrl;
-        const videoId = procRes.data?.videoId;
-
-        // Mark as completed
-        await axios.patch(
-          `${SUPABASE_URL}/rest/v1/reprocess_jobs?id=eq.${jobId}`,
-          {
-            status: 'completed',
-            merged_url: mergedUrl,
-            video_id: videoId,
-            completed_at: new Date().toISOString(),
-            error_message: null
-          },
-          {
-            headers: supabaseHeaders(),
-            timeout: AXIOS_TIMEOUT
-          }
-        );
-
-        workerResults.push({ jobId, status: 'completed', videoId, mergedUrl });
-        console.log(`[${workerName}:worker-${workerIndex}] Job ${jobId.substring(0, 8)} completed`);
-
-      } catch (jobErr) {
-        console.error(`[${workerName}:worker-${workerIndex}] Job ${jobId.substring(0, 8)} failed:`, jobErr.message);
-
-        const updatedRetryCount = (job.retry_count || 0) + 1;
-        const newStatus = updatedRetryCount >= (job.max_retries || 3) ? 'dead_letter' : 'pending';
-        const errorMsg = jobErr.response?.data?.error || jobErr.message;
-
-        try {
-          await axios.patch(
-            `${SUPABASE_URL}/rest/v1/reprocess_jobs?id=eq.${jobId}`,
-            {
-              status: newStatus,
-              retry_count: updatedRetryCount,
-              error_message: errorMsg,
-              completed_at: newStatus === 'dead_letter' ? new Date().toISOString() : null
-            },
-            {
-              headers: supabaseHeaders(),
-              timeout: AXIOS_TIMEOUT
-            }
-          );
-        } catch (updateErr) {
-          console.error(`[${workerName}] Failed to update job status:`, updateErr.message);
-        }
-
-        workerResults.push({ jobId, status: newStatus, error: errorMsg, retryCount: updatedRetryCount });
-      }
-    }
-    return workerResults;
-  });
-
-  const allResults = (await Promise.all(workers)).flat();
-
-  return res.status(200).json({
-    success: true,
-    workerName,
-    concurrency,
-    processed: allResults.length,
-    results: allResults
-  });
 }
 
 // ────────────────────────────────────────────
@@ -256,13 +100,13 @@ async function handleMonitor(req, res) {
 }
 
 // ────────────────────────────────────────────
-// Action: trigger — Discover unprocessed R2 uploads
+// Action: trigger — Scan R2 for unprocessed videos and process them
 // ────────────────────────────────────────────
 async function handleTrigger(req, res) {
-  const { batchSize = 5, offset = 0, mode = 'enqueue', concurrency = 2 } = req.body || {};
+  const { batchSize = 5, offset = 0, concurrency = 2, attachEndVideo = true, replaceOriginal = true } = req.body || {};
   const baseUrl = process.env.SELF_BASE_URL || `https://${req.headers.host}`;
 
-  console.log(`[reprocess:trigger] Mode: ${mode}, Batch: ${batchSize}, Offset: ${offset}, Concurrency: ${concurrency}`);
+  console.log(`[reprocess:trigger] Batch: ${batchSize}, Offset: ${offset}, Concurrency: ${concurrency}`);
 
   // List uploads in R2
   const listRes = await axios.post(`${SUPABASE_URL}/functions/v1/r2-manager`, {
@@ -278,70 +122,48 @@ async function handleTrigger(req, res) {
     if (!i.Key) return false;
     if (i.Key.includes('lumina_merged')) return false;
     const ext = (i.Key.split('.').pop() || '').toLowerCase();
-    if (!VIDEO_EXTS.has(ext)) return false;
-    return true;
+    return VIDEO_EXTS.has(ext);
   });
 
   console.log(`[reprocess:trigger] Found ${candidates.length} video candidates`);
   const slice = candidates.slice(offset, offset + batchSize);
 
-  if (mode === 'enqueue') {
-    const results = [];
-    for (const item of slice) {
-      const sourceUrl = `${R2_PUBLIC_DOMAIN.replace(/\/$/, '')}/${item.Key}`;
-      try {
-        const enqueueRes = await axios.post(`${baseUrl}/api/reprocess`, {
-          action: 'enqueue',
-          sourceUrl,
-          originalR2Url: sourceUrl,
-          attachEndVideo: true,
-          replaceOriginal: true
-        }, {
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_SERVICE_KEY}` },
-          timeout: AXIOS_TIMEOUT
-        });
-        results.push({ key: item.Key, jobId: enqueueRes.data?.jobId, status: 'enqueued' });
-      } catch (err) {
-        results.push({ key: item.Key, error: err.response?.data || err.message });
-      }
-    }
+  if (slice.length === 0) {
     return res.status(200).json({
-      mode: 'enqueue',
-      enqueued: results.filter(r => r.jobId).length,
-      failed: results.filter(r => r.error).length,
-      results
+      mode: 'inline',
+      processed: 0,
+      skipped: 0,
+      failed: 0,
+      total_candidates: candidates.length,
+      message: 'No videos to process in this batch',
+      results: []
     });
   }
 
-  if (mode === 'worker') {
-    const workerRes = await axios.post(`${baseUrl}/api/reprocess`, {
-      action: 'worker',
-      batchSize,
-      concurrency,
-      workerName: `trigger-worker-${Date.now()}`
-    }, {
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_SERVICE_KEY}` },
-      timeout: 600000
-    });
-    return res.status(200).json({ mode: 'worker', ...workerRes.data });
-  }
-
-  // inline mode (legacy)
+  // Process each video inline — directly calls video/process
   const queue = slice.slice();
-  const workers = new Array(concurrency).fill(null).map(async () => {
+  const workers = new Array(Math.min(concurrency, slice.length)).fill(null).map(async () => {
     const workerResults = [];
     while (queue.length > 0) {
       const item = queue.shift();
       const sourceUrl = `${R2_PUBLIC_DOMAIN.replace(/\/$/, '')}/${item.Key}`;
+
       try {
+        // Skip if already in videos table
+        const alreadyProcessed = await isVideoAlreadyProcessed(sourceUrl);
+        if (alreadyProcessed) {
+          workerResults.push({ key: item.Key, status: 'skipped', reason: 'Already processed' });
+          continue;
+        }
+
         const procRes = await axios.post(`${baseUrl}/api/video/process`, {
           sourceUrl,
           originalR2Url: sourceUrl,
-          attachEndVideo: true,
-          replaceOriginal: true
+          attachEndVideo,
+          replaceOriginal
         }, {
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_SERVICE_KEY}` },
-          timeout: 120000
+          timeout: 300000 // 5 min per video
         });
         workerResults.push({ key: item.Key, status: 'processed', result: procRes.data });
       } catch (err) {
@@ -352,10 +174,18 @@ async function handleTrigger(req, res) {
   });
 
   const flat = (await Promise.all(workers)).flat();
+  const processed = flat.filter(r => r.status === 'processed').length;
+  const skipped = flat.filter(r => r.status === 'skipped').length;
+  const failed = flat.filter(r => r.error).length;
+
   return res.status(200).json({
     mode: 'inline',
-    processed: flat.filter(r => !r.error).length,
-    failed: flat.filter(r => r.error).length,
+    batch_size: batchSize,
+    offset,
+    total_candidates: candidates.length,
+    processed,
+    skipped,
+    failed,
     results: flat
   });
 }
@@ -377,17 +207,14 @@ module.exports = async (req, res) => {
 
   try {
     switch (action) {
-      case 'enqueue':
-        return await handleEnqueue(req, res);
-      case 'worker':
-        return await handleWorker(req, res);
-      case 'monitor':
-        return await handleMonitor(req, res);
       case 'trigger':
         return await handleTrigger(req, res);
+      case 'monitor':
+        return await handleMonitor(req, res);
       default:
         // Default to monitor view (GET without action)
         if (req.method === 'GET') return await handleMonitor(req, res);
+        return res.status(400).json({ error: 'Unknown action. Use ?action=monitor or ?action=trigger' });
         return res.status(400).json({
           error: 'Invalid action',
           validActions: ['enqueue', 'worker', 'monitor', 'trigger']

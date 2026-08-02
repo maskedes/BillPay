@@ -67,7 +67,7 @@ export default function RealtimeVideoGrid({ initialVideos, currentCategory, curr
           title={video.caption || ''}
           author={video.profiles?.username || video.author_name || ''}
           authorAvatar={video.profiles?.avatar_url || ''}
-          views={`${video.likes_count || 0}`}
+          views={`${video.views_count || video.likes_count || 0}`}
           postedAt={video.is_external ? video.external_source || 'External' : new Date(video.created_at).toLocaleDateString()}
           verified={video.profiles?.is_verified}
           contentType={video.type}

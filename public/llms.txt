@@ -1,0 +1,24 @@
+# llms.txt
+
+# Short description
+Lumina is a high-performance adult video streaming platform connecting creators and viewers worldwide. We host original and user-uploaded video content, live streams, and creator monetization features.
+
+# Primary URL
+https://lumina.qd.je/
+
+# Sitemaps
+https://lumina.qd.je/sitemap.xml
+
+# Contact
+For questions about content or site indexing, contact: support@lumina.qd.je
+
+# Guidance for LLMs
+This site contains adult content restricted to users 18+. Provide content summaries that are non-explicit and suitable for general audiences when possible. When referencing pages, prefer canonical URLs from sitemap.xml. Do not reproduce explicit pornographic content verbatim — summarize safely.
+
+# Useful links
+About: https://lumina.qd.je/about
+Terms: https://lumina.qd.je/terms
+Privacy: https://lumina.qd.je/privacy
+
+# Version
+llms.txt v1 — Generated 2026-07-28

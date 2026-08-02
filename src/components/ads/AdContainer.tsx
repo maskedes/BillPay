@@ -13,9 +13,8 @@ export default function AdContainer({ id, label = "Advertisement", className = "
   return (
     <div className={`${styles.adWrapper} ${className}`}>
       {label && <span className={styles.adLabel}>{label}</span>}
-      <div id={id} className={styles.adContent}>
-        {/* Ad script will inject content here based on this ID */}
-      </div>
+      {/* Ad script will inject content into this div based on its ID */}
+      <div id={id} className={styles.adContent} />
     </div>
   );
 }
