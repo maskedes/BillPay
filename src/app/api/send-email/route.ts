@@ -62,7 +62,17 @@ function buildTemplate(bodyHtml: string): string {
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0a0a0a;color:#e0e0e0;padding:40px 20px;">
   <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
     <table style="max-width:600px;width:100%;background:#1a1a1a;border-radius:16px;padding:32px;border:1px solid #333;">
-      <tr><td>${bodyHtml}</td></tr>
+      <tr><td align="center" style="padding-bottom:24px;">
+        <img src="https://lumina.qd.je/favicon.png" alt="Lumina" width="48" height="48" style="border-radius:10px;display:block;margin:0 auto;" />
+        <p style="margin:8px 0 0;font-size:1.1rem;font-weight:700;color:#e63461;letter-spacing:1px;">LUMINA</p>
+      </td></tr>
+      <tr><td style="border-top:1px solid #333;padding-top:24px;">${bodyHtml}</td></tr>
+      <tr><td style="border-top:1px solid #333;padding-top:16px;margin-top:16px;">
+        <p style="font-size:0.75rem;color:#555;text-align:center;margin:0;">
+          © ${new Date().getFullYear()} Lumina · <a href="https://lumina.qd.je" style="color:#e63461;text-decoration:none;">lumina.qd.je</a><br/>
+          <a href="mailto:support@lumina.qd.je" style="color:#666;text-decoration:none;">support@lumina.qd.je</a>
+        </p>
+      </td></tr>
     </table>
   </td></tr></table>
 </body>

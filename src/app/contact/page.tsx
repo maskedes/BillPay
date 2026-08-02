@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -49,23 +51,22 @@ export default function ContactPage() {
           Have questions or need support? Our team is available 24/7 to help you with your account, billing, or creator inquiries.
         </p>
 
-        {/* Department cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '48px' }}>
+        {/* Department list */}
+        <div style={{ marginBottom: '48px' }}>
           {DEPARTMENTS.map(d => (
             <div
               key={d.key}
               onClick={() => setSelectedDept(d.key)}
               style={{
-                padding: '24px', cursor: 'pointer',
-                border: selectedDept === d.key ? '2px solid var(--accent, #e63461)' : '1px solid var(--glass-border)',
-                borderRadius: '12px',
-                background: selectedDept === d.key ? 'var(--accent-dim, rgba(230,52,97,0.08))' : 'var(--bg-card)',
+                padding: '16px 0', cursor: 'pointer',
+                borderBottom: '1px solid var(--glass-border)',
+                background: 'transparent',
                 transition: 'all 0.2s ease',
               }}
             >
-              <h2 style={{ fontSize: '1.2rem', marginBottom: '8px', color: 'var(--accent, #e63461)' }}>{d.label}</h2>
-              <p style={{ fontSize: '0.9rem', marginBottom: '12px', color: 'var(--text-secondary)' }}>{d.desc}</p>
-              <p style={{ fontSize: '1rem', fontWeight: 'bold', color: 'var(--accent, #e63461)' }}>{d.email}</p>
+              <h2 style={{ fontSize: '1.1rem', marginBottom: '4px', color: 'var(--accent, #e63461)' }}>{d.label}</h2>
+              <p style={{ fontSize: '0.85rem', marginBottom: '6px', color: 'var(--text-secondary)' }}>{d.desc}</p>
+              <p style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--accent, #e63461)' }}>{d.email}</p>
             </div>
           ))}
         </div>
