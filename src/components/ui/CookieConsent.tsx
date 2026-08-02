@@ -23,12 +23,14 @@ export default function CookieConsent() {
     localStorage.setItem('cookie-consent', 'accepted');
     setChoice('accepted');
     setShow(false);
+    window.dispatchEvent(new CustomEvent('cookie-consent-change', { detail: 'accepted' }));
   };
 
   const handleEssentialOnly = () => {
     localStorage.setItem('cookie-consent', 'essential');
     setChoice('essential');
     setShow(false);
+    window.dispatchEvent(new CustomEvent('cookie-consent-change', { detail: 'essential' }));
   };
 
   if (!show) return null;

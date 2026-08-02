@@ -10,6 +10,10 @@ import { useEffect } from 'react';
  */
 export default function AdLogic() {
   useEffect(() => {
+    // GDPR: Only run ad logic if user consented to all cookies
+    const consent = localStorage.getItem('cookie-consent');
+    if (consent !== 'accepted') return;
+
     // 1. AdBlock Detection Example
     const checkAdBlock = async () => {
       try {

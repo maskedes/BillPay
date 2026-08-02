@@ -20,7 +20,7 @@ const TEMPLATES: Record<string, (vars: Record<string, any>) => { html: string; s
   contact: (v) => ({
     subject: `New Contact Form Message from ${v.contactName || 'Anonymous'}`,
     html: buildTemplate(`
-      <h1 style="color:#ff4d00;">📬 New Contact Message</h1>
+      <h1 style="color:#e63461;">📬 New Contact Message</h1>
       <p><strong>From:</strong> ${escHtml(v.contactName || 'Not provided')} (${escHtml(v.contactEmail || 'No email')})</p>
       <div style="background:#252525;padding:16px;border-radius:8px;margin:12px 0;color:#ccc;line-height:1.6;">
         ${escHtml(v.message || 'No message').replace(/\n/g, '<br>')}
@@ -31,7 +31,7 @@ const TEMPLATES: Record<string, (vars: Record<string, any>) => { html: string; s
   payment: (v) => ({
     subject: `Payment Confirmed — ${v.currency || 'UGX'} ${v.amount || 0}`,
     html: buildTemplate(`
-      <h1 style="color:#ff4d00;">✅ Payment Successful</h1>
+      <h1 style="color:#e63461;">✅ Payment Successful</h1>
       <p>Hi <strong>${escHtml(v.userName || 'Valued Member')}</strong>,</p>
       <p>Your payment has been processed successfully.</p>
       <div style="background:#252525;padding:16px;border-radius:8px;margin:12px 0;">
@@ -46,10 +46,10 @@ const TEMPLATES: Record<string, (vars: Record<string, any>) => { html: string; s
   welcome: (v) => ({
     subject: 'Welcome to Lumina!',
     html: buildTemplate(`
-      <h1 style="color:#ff4d00;">🎉 Welcome to Lumina!</h1>
+      <h1 style="color:#e63461;">🎉 Welcome to Lumina!</h1>
       <p>Hey <strong>${escHtml(v.userName || 'there')}</strong>,</p>
       <p>Thanks for joining! You now have access to premium video streaming and creator content.</p>
-      <p>Questions? <a href="mailto:support@lumina.qd.je" style="color:#ff4d00;">support@lumina.qd.je</a></p>
+      <p>Questions? <a href="mailto:support@lumina.qd.je" style="color:#e63461;">support@lumina.qd.je</a></p>
       <p style="font-size:0.85rem;color:#888;">— Lumina Team</p>
     `),
   }),
@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
 
     // ── Parse payload ────────────────────────────────────────────────────
     const body = await req.json();
-    const { to, subject: rawSubject, html, text, from, fromName, template, ...templateVars } = body;
+    const { to, subject: rawSubject, html, text, from, fromName, replyTo, template, ...templateVars } = body;
 
     if (!to || (!rawSubject && !template)) {
       return NextResponse.json({ error: 'Missing required fields: to, subject (or template)' }, { status: 400 });
@@ -131,6 +131,7 @@ export async function POST(req: NextRequest) {
         subject: finalSubject,
         html: finalHtml,
         text: text || undefined,
+        reply_to: replyTo || undefined,
       }),
     });
 

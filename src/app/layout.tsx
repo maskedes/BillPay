@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import "@/styles/globals.css";
 import { Syne, DM_Sans } from 'next/font/google';
 
 import dynamic from "next/dynamic";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
-import Footer from "@/components/layout/Footer";
 import AdLogic from "@/components/ads/AdLogic";
+import ConsentScripts from "@/components/ui/ConsentScripts";
 
 const AgeVerification = dynamic(() => import("@/components/ui/AgeVerification"), {
   ssr: false,
@@ -92,7 +91,6 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta name="google-site-verification" content="P3HEIVpIfOjyuvny3l6sDw-_Xx6VHWX4TlWLVHOacuo" />
-        <script src="https://analytics.ahrefs.com/analytics.js" data-key="veInkisBTXod+sttF23lIw" async></script>
         {supabaseUrl && (
           <>
             <link rel="preconnect" href={supabaseUrl} crossOrigin="anonymous" />
@@ -123,6 +121,8 @@ export default function RootLayout({
           }}
         />
         <ThemeProvider>
+          <CookieConsent />
+          <ConsentScripts />
           <AgeVerification />
           <AuthModal />
           <AdLogic />
@@ -130,28 +130,7 @@ export default function RootLayout({
           <main>{children}</main>
         </ThemeProvider>
 
-        {/* Ads are gated by NEXT_PUBLIC_ENABLE_ADS (default: disabled) */}
-        {process.env.NEXT_PUBLIC_ENABLE_ADS === 'true' && (
-          <>
-            <Script id="infolinks-config" strategy="afterInteractive">
-              {`var infolinks_pid = 3444969; var infolinks_wsid = 0;`}
-            </Script>
-            <Script 
-              src="//resources.infolinks.com/js/infolinks_main.js" 
-              strategy="afterInteractive" 
-            />
 
-            <Script src="https://pl29185268.profitablecpmratenetwork.com/56/bd/69/56bd69e03fc86acd4820109870955fe0.js" strategy="afterInteractive" />
-            <Script 
-              src="https://pl29185269.profitablecpmratenetwork.com/fbe802a2ed4e372bc0c6e50d3747b233/invoke.js" 
-              strategy="afterInteractive"
-            />
-            <Script 
-              src="https://www.profitablecpmratenetwork.com/wikuukbajm?key=5165e08d7f20581abc3556c62d6fc96d" 
-              strategy="afterInteractive"
-            />
-          </>
-        )}
       </body>
     </html>
   );

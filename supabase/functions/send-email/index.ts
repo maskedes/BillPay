@@ -49,9 +49,9 @@ const TEMPLATES: Record<string, (vars: Record<string, any>) => { html: string; s
         <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
           <table style="max-width: 600px; width: 100%; background: #1a1a1a; border-radius: 16px; padding: 32px; border: 1px solid #333;">
             <tr><td style="text-align: center; padding-bottom: 24px;">
-              <h1 style="color: #ff4d00; margin: 0; font-size: 1.5rem;">📬 New Contact Message</h1>
+              <h1 style="color: #e63461; margin: 0; font-size: 1.5rem;">📬 New Contact Message</h1>
             </td></tr>
-            <tr><td style="padding: 8px 0;"><strong style="color: #ff4d00;">From:</strong> ${v.contactName || "Not provided"} (${v.contactEmail || "No email"})</td></tr>
+            <tr><td style="padding: 8px 0;"><strong style="color: #e63461;">From:</strong> ${v.contactName || "Not provided"} (${v.contactEmail || "No email"})</td></tr>
             <tr><td style="padding: 16px; background: #252525; border-radius: 8px; margin: 12px 0; color: #ccc; line-height: 1.6;">
               ${(v.message || "No message").replace(/\n/g, "<br>")}
             </td></tr>
@@ -75,7 +75,7 @@ const TEMPLATES: Record<string, (vars: Record<string, any>) => { html: string; s
         <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
           <table style="max-width: 600px; width: 100%; background: #1a1a1a; border-radius: 16px; padding: 32px; border: 1px solid #333;">
             <tr><td style="text-align: center; padding-bottom: 24px;">
-              <h1 style="color: #ff4d00; margin: 0; font-size: 1.5rem;">✅ Payment Successful</h1>
+              <h1 style="color: #e63461; margin: 0; font-size: 1.5rem;">✅ Payment Successful</h1>
             </td></tr>
             <tr><td style="padding: 8px 0;">Hi <strong>${v.userName || "Valued Member"}</strong>,</td></tr>
             <tr><td style="padding: 8px 0; color: #ccc;">Your payment has been processed successfully.</td></tr>
@@ -105,14 +105,14 @@ const TEMPLATES: Record<string, (vars: Record<string, any>) => { html: string; s
         <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
           <table style="max-width: 600px; width: 100%; background: #1a1a1a; border-radius: 16px; padding: 32px; border: 1px solid #333;">
             <tr><td style="text-align: center; padding-bottom: 24px;">
-              <h1 style="color: #ff4d00; margin: 0; font-size: 1.5rem;">🎉 Welcome to Lumina!</h1>
+              <h1 style="color: #e63461; margin: 0; font-size: 1.5rem;">🎉 Welcome to Lumina!</h1>
             </td></tr>
             <tr><td style="padding: 8px 0;">Hey <strong>${v.userName || "there"}</strong>,</td></tr>
             <tr><td style="padding: 8px 0; color: #ccc; line-height: 1.6;">
               Thanks for joining Lumina! You now have access to premium video streaming, creator content, and more.
             </td></tr>
             <tr><td style="padding: 16px 0; color: #888; font-size: 0.9rem;">
-              Questions? Contact us at <a href="mailto:support@lumina.qd.je" style="color: #ff4d00;">support@lumina.qd.je</a>
+              Questions? Contact us at <a href="mailto:support@lumina.qd.je" style="color: #e63461;">support@lumina.qd.je</a>
             </td></tr>
             <tr><td style="padding-top: 16px; font-size: 0.85rem; color: #888;">— Lumina Team</td></tr>
           </table>

@@ -8,7 +8,7 @@ export default function AboutPage() {
     <div className={styles.wrapper}>
       <Navbar />
       <main style={{ padding: '80px 24px', maxWidth: '800px', margin: '0 auto', lineHeight: '1.6' }}>
-        <h1 style={{ marginBottom: '32px', fontSize: '2.5rem', color: '#ff4d00' }}>About Lumina</h1>
+        <h1 style={{ marginBottom: '32px', fontSize: '2.5rem', color: 'var(--accent, #e63461)' }}>About Lumina</h1>
         
         <section style={{ marginBottom: '40px' }}>
           <p style={{ fontSize: '1.25rem' }}>
@@ -19,7 +19,7 @@ export default function AboutPage() {
         </section>
 
         <section style={{ marginBottom: '40px' }}>
-          <h2 style={{ fontSize: '1.5rem', marginBottom: '16px', color: '#ff4d00' }}>Our Mission</h2>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: '16px', color: 'var(--accent, #e63461)' }}>Our Mission</h2>
           <p>
             To empower independent creators with the most robust streaming and bill-payment tools in the industry. 
             Lumina was built to ensure that high-quality content is distributed securely, fairly, and with the 
@@ -28,7 +28,7 @@ export default function AboutPage() {
         </section>
 
         <section style={{ marginBottom: '40px' }}>
-          <h2 style={{ fontSize: '1.5rem', marginBottom: '16px', color: '#ff4d00' }}>Technology Driven</h2>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: '16px', color: 'var(--accent, #e63461)' }}>Technology Driven</h2>
           <p>
             We leverage state-of-the-art serverless architecture and globally distributed streaming to ensure that 
             no matter where you are, Lumina delivers content with zero latency.
@@ -36,7 +36,7 @@ export default function AboutPage() {
         </section>
 
         <section style={{ marginBottom: '40px' }}>
-          <h3 style={{ marginBottom: '8px', color: '#ff4d00' }}>Global Reach</h3>
+          <h3 style={{ marginBottom: '8px', color: 'var(--accent, #e63461)' }}>Global Reach</h3>
           <p>With nodes in over 10 regions, Lumina is the world's most accessible premium streaming platform for the adult entertainment industry.</p>
         </section>
       </main>
