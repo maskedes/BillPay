@@ -66,7 +66,17 @@ export default function ContactPage() {
             >
               <h2 style={{ fontSize: '1.1rem', marginBottom: '4px', color: 'var(--accent, #e63461)' }}>{d.label}</h2>
               <p style={{ fontSize: '0.85rem', marginBottom: '6px', color: 'var(--text-secondary)' }}>{d.desc}</p>
-              <p style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--accent, #e63461)' }}>{d.email}</p>
+              <a
+                href={`mailto:${d.email}?subject=${encodeURIComponent(`[${d.key.toUpperCase()}] Inquiry`)}`}
+                onClick={(e) => e.stopPropagation()}
+                style={{
+                  fontSize: '0.95rem', fontWeight: 600, color: 'var(--accent, #e63461)',
+                  textDecoration: 'underline', textDecorationStyle: 'dotted',
+                  textUnderlineOffset: '3px',
+                }}
+              >
+                {d.email}
+              </a>
             </div>
           ))}
         </div>
