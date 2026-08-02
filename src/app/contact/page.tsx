@@ -32,6 +32,7 @@ export default function ContactPage() {
           subject: `[${selectedDept.toUpperCase()}] Message from ${name}`,
           replyTo: email,
           template: 'contact',
+          selectedDept,
           contactName: name,
           contactEmail: email,
           message,

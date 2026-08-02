@@ -17,17 +17,57 @@ import { createClient } from '@supabase/supabase-js';
 // ── Templates (same as Edge Function) ────────────────────────────────────
 
 const TEMPLATES: Record<string, (vars: Record<string, any>) => { html: string; subject: string }> = {
-  contact: (v) => ({
-    subject: `New Contact Form Message from ${v.contactName || 'Anonymous'}`,
+  contact: (v) => {
+    const now = new Date();
+    const timeStr = now.toLocaleString('en-GB', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Africa/Nairobi' });
+    const deptLabels: Record<string, string> = { support: '🛠 Support & Help', billing: '💳 Billing Inquiries', creators: '🎬 Creator Relations', safety: '🛡 Safety Report' };
+    const deptLabel = deptLabels[v.selectedDept || ''] || '📬 General Inquiry';
+    return {
+    subject: `[${(v.selectedDept || 'contact').toUpperCase()}] ${v.contactName || 'Anonymous'} — ${v.contactEmail || 'No email'}`,
     html: buildTemplate(`
-      <h1 style="color:#e63461;">📬 New Contact Message</h1>
-      <p><strong>From:</strong> ${escHtml(v.contactName || 'Not provided')} (${escHtml(v.contactEmail || 'No email')})</p>
-      <div style="background:#252525;padding:16px;border-radius:8px;margin:12px 0;color:#ccc;line-height:1.6;">
-        ${escHtml(v.message || 'No message').replace(/\n/g, '<br>')}
+      <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
+        <tr>
+          <td style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#e63461,#ff5a89);text-align:center;vertical-align:middle;font-size:1.2rem;font-weight:bold;color:#fff;">
+            ${(v.contactName || '?')[0]?.toUpperCase() || '?'}
+          </td>
+          <td style="padding-left:14px;">
+            <p style="margin:0;font-weight:700;font-size:1rem;color:#fff;">${escHtml(v.contactName || 'Anonymous')}</p>
+            <p style="margin:2px 0 0;font-size:0.85rem;color:#999;">
+              <a href="mailto:${escHtml(v.contactEmail || '')}" style="color:#e63461;text-decoration:none;">${escHtml(v.contactEmail || 'No email')}</a>
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <div style="background:#222;border:1px solid #333;border-radius:10px;padding:14px 18px;margin-bottom:16px;">
+        <table width="100%" cellpadding="0" cellspacing="0">
+          <tr>
+            <td style="font-size:0.8rem;color:#888;padding-bottom:4px;">Department</td>
+            <td style="text-align:right;font-size:0.85rem;color:#e63461;font-weight:600;">${deptLabel}</td>
+          </tr>
+          <tr>
+            <td style="font-size:0.8rem;color:#888;padding-bottom:4px;">Received</td>
+            <td style="text-align:right;font-size:0.85rem;color:#ccc;">${timeStr}</td>
+          </tr>
+        </table>
       </div>
-      <p style="font-size:0.85rem;color:#888;">Sent via Lumina Contact Form</p>
+
+      <div style="background:#1a1a2e;border-left:3px solid #e63461;padding:16px 18px;border-radius:0 8px 8px 0;margin:16px 0;color:#ddd;line-height:1.7;font-size:0.95rem;">
+        ${escHtml(v.message || 'No message provided').replace(/\n/g, '<br>')}
+      </div>
+
+      <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;">
+        <tr>
+          <td align="center">
+            <a href="mailto:${escHtml(v.contactEmail || '')}?subject=${encodeURIComponent(`Re: Your ${deptLabel} inquiry`)}" style="display:inline-block;padding:10px 24px;background:#e63461;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:0.9rem;">
+              ✉ Reply to ${escHtml(v.contactName?.split(' ')[0] || 'Client')}
+            </a>
+          </td>
+        </tr>
+      </table>
     `),
-  }),
+  };
+  },
   payment: (v) => ({
     subject: `Payment Confirmed — ${v.currency || 'UGX'} ${v.amount || 0}`,
     html: buildTemplate(`

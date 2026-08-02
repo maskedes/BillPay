@@ -56,6 +56,11 @@
 - **Domain:** lumina.qd.je
 - **Used for:** MX, TXT, DKIM, SPF, DMARC, A, CNAME records
 
+### 4. DigitalPlat (Domain Registrar)
+- **API Key:** `dp_live_kaxlNLZHmdLKHsNrk0pGBGOO`
+- **Domain:** `qd.je` (registered here)
+- **Used for:** Domain registration, DNS NS delegation
+
 ---
 
 ## Scripts Used for Setup
