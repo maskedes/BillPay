@@ -1,0 +1,1 @@
+{"type":"TXT","name":"zmail._domainkey","ttl":3600,"values":["v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC0sJJOVo42L0zj5f7ZJF5jQopwQbBvLRo+NGmUgPrrdLrcUG14T5s1hXLohj3jtG8YL8r7jdZukthybqV3H4WGt4KB3+6/oekPGwVfVrAsg4I1AiNGIeLaaWVQVfxRSN1AdUk2gVkncKuGvta+REbal6oul+Azpr7S02Je+8Ee2QIDAQAB"]}

@@ -41,3 +41,6 @@ dashboard/
 
 .vercel
 .env*.local
+node_modules
+EMAIL_PASSWORDS.md
+test_email.js

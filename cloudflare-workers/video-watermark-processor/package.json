@@ -1,0 +1,22 @@
+{
+  "name": "video-watermark-processor",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker that processes videos with FFmpeg watermarking",
+  "main": "src/index.ts",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "@aws-sdk/client-s3": "^3.540.0",
+    "@ffmpeg/ffmpeg": "^0.12.10",
+    "@ffmpeg/util": "^0.12.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250611.0",
+    "typescript": "^5.0.0",
+    "wrangler": "^3.0.0"
+  }
+}

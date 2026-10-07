@@ -13,4 +13,6 @@ max_batch_timeout = 5
 # Environment variables
 [vars]
 SUPABASE_R2_MANAGER_URL = "https://qpcajgjkqdgwonazgcpu.supabase.co/functions/v1/r2-manager"
+WATERMARK_PROCESSOR_URL = "https://video-watermark-processor.lumina-pornz.workers.dev"
+SUPABASE_SERVICE_ROLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFwY2FqZ2prcWRnd29uYXpnY3B1Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MTk0NTg4MywiZXhwIjoyMDg3NTIxODgzfQ.g5qW6AJECAJ_fo_kNI9D-6XWzqAmKm-vaUFkJ1PXzUU"
 INTERNAL_SECRET = "LUMINA_INTERNAL_SYNC_SECRET_2026"

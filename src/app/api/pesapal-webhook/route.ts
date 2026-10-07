@@ -38,22 +38,36 @@ export async function POST(req: Request) {
       console.error('[Webhook Error]', fetchError);
     }
 
-    // 3. Automated Actions (Premium Upgrade)
+    // 3. Automated Actions (Donations only — premium is handled by Dodo)
     if (status === 'COMPLETED' && transaction) {
-      if (transaction.description.toLowerCase().includes('premium') || transaction.amount >= 19000) {
-        await supabase
-          .from('profiles')
-          .update({ is_premium: true, updated_at: new Date().toISOString() })
-          .eq('id', transaction.user_id);
-      }
+      if (transaction.type === 'donation') {
+        await supabase.from('donations').insert({
+          donor_id: transaction.user_id,
+          creator_id: transaction.creator_id,
+          video_id: transaction.video_id,
+          amount: transaction.amount,
+          currency: transaction.currency || 'UGX',
+          status: 'COMPLETED',
+          merchant_reference: transaction.merchant_reference,
+          order_tracking_id: transaction.order_tracking_id
+        });
 
-      await supabase.from('notifications').insert({
-        user_id: transaction.user_id,
-        type: 'payment',
-        title: 'Payment Successful',
-        message: `Your payment of ${transaction.amount} ${transaction.currency} was successful. Premium is active!`,
-        read: false
-      });
+        if (transaction.creator_id) {
+          await supabase.from('notifications').insert({
+            user_id: transaction.creator_id,
+            type: 'donation_received',
+            video_id: transaction.video_id,
+            read: false
+          });
+        }
+
+        await supabase.from('notifications').insert({
+          user_id: transaction.user_id,
+          type: 'donation_sent',
+          video_id: transaction.video_id,
+          read: false
+        });
+      }
     } else if (status === 'FAILED' && transaction) {
       await supabase.from('notifications').insert({
         user_id: transaction.user_id,

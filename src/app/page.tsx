@@ -7,20 +7,33 @@ import StorageSync from '@/components/video/StorageSync';
 import MobileSort from '@/components/video/MobileSort';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
-import AdContainer from '@/components/ads/AdContainer';
+
 import TagCloud from '@/components/ui/TagCloud';
+import TelegramBanner from '@/components/TelegramBanner';
 import styles from './Home.module.css';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-export async function generateMetadata({ searchParams }: { searchParams: { q?: string } }) {
-  // Prevent indexing of search result pages (pages rendered from a `q` query parameter).
-  if (searchParams && searchParams.q) {
+const SOFT_404_QUERIES = ['4K', 'Threesome', 'Big Ass'];
+
+export async function generateMetadata({ searchParams }: { searchParams: { q?: string; category?: string } }) {
+  // Prevent indexing of search result pages (pages rendered from a `q` or `category` query parameter).
+  if (searchParams && (searchParams.q || searchParams.category)) {
+    const param = searchParams.q ?? searchParams.category ?? '';
+    const paramType = searchParams.q ? 'q' : 'category';
+    const canonicalUrl = `https://lumina.qd.je/?${paramType}=${encodeURIComponent(param)}`;
+    
+    // Soft 404 queries: noindex AND nofollow to force Google to drop them
+    const isSoft404 = searchParams.q ? SOFT_404_QUERIES.includes(decodeURIComponent(searchParams.q)) : false;
+    
     return {
       robots: {
         index: false,
-        follow: true,
+        follow: isSoft404 ? false : true,
+      },
+      alternates: {
+        canonical: canonicalUrl,
       },
     };
   }
@@ -55,7 +68,7 @@ export default async function Home({
             {currentCategory ? (
               <>{currentCategory} Selection | Lumina Pornz</>
             ) : (
-              'Lumina Pornz - Premium Streaming & Content'
+              'Lumina Pornz'
             )}
           </h1>
           <MobileSort />
@@ -67,11 +80,7 @@ export default async function Home({
           </div>
         </Link>
 
-        {/* Ad Space */}
-        <AdContainer 
-          id="container-fbe802a2ed4e372bc0c6e50d3747b233" 
-          label="Recommended for you"
-        />
+        <TelegramBanner />
 
         <TagCloud />
 

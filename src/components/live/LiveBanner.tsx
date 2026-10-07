@@ -5,10 +5,13 @@ import { supabase } from '@/lib/supabase';
 import {
   LiveSession,
   cleanupDeadSessions,
+  resolvePlaybackUrl,
 } from '@/lib/liveStream';
 import LivePlayer, { LiveStatus } from './LivePlayer';
 import GoLiveButton from './GoLiveButton';
-import { CheckCircle2, Radio, Users, X } from 'lucide-react';
+import RealtimeKitRoom from './RealtimeKitRoom';
+import { CheckCircle2, Users, X } from 'lucide-react';
+import LiveIcon from '@/components/icons/LiveIcon';
 import styles from './LiveBanner.module.css';
 
 interface LiveBannerProps {
@@ -84,11 +87,16 @@ export default function LiveBanner({ initialSessions }: LiveBannerProps) {
   // POLLING + AUTO-CLEANUP: every 15 s re-fetch active sessions and
   // delete any dead rows (heartbeat older than the stale threshold).
   // This catches guests whose tabs crashed or navigated away.
+  // Also triggers RealtimeKit sweep to clean up meetings that ended
+  // on Cloudflare's side (replaces the need for webhooks).
   // ------------------------------------------------------------------
   useEffect(() => {
     pollRef.current = setInterval(async () => {
       // First, purge dead rows from the DB.
       await cleanupDeadSessions();
+
+      // Sweep RealtimeKit: check if meetings are still active on Cloudflare.
+      fetch('/api/realtimekit/sweep', { method: 'POST' }).catch(() => {});
 
       // Then fetch whatever remains.
       const { data } = await supabase
@@ -110,8 +118,11 @@ export default function LiveBanner({ initialSessions }: LiveBannerProps) {
     [sessions]
   );
 
-  // Track per-card live status: remove cards whose HLS streams fail.
-  const handleCardStatus = useCallback((id: string, status: LiveStatus) => {
+  // Track per-card live status: remove cards whose streams fail — but keep
+  // Cloudflare HLS cards, since a live manifest can briefly hiccup while the
+  // stream is still healthy. Polling + realtime cleans up genuinely dead ones.
+  const handleCardStatus = useCallback((id: string, status: LiveStatus, provider?: string) => {
+    if (provider === 'cloudflare' || provider === 'realtimekit') return;
     if (status === 'offline' || status === 'error') {
       setSessions((prev) => prev.filter((s) => s.id !== id));
     }
@@ -138,34 +149,34 @@ export default function LiveBanner({ initialSessions }: LiveBannerProps) {
               aria-label={`Watch ${session.title}`}
             >
               <div className={styles.media}>
-                {/* HLS/file: inline muted autoplay preview */}
-                {session.provider !== 'peerjs' && !session.thumbnail_url && (
+                {/* HLS/file/cloudflare: inline muted autoplay preview */}
+                {session.provider !== 'peerjs' && session.provider !== 'realtimekit' && !session.thumbnail_url && (
                   <LivePlayer
                     provider={session.provider}
-                    src={session.stream_key}
+                    src={resolvePlaybackUrl(session)}
                     title={session.title}
                     muted
                     autoPlay
                     controls={false}
                     showBadge={false}
                     className={styles.cardPlayer}
-                    onStatusChange={(st) => handleCardStatus(session.id, st)}
+                    onStatusChange={(st) => handleCardStatus(session.id, st, session.provider)}
                   />
                 )}
 
-                {/* PeerJS: show avatar/thumbnail (no inline preview for WebRTC) */}
-                {session.provider === 'peerjs' && (
+                {/* PeerJS/RealtimeKit: show avatar/thumbnail (no inline preview) */}
+                {(session.provider === 'peerjs' || session.provider === 'realtimekit') && (
                   <div className={styles.thumbPlaceholder}>
                     {session.thumbnail_url ? (
                       <img src={session.thumbnail_url} alt={session.title} className={styles.thumbImg} />
                     ) : (
-                      <Radio size={48} />
+                      <LiveIcon size={48} />
                     )}
                   </div>
                 )}
 
                 {/* HLS with thumbnail */}
-                {session.provider !== 'peerjs' && session.thumbnail_url && (
+                {session.provider !== 'peerjs' && session.provider !== 'realtimekit' && session.thumbnail_url && (
                   <img src={session.thumbnail_url} alt={session.title} className={styles.thumbImg} />
                 )}
 
@@ -178,7 +189,7 @@ export default function LiveBanner({ initialSessions }: LiveBannerProps) {
                   </span>
                 )}
                 <span className={styles.playOverlay}>
-                  <Radio size={24} />
+                  <LiveIcon size={24} />
                 </span>
               </div>
 
@@ -191,7 +202,7 @@ export default function LiveBanner({ initialSessions }: LiveBannerProps) {
                     {session.profiles?.avatar_url ? (
                       <img src={session.profiles.avatar_url} alt="" />
                     ) : (
-                      <Radio size={14} />
+                      <LiveIcon size={14} />
                     )}
                   </span>
                   <span className={styles.username}>
@@ -207,11 +218,11 @@ export default function LiveBanner({ initialSessions }: LiveBannerProps) {
         </div>
       ) : (
         <div className={styles.empty}>
-          <Radio size={48} />
+          <LiveIcon size={48} />
           <h2>Be the first to go live!</h2>
           <p>
-            Hit <strong>GO LIVE</strong> above to broadcast from your camera or screen in
-            real-time. Viewers will see your stream appear here instantly.
+            Hit <strong>GO LIVE</strong> above to start streaming from your camera or screen.
+            Viewers will see your stream appear here instantly.
           </p>
         </div>
       )}
@@ -238,15 +249,23 @@ export default function LiveBanner({ initialSessions }: LiveBannerProps) {
             </header>
 
             <div className={styles.watchPlayer}>
-              <LivePlayer
-                provider={selected.provider}
-                src={selected.stream_key}
-                title={selected.title}
-                muted={false}
-                controls
-                showBadge
-                viewerCount={selected.viewer_count}
-              />
+              {selected.provider === 'realtimekit' ? (
+                <RealtimeKitRoom
+                  meetingId={resolvePlaybackUrl(selected)}
+                  isHost={false}
+                  className={styles.watchRtkRoom}
+                />
+              ) : (
+                <LivePlayer
+                  provider={selected.provider}
+                  src={resolvePlaybackUrl(selected)}
+                  title={selected.title}
+                  muted={false}
+                  controls
+                  showBadge
+                  viewerCount={selected.viewer_count}
+                />
+              )}
             </div>
 
             <div className={styles.watchFooter}>
@@ -255,7 +274,7 @@ export default function LiveBanner({ initialSessions }: LiveBannerProps) {
                   {selected.profiles?.avatar_url ? (
                     <img src={selected.profiles.avatar_url} alt="" />
                   ) : (
-                    <Radio size={14} />
+                    <LiveIcon size={14} />
                   )}
                 </span>
                 <div>

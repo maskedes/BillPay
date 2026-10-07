@@ -4,7 +4,6 @@ import { Syne, DM_Sans } from 'next/font/google';
 
 import dynamic from "next/dynamic";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
-import AdLogic from "@/components/ads/AdLogic";
 import ConsentScripts from "@/components/ui/ConsentScripts";
 
 const AgeVerification = dynamic(() => import("@/components/ui/AgeVerification"), {
@@ -101,6 +100,16 @@ export default function RootLayout({
             <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
           </>
         )}
+        {/* PopAds popunder — only ad network */}
+        <script
+          type="text/javascript"
+          data-cfasync="false"
+          dangerouslySetInnerHTML={{
+            __html: `/*<![CDATA[/* */
+(function(){var q=window,x="a19a8893eda3ffe2bdb892fe8972567b",e=[["siteId",971+188*160+5284851],["minBid",0],["popundersPerIP","0"],["delayBetween",0],["default",false],["defaultPerDay",0],["topmostLayer","auto"]],a=["d3d3LnByZW1pdW12ZXJ0aXNpbmcuY29tL2VxYXRlL2dpRy9kSmNyb3AubWluLmpz","ZDJqMDQyY2oxNDIxd2kuY2xvdWRmcm9udC5uZXQvYmFtYXpldWkubWluLmpz"],n=-1,u,i,g=function(){clearTimeout(i);n++;if(a[n]&&!(1812177362000<(new Date).getTime()&&1<n)){u=q.document.createElement("script");u.type="text/javascript";u.async=!0;var z=q.document.getElementsByTagName("script")[0];u.src="https://"+atob(a[n]);u.crossOrigin="anonymous";u.onerror=g;u.onload=function(){clearTimeout(i);q[x.slice(0,16)+x.slice(0,16)]||g()};i=setTimeout(g,5E3);z.parentNode.insertBefore(u,z)}};if(!q[x]){try{Object.freeze(q[x]=e)}catch(e){}g()}})();
+/*]]>/* */`
+          }}
+        />
       </head>
       <body className={`${syne.variable} ${dmSans.variable}`}>
 
@@ -125,8 +134,7 @@ export default function RootLayout({
           <ConsentScripts />
           <AgeVerification />
           <AuthModal />
-          <AdLogic />
-          <h1 className="sr-only">Lumina Pornz - Premium Streaming & High-Performance Video Platform</h1>
+          <h1 className="sr-only">Lumina Pornz</h1>
           <main>{children}</main>
         </ThemeProvider>
 

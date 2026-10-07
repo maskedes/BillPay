@@ -4,7 +4,8 @@ export const dynamic = 'force-dynamic';
 
 import Navbar from '@/components/layout/Navbar';
 import styles from './Upload.module.css';
-import { Upload as UploadIcon, Shield, Zap, Globe } from 'lucide-react';
+import { Shield, Zap, Globe } from 'lucide-react';
+import UploadIcon from '@/components/icons/UploadIcon';
 import Link from 'next/link';
 
 export default function UploadPage() {

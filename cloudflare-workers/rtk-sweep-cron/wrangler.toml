@@ -1,0 +1,12 @@
+name = "rtk-sweep-cron"
+main = "src/index.js"
+compatibility_date = "2024-12-01"
+
+# Run every minute to sweep dead meetings (minimum for Cloudflare Workers)
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+SWEEP_URL = "https://lumina.qd.je/api/realtimekit/sweep"
+
+

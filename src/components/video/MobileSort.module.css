@@ -6,57 +6,40 @@
 .trigger {
   display: flex;
   align-items: center;
-  gap: 6px;
-  background: none;
-  border: none;
-  padding: 4px 6px;
+  gap: 5px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  padding: 5px 12px;
+  border-radius: var(--radius-md);
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  transition: color var(--transition);
+  transition: all var(--transition);
   cursor: pointer;
 }
 
 .trigger:hover {
   color: var(--accent);
+  border-color: var(--accent);
 }
 
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  z-index: 2000;
-}
-
-.menu {
-  position: fixed;
-  bottom: 0;
-  left: 0;
+.dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
   right: 0;
-  background: var(--bg-primary);
-  border-top-left-radius: 24px;
-  border-top-right-radius: 24px;
-  padding: 24px;
+  min-width: 150px;
+  background: var(--bg-primary, #12121e);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 6px;
   z-index: 2100;
-  animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 -12px 48px rgba(0,0,0,0.6);
-  border-top: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  animation: fadeIn 0.15s ease;
 }
 
-@keyframes slideIn {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-
-.header h3 {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 20px;
-  text-align: center;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .item {
@@ -64,21 +47,24 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 20px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  margin-bottom: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.82rem;
   font-weight: 600;
   transition: all var(--transition);
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--glass);
+  color: var(--text-primary);
 }
 
 .item.active {
-  background: var(--accent-dim);
   color: var(--accent);
-  border-color: var(--accent);
 }
 
 @media (max-width: 1024px) {

@@ -32,6 +32,9 @@ interface Env {
   
   /** Internal secret for authenticating with r2-manager */
   INTERNAL_SECRET: string;
+  
+  /** Video watermark processor URL */
+  WATERMARK_PROCESSOR_URL: string;
 }
 
 export default {
@@ -116,6 +119,35 @@ export default {
               msg.retry();
               results.failed++;
               continue;
+            }
+          }
+
+          // Forward video files to the watermark processor
+          const videoExts = ["mp4", "mov", "webm", "avi", "mkv"];
+          if (videoExts.includes(ext) && eventType === "object-create") {
+            try {
+              const wmResponse = await fetch(env.WATERMARK_PROCESSOR_URL, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "Authorization": `Bearer ${env.INTERNAL_SECRET}`,
+                },
+                body: JSON.stringify({
+                  objectKey,
+                  event: eventType,
+                  internalSecret: env.INTERNAL_SECRET,
+                }),
+              });
+
+              if (!wmResponse.ok) {
+                console.error(`Failed to forward video ${objectKey} to watermark processor: ${wmResponse.status}`);
+                // Don't retry the whole batch for watermark failures - just log
+              } else {
+                console.log(`Forwarded video ${objectKey} to watermark processor`);
+              }
+            } catch (wmErr) {
+              console.error(`Error forwarding video ${objectKey} to watermark processor: ${wmErr}`);
+              // Log only - don't block DB sync for watermark issues
             }
           }
 

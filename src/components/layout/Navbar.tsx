@@ -1,7 +1,10 @@
 "use client";
 
 import Link from 'next/link';
-import { Search, Compass, Menu, Upload, LogOut, X, TrendingUp, Hash, CreditCard, Shield, Moon, Globe, Sun, Radio } from 'lucide-react';
+import { Search, Compass, Menu, LogOut, X, Hash, CreditCard, Shield, Moon, Globe, Sun } from 'lucide-react';
+import LiveIcon from '@/components/icons/LiveIcon';
+import TrendingIcon from '@/components/icons/TrendingIcon';
+import UploadIcon from '@/components/icons/UploadIcon';
 import { useState, useEffect, Suspense } from 'react';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { supabase } from '@/lib/supabase';
@@ -269,6 +272,9 @@ function NavbarContent() {
             <Link href="/live" className={`${styles.navLink} ${pathname === '/live' ? styles.navLinkActive : ''}`}>
               Live
             </Link>
+            <Link href="/about" className={`${styles.navLink} ${pathname === '/about' ? styles.navLinkActive : ''}`}>
+              About
+            </Link>
           </div>
         </div>
 
@@ -351,7 +357,7 @@ function NavbarContent() {
               router.push('/upload');
             }}
           >
-            <Upload size={18} />
+            <UploadIcon size={18} />
           </button>
           
           <button
@@ -371,15 +377,6 @@ function NavbarContent() {
             {unreadCount > 0 && <span className={styles.badge}>{unreadCount}</span>}
           </button>
 
-          {countryCode && (
-            <img 
-              src={getFlagUrl(countryCode)} 
-              alt={countryCode} 
-              className={styles.flagImgClickable}
-              title={`Detected region: ${countryCode}`}
-            />
-          )}
-          
           <div className={styles.popoverWrapper}>
             <button 
               className={styles.iconBtn} 
@@ -413,6 +410,14 @@ function NavbarContent() {
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
                   <path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/>
                 </svg>
+                {countryCode && (
+                  <img 
+                    src={getFlagUrl(countryCode)} 
+                    alt={countryCode} 
+                    className={styles.settingsFlagBadge}
+                    title={`Region: ${countryCode}`}
+                  />
+                )}
               </button>
             </Link>
           </div>
@@ -443,10 +448,10 @@ function NavbarContent() {
                   <Compass size={20} /> All Content
                 </Link>
                 <Link href="/" className={styles.drawerLink} onClick={() => setShowDrawer(false)}>
-                  <TrendingUp size={20} /> Trending
+                  <TrendingIcon size={20} /> Trending
                 </Link>
                 <Link href="/live" className={styles.drawerLink} onClick={() => setShowDrawer(false)}>
-                  <Radio size={20} /> Live shows
+                  <LiveIcon size={20} /> Live shows
                 </Link>
               </div>
 
@@ -455,15 +460,13 @@ function NavbarContent() {
               <div className={styles.drawerSection}>
                 <h3 className={styles.drawerSubTitle}>Categories</h3>
                 <div className={styles.searchBar}>
+                  <Search className={styles.searchIcon} size={18} />
                   <input
                     type="text"
                     placeholder="Search categories..."
                     value={categorySearch}
-                    onChange={(e) => setCategorySearch(e.target.value)}
+                    onChange={(e) => setCategorySearch((e.target as HTMLInputElement).value)}
                   />
-                  <button aria-label="Search categories">
-                    <Search size={18} />
-                  </button>
                 </div>
                 <div className={styles.categoryList}>
                   {filteredCategories.map(cat => (
@@ -550,7 +553,7 @@ function NavbarContent() {
                       GO PREMIUM
                    </Link>
                    <Link href="/upload" className={styles.drawerLink} onClick={() => setShowProfilePanel(false)}>
-                      <Upload size={20} /> Upload Content
+                      <UploadIcon size={20} /> Upload Content
                    </Link>
                 </div>
               </div>
@@ -590,7 +593,7 @@ function NavbarContent() {
       {toast && (
         <div className={styles.notificationToast}>
           <div className={styles.toastIcon}>
-            {toast.type === 'like' ? <TrendingUp size={16} /> : <Search size={16} />}
+            {toast.type === 'like' ? <TrendingIcon size={16} /> : <Search size={16} />}
           </div>
           <div className={styles.toastContent}>
             <p>{toast.message}</p>

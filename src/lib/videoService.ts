@@ -26,6 +26,12 @@ export interface Video {
     avatar_url: string | null;
     is_verified?: boolean;
   };
+  /** Pre-transcoded 480p/720p/1080p files (JSONB column, nullable). */
+  renditions?: {
+    480?: string;
+    720?: string;
+    1080?: string;
+  } | null;
 }
 
 export type SortOption = 'newest' | 'oldest' | 'longest' | 'shortest';

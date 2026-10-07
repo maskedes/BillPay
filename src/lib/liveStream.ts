@@ -1,6 +1,6 @@
 import { supabase } from './supabase';
 
-export type LiveProvider = 'peerjs' | 'hls' | 'file';
+export type LiveProvider = 'peerjs' | 'hls' | 'file' | 'cloudflare' | 'realtimekit';
 
 export interface LiveSession {
   id: string;
@@ -8,6 +8,7 @@ export interface LiveSession {
   stream_key: string;
   title: string;
   provider: LiveProvider;
+  playback_url: string | null;
   thumbnail_url: string | null;
   category: string | null;
   is_live: boolean;
@@ -150,4 +151,16 @@ export function buildWatchUrl(
   const params = new URLSearchParams({ provider, src });
   if (title) params.set('title', title);
   return `/live/watch?${params.toString()}`;
+}
+
+/** Resolve the URL a viewer should play for a given session. */
+export function resolvePlaybackUrl(session: Pick<LiveSession, 'provider' | 'playback_url' | 'stream_key'>): string {
+  if (session.provider === 'cloudflare') {
+    return session.playback_url || session.stream_key;
+  }
+  if (session.provider === 'realtimekit') {
+    // stream_key stores the RealtimeKit meetingId
+    return session.stream_key;
+  }
+  return session.stream_key;
 }

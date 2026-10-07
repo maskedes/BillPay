@@ -1,0 +1,1586 @@
+# 🎨 Color Palettes — from Figma
+
+> Source: [Figma Color Palettes](https://www.figma.com/color-palettes/)
+> Gathered: August 2026
+
+---
+
+## 🔴 Red / Garnet / Ruby Themes
+- **Garnet Sunrise** — `#D3045D` `#E484AC` `#740C08` `#B3CED6` `#927B67` `#523F2B`
+- **Royal Gemstone Dusk** — `#D3045D` `#0C8EF4` `#D1BBAD` `#2B384C` `#A162A1` `#0C287B`
+- **Ruby Charcoal Twilight** — `#D91B24` `#761F21` `#C4C4C4` `#504141`
+- **Emerald Ruby Dawn** — `#C4214A` `#34542C` `#AE5264` `#EC849A` `#67CA16`
+- **Crimson Amethyst Nightfall** — `#D41414` `#E19B8B` `#0E0E0E` `#403963` `#310A69`
+- **Cherry Onyx Sundown** — `#541414` `#F36363` `#EF8182` `#D0D0C8`
+- **Autumn Ruby Harmony** — `#600D07` `#B8230D` `#D0716D` `#F6ADDA` `#F4942F` `#B65B11` `#5F4549`
+- **Rose Garnet Meadow** — `#CC2454` `#EC646C` `#131213` `#BDB7B9` `#81142C` `#4C2C34` `#B0D19A`
+- **Mulberry Topaz Harvest** — `#C90184` `#B8062A` `#CDBAB0` `#D39539`
+- **Ocean Ruby Radiance** — `#D8226C` `#F86A38` `#B2DAE4` `#029456` `#005BB3`
+- **Aqua Ruby Nightfall** — `#F61C24` `#41D2EF` `#03020C` `#1D2180`
+- **Mermaid Garnet Symphony** — `#C33F45` `#95292D` `#A3D9D9` `#E2B0A5` `#D89F58` `#6D3871` `#1A3567` `#176571`
+
+## 💜 Purple / Gemstone Themes
+- **Jeweled Autumn Shades** — `#E01305` `#EDB55E` `#7D58D9` `#D6C3DF` `#E1E1E1` `#5CB855`
+- **Amethyst Wisteria Twilight** — `#744B93` `#C889B5` `#F0F0F0` `#FCE5CC` `#D0ADC4` `#736EAE`
+- **Heirloom Plum Brunch** — `#EC9CCC` `#6F2451` `#CCD0DC` `#D0AFCD` `#683759` `#D45C1C`
+- **Lavender Sapphire Mist** — `#D9A69F` `#6C739C` `#F0DAD5` `#BABBB1` `#C56B62` `#424658` `#DEA785`
+- **Jade Mahogany Muse** — `#D4A49C` `#8F6779` `#585552` `#ADCBBA` `#5C3028`
+
+## 🌈 Bright / Multi-Color Themes
+- **Emerald Sapphire Daybreak** — `#F3000E` `#F25016` `#6596F3` `#83B366` `#D3A4EA` `#EAD094` `#B2DCE2` `#D7EAAC`
+- **Sunset Topaz Skies** — `#FC0C04` `#F5BF0F` `#F2720C` `#DAD5D0` `#10EDF5` `#9AC6C6` `#2D11E9` `#150D0D`
+- **Sapphire Coral Breeze** — `#EE2835` `#ED8171` `#04529D` `#3A6963`
+- **Magma Obsidian Spectrum** — `#FE3B15` `#545245` `#9DA1AA` `#3C3C4C` `#B7B6AC`
+- **Minted Citrine Dusk** — `#A4D4D4` `#847E7C` `#ECA0B0` `#E0CDB2`
+
+## 🌸 Rose / Warm / Neutral Themes
+- **Rose Quartz Evening** — `#64242F` `#B44446` `#FC8F8F` `#DFD9D8`
+- **Amber Obsidian Autumn** — `#DC3C0C` `#691F0C` `#D3C0B2` `#7A7A78` `#E1E1E1` `#1D1816`
+- **Turquoise Peach Afternoon** — `#40C4D0` `#B87981` `#DDDAD5` `#CEAB8F`
+- **Amber Walnut Morning** — `#BB6C43` `#4A413C` `#EBEFEE` `#C8906D` `#CCB499`
+- **Driftwood Pearl Morning** — `#BC7B6F` `#E4A499` `#5A322A` `#718A9E` `#CCCDC7`
+- **Copper Aquamarine Dream** — `#DCAA89` `#D6794D` `#30525C` `#4C848D` `#C35627` `#BFB9B5`
+- **Opal Seashell Cascade** — `#C592A8` `#F4CC9C` `#3EBCB3` `#DBDBDB`
+
+## 💚 Emerald / Green Themes
+- **Emerald Lapis Twilight** — `#DBEE82` `#2C543C` `#224074` `#5D3067` `#00C588` `#678AF4` `#BF6CE9`
+- **Emerald Pond Reflections** — `#0CDC2A` `#384166` `#0B735F` `#639D75` `#E3DBA9`
+- **Jade Amethyst Forest** — `#429155` `#B69AD2` `#1B1B1B` `#1C4C2D` `#3E2C5C` `#585858`
+- **Opal Forest Morning** — `#126842` `#F48B9A` `#5CA484` `#CFB177` `#C9C3BD`
+- **Emerald Spring Whisper** — `#135E4B` `#4CB572` `#A1D8B5` `#CCDCDB`
+- **Emerald Harvest Twilight** — `#397234` `#283F23` `#3F2617` `#0B0F08` `#ACBD5E` `#B78449`
+- **Jungle Opal Morning** — `#3C9245` `#FCB404` `#F783A3` `#F94315` `#E4E3DB`
+- **Emerald Moss Serenity** — `#95E913` `#549E06` `#C6F486` `#542C3C` `#9D6777` `#ADB5D6`
+- **Jade Blossom Daylight** — `#41B97D` `#E7F8BE` `#454545` `#B3F7FE` `#FCC5F8`
+- **Emerald Bark Dusk** — `#459245` `#BE8B71` `#3D582F` `#2A2A2A`
+- **Emerald Seashell Noon** — `#05B084` `#F1EDEA` `#015A84` `#BADFCD`
+- **Emerald Lavender Lake** — `#248C54` `#89618E` `#95DCE4`
+- **Emerald Tangerine Morning** — `#EBEBDC` `#28694B` `#6E6E73` `#FF5F2D`
+- **Emerald Lilac Midday** — `#1E6D31` `#EB9EF6` `#606060` `#DCDCDC`
+- **Turquoise Amethyst Frost** — `#24D29B` `#F4A3F3` `#E6E6E6` `#997F53` `#344B73` `#041C4D`
+- **Sage Peridot Morning** — `#345C32` `#9CAC54` `#A7F0DD` `#97CD97`
+- **Amethyst Mint Harmony** — `#2A3F38` `#562F54` `#8DF688` `#57585D` `#F650BD`
+- **Turquoise Sapphire Serenade** — `#BCFB89` `#05C274` `#094542` `#85D5F6` `#4750DD` `#212161`
+- **Aquamarine Citrine Daylight** — `#5D9F96` `#ABE2F4` `#FA7305` `#072684` `#A7CFC3`
+
+## 🪻 Amethyst / Purple / Lavender Themes
+- **Amethyst Dawn Haze** — `#341C67` `#C4AEF4` `#472F5B` `#CCA4B4` `#DCCE40`
+- **Amethyst Citrus Bloom** — `#222669` `#2B42EA` `#FA7923` `#D44321` `#5559AC` `#D4ACA2` `#F39D9F`
+- **Amethyst Galaxy Dawn** — `#4044F9` `#6A57F3` `#EB70EC` `#463FA9` `#B693EF` `#FAC08B`
+- **Amethyst Lilac Promenade** — `#5D1B8B` `#2C1F8C` `#CCB4BE` `#97589C`
+- **Amethyst Twilight Whisper** — `#641393` `#9501A8` `#E1E3E2` `#3C0775` `#B8A5D2` `#7454AC`
+- **Amethyst Dahlia Daydream** — `#9D41BC` `#DC2484` `#C2DA66` `#A89C9E`
+- **Amethyst Moonlight Dream** — `#4C066C` `#9940FF` `#31003C` `#C8A79C` `#34146C`
+- **Mystic Amethyst Twilight** — `#8E55C4` `#562F54` `#ADA1D1` `#1E1238` `#A66783` `#E6B855`
+
+## 🔵 Sapphire / Blue Themes
+- **Sapphire Honeycomb Afternoon** — `#92A7D6` `#DDB05E` `#E0C0CB` `#E6DAE4`
+- **Sapphire Lavender Dream** — `#0C8EF4` `#A18EE5` `#A162A1` `#2B384C` `#0C287B` `#C7965F`
+- **Sapphire Caramel Afternoon** — `#47CFEA` `#434C6B` `#5A422C` `#4E97A7` `#FA880D` `#D4BBA6`
+- **Sapphire Fuchsia Harmony** — `#0833F5` `#FB21F3` `#B82EFA` `#E9DADE` `#FA80B4` `#051F94` `#520542` `#AEEBFE`
+- **Sapphire Orchid Meadow** — `#0A6FE9` `#C62CB0` `#14DCB2` `#0D9857` `#07C9F6` `#711C9A`
+- **Sapphire Cherry Blossom** — `#050E7F` `#14D4F8` `#0A31F5` `#D0083A` `#343454` `#F9C6E0`
+- **Sapphire Nightfall Whisper** — `#0474C4` `#A8C4EC` `#5379AE` `#06457F` `#2C444C` `#262B40`
+- **Sapphire Stream Whisper** — `#48547C` `#AAA59F` `#CFE7F8` `#33343B` `#749DD0` `#92AAD1`
+- **Sapphire Ash Morning** — `#35627A` `#A6A9D0` `#E5AEA9` `#F5F5F5` `#B46258` `#8E9A98`
+- **Sapphire Hyacinth Twilight** — `#64549C` `#88CCEC` `#F73028` `#B9BCCB` `#645D42` `#1B1127`
+
+## 🌊 Ocean / Turquoise Themes
+- **Ocean Sapphire Morning** — `#B4C9EA` `#2C344C` `#BE9464` `#E4BC92` `#543C1C` `#6F82B1`
+- **Turquoise Amber Autumn** — `#304C64` `#A4CCD4` `#26788E` `#E2480C` `#631B08`
+- **Turquoise Garnet Lullaby** — `#74E4F8` `#070836` `#5474AC` `#DC0464` `#62094A` `#B49762` `#A4D5B5` `#9CB4E4`
+- **Aquamarine Twilight Serenade** — `#7B059B` `#0496FC` `#4E60AE` `#FD58D1` `#362F49` `#2FD9D4`
+- **Beryl Topaz Afternoon** — `#0DA8BB` `#EC989C` `#14A97A` `#A5CECB` `#E0E0DE` `#046488` `#833839` `#007F74`
+- **Tropical Jade Sunrise** — `#FCA47C` `#F9D779` `#23CED9` `#A1CCA6` `#097C87`
+
+## 🌺 Coral / Rose / Warm Themes
+- **Coral Sapphire Horizon** — `#4296DF` `#ACBCCC` `#F5B387` `#FB3811` `#4073A3`
+- **Rosewood Skyline Mornings** — `#DB9E8F` `#BADFE9` `#FF9AB3` `#799694` `#C47C4C`
+- **Emerald Blush Sunset** — `#9ABBC0` `#E7B6AF` `#D6CFC9` `#DAC663` `#E06C4A` `#6E7879`
+- **Pearl Blossom Evening** — `#ACBED0` `#BEBEBE` `#ECC48C` `#E46C7C` `#484737` `#701521`
+- **Emerald Caramel Midday** — `#DC5805` `#F77D55` `#8A2908` `#A47B5C` `#A8CCD4` `#13C334` `#789176` `#4F3F2D`
+- **Amber Ocean Morning** — `#456478` `#263743` `#E77023` `#0F555A` `#EAFBFF` `#88A0B0`
+- **Jade Pebble Morning** — `#7B9669` `#6C8480` `#E6E6E6` `#BAC8B1` `#404E3B`
+- **Garnet Moss Afternoon** — `#CAC9C1` `#94948C` `#A4835B` `#F1C1D1` `#DA5F71` `#315E59` `#715734`
+- **Sandalwood Emerald Twilight** — `#05250B` `#A56D50` `#D8B19E` `#8A4B3F` `#C2D4D9`
+
+## 💠 Lilac / Gemstone / Neon Themes
+- **Lilac Sapphire Serenity** — `#C04CC5` `#F8B1EA` `#527AA6` `#48415F` `#B1D2EC` `#702C74`
+- **Lilac Zircon Monsoon** — `#76579A` `#5C3354` `#04E404` `#FC64FB` `#059ADA` `#FBB314`
+- **Lilac Sapphire Sunrise** — `#A444AC` `#F86AF0` `#0E65F7` `#FBD5F4` `#9C7EF9` `#F96326`
+- **Lapis Velvet Evening** — `#213885` `#081849` `#ECDFD2` `#CCCACC` `#5F3475` `#893172`
+- **Lapis Mandarin Morning** — `#52287E` `#FF5E29` `#FCA3E5` `#060256` `#001B90` `#378AFF`
+- **Moonstone Orchid Noon** — `#770A7B` `#E829EE` `#F3CB0C` `#BB7FF6`
+- **Diamond Twilight Blues** — `#0705F6` `#110792` `#FCB4D4` `#B079C2`
+- **Crimson Azure Cascade** — `#D34599` `#EE1C25` `#95D8F6` `#0880C6` `#F75931` `#2E4EA2`
+- **Jewel Monarch Sunrise** — `#C225CD` `#1D0E89` `#FAE47C` `#F104BD` `#F4563C` `#FDC727`
+- **Glowing Topaz Radiance** — `#B236FE` `#FF5FFF` `#2E8DFF` `#21BFC4` `#D4FF00`
+- **Sapphire Moss Dance** — `#524480` `#344647` `#EFAB10` `#63777E` `#34294C` `#8F81E9`
+- **Opal Dewdrop Sunrise** — `#058CED` `#0A8961` `#9E3C9B` `#2F3144` `#BE76B7` `#5ACABF`
+- **Lavender Citrine Twilight** — `#885FA8` `#6D349F` `#A5CB24` `#DAEA56` `#96B7C8` `#E5EAF3`
+- **Emerald Dawn Dew** — `#442444` `#74FCD4` `#F2F2F2` `#B1EC04` `#CCA4CC` `#546C14`
+- **Emerald Sunbeam Morning** — `#422168` `#E8FC8C` `#CAF204` `#00F3B5` `#0D7D4C`
+
+---
+
+## 🧡 Coral / Earthy / Warm Tones
+- **Coral Jade Afternoon** — `#573324` `#B56042` `#FB7423` `#0B9089` `#7AEDEA` `#384041`
+- **Emerald Sand Dusk** — `#896315` `#F2D6A9` `#CDB190` `#60A3A9` `#AC7C53` `#04344C`
+- **Garnet Pine Morning** — `#A44718` `#6E4841` `#04317F` `#AC795C` `#B3C3D8` `#ECB09A`
+- **Cocoa Topaz Noonday** — `#742F14` `#C7AC9F` `#5A84AC` `#FC9C44` `#5C3C2C`
+- **Sandstone Aquamarine Serenity** — `#BC6C50` `#DDAD9C` `#304C53` `#5A2F25` `#AFE0E7`
+- **Copper Sapphire Morning** — `#8A4826` `#A46726` `#D8B4A9` `#54709C` `#CC5C44` `#3C3C24`
+- **Quartz Maple Afternoon** — `#72311E` `#F56970` `#112057` `#D77D39` `#A67A59` `#597256`
+- **Rainforest Olivine Morning** — `#47402D` `#A0CC44` `#A5D6A7` `#61A57A` `#B0A892`
+- **Emerald Toffee Sunrise** — `#A27F5C` `#AC693C` `#ECB392` `#2D5944` `#CAD0AD` `#043C5C` `#67C267`
+- **Amber Forest Twilight** — `#735817` `#FBAB04` `#A96C4F` `#C7B9A1` `#33533C`
+- **Sapphire Toffee Afternoon** — `#784F2E` `#342FB0` `#E87FCB` `#FF6247` `#BE9566` `#0096D9`
+- **Amethyst Tangerine Sunset** — `#361D1D` `#9E6861` `#FC8355` `#CEB1E8` `#FEDA99`
+- **Sapphire Chestnut Journey** — `#5D372C` `#1474FC` `#5499A7` `#D4C4B4` `#FCC46C`
+- **Woodland Topaz Afternoon** — `#79472F` `#9F6331` `#F2CFAB` `#3C9EA4` `#348080` `#3A423B`
+- **Caramel Agate Evening** — `#73503F` `#BE8435` `#C3B495` `#3B221D`
+- **Citrine Twilight Reverie** — `#914B3C` `#827239` `#518DC3` `#EFC2C9` `#7CB96B` `#F9D704`
+- **Jade Fawn Sunrise** — `#BB9D77` `#ACDFF2` `#FBF266` `#785637` `#E5978E` `#90C76F`
+- **Garnet Honeycomb Daybreak** — `#AE614C` `#B4B4BC` `#F4E44C` `#E02404` `#3A3737`
+- **Lapis Lazuli Twilight** — `#502630` `#FA756A` `#0424AC` `#6C3A9B` `#C4FC04`
+- **Sapphire Fern Morning** — `#EACD10` `#B1C60F` `#1C385E` `#55AD90` `#09A484`
+- **Turquoise Citrine Dawn** — `#FCD404` `#04B07B` `#8BCAFC` `#FB6F74`
+- **Emerald Firefly Glow** — `#FBE105` `#873F82` `#E57918` `#00B7D9` `#E72913` `#A0D140`
+- **Lemon Granite Morning** — `#F3E308` `#B8BFC1` `#6C8494` `#2C4C5C`
+- **Golden Chestnut Afternoon** — `#DFBC3F` `#563D39` `#F4DCA4` `#E1DAC8` `#C99F9F`
+- **Honey Opal Sunset** — `#ECB914` `#9D8108` `#F6D579` `#CBB8A0` `#4F3D35`
+- **Amber Twilight Glisten** — `#FBCF15` `#343C54` `#FCBC8C` `#B4B3C3` `#602E12`
+- **Amber Zircon Sunset** — `#FCBA22` `#FBE479` `#D1B494` `#D8C4B7` `#FCBA22` `#D4092D`
+- **Citrus Feldspar Afternoon** — `#ECBB1A` `#E9D290` `#878C92` `#515256`
+- **Obsidian Citrine Solitude** — `#FCC704` `#8A0526` `#5E6469` `#434C4D` `#C9D2DC` `#E2880C` `#DEA7B3`
+- **Peridot Sunrise Meadow** — `#FEE643` `#9CA742` `#D5CCB0` `#D9DEE1` `#464A3B` `#ADB948`
+- **Serpentine Amber Dawn** — `#FED65C` `#6CAC5D` `#973C04` `#4D4542` `#256882` `#F6A00A`
+- **Citrus Carnelian Midday** — `#FCE95F` `#FF7769` `#642C36` `#FF9C58` `#F2D134` `#91C7AF` `#E5A65C`
+- **Peach Peridot Afternoon** — `#F4CC49` `#A5C375` `#B6B3A8` `#6A5B3C` `#F5A9C1`
+- **Seashell Garnet Afternoon** — `#F6C992` `#D396A6` `#FA6E82` `#09A1A1` `#ACC0D3` `#5484A4`
+- **Sunflower Rhodonite Morning** — `#FFF301` `#FF6666` `#484848` `#F0028B` `#F3F2A4`
+- **Mustard Sapphire Morning** — `#F2CB05` `#5639BF` `#F2B705` `#BF7E04` `#35278C`
+- **Navy Lemon Sorbet** — `#F1F11C` `#1350C5` `#081F5D` `#A0AFB5` `#CCD418` `#3C2F39`
+- **Sapphire Tangerine Daylight** — `#ECB332` `#F6D992` `#0474D4` `#CE2B1A` `#E2DDD8` `#041F9B`
+- **Amethyst Sunset Glow** — `#F3B448` `#FCCA74` `#D1CCAB` `#273051` `#E9696D` `#761230`
+
+## 🍂 Golden / Autumn / Amber Themes
+- **Forest Breeze** — `#F49808` `#0184BB` `#2A5D35` `#36A55A` `#ACCCD4` `#FBDC83`
+- **Celestial Dawn** — `#A08A62` `#FCBC6C` `#FA7E0E` `#9EACCE` `#2A77EB`
+- **Twilight Dreams** — `#DC9632` `#5C3C04` `#5C9EA7` `#B2AFA0` `#ECD488` `#937B3D` `#B85F5A`
+- **Golden Serenade** — `#AF6A19` `#EDC18B` `#090909` `#896741` `#C6AC8D` `#CA8627` `#EFE1D5`
+- **Aurora** — `#C0963D` `#54423A` `#C3BFB8` `#96795F` `#9A5602` `#1F201F`
+- **Gilded Oasis** — `#EC9B05` `#F7D04E` `#D48914` `#7F3005` `#5A8241` `#4C738D`
+- **Dusk** — `#A48C54` `#6B1011` `#F4D49C` `#502F40` `#684E2D` `#D6C2A6`
+- **Tesseract** — `#BD8A5B` `#96775F` `#A8542A` `#4D302A` `#E0C29B`
+- **Royal Glimmer** — `#AD7C4B` `#C7984F` `#293C7C` `#024944` `#812B4A`
+- **Costa Blanca** — `#FFFFE0` `#B59663` `#96794F` `#69553C` `#2A7BBE` `#523826` `#DFCFBF` `#273650`
+- **Radiance (gold)** — `#CF890F` `#A55400` `#F6DA8D` `#044480` `#5483A0` `#D4CBB1` `#5C4B34`
+- **Jaisalmer** — `#D0A062` `#AD8753` `#3C54CC` `#604933` `#ACB1CC` `#E1E4EB`
+- **Baroda** — `#C48939` `#8C5412` `#A69C5B` `#305237` `#DCC296` `#CFCDAF`
+- **Azul Sodalite** — `#F3E29C` `#EFB82F` `#A7BDD3` `#6C5A13` `#1F1E23` `#FCD444` `#5C7BA3`
+- **Autumn Harvest** — `#F2C43C` `#62421A` `#E58B91` `#BDC1DA` `#F9E9B3` `#CC4452`
+- **Glimmer** — `#B49557` `#E7D0AA` `#7B6C3C` `#65501C` `#9CCBD3`
+- **Garish** — `#D5A538` `#62500C` `#A4BCD4` `#DC7E48` `#C9450E` `#F9DC40` `#9D8062`
+- **Glowing Dreams** — `#957758` `#FAEB7B` `#048444` `#00C279` `#C58760` `#CDC2A0` `#52422C`
+- **Golden Waves** — `#FCDC8C` `#5C3414` `#D0BFAE` `#394D4D` `#E49E4C`
+
+## 🔥 Fiery / Sunset / Rust Themes
+- **Sundrenched** — `#DC4C14` `#EC8F43` `#8B460E` `#842604` `#B08454` `#59302C`
+- **Rustic Horizon** — `#F40D14` `#E8949C` `#EFCB49` `#7A1415` `#BCA7A2` `#54542C`
+- **Trichroic** — `#DE733D` `#F4BC84` `#E85E42` `#E99189` `#BC4433` `#75859C`
+- **Vermilion Flames** — `#DB7B13` `#DA3221` `#C4A095` `#DF8F6C` `#F4B474` `#EBC33F`
+- **Blazing Dawn** — `#EC972B` `#E35728` `#5D322B` `#E7BE32` `#D7AF6D`
+- **Bonfire** — `#FCCC79` `#E83E1C` `#FFAA4D` `#501105` `#F87D3A` `#940F05`
+- **Wadi Rum** — `#913C20` `#B97656` `#D4B3A1` `#62939B` `#D18B55` `#5E3935`
+- **Rosewood** — `#D9540C` `#D6A19F` `#A27A65` `#A4A1AA` `#6F100C` `#4F3F38` `#D1B5A1`
+- **Vesuvius** — `#802414` `#D27336` `#F33B28` `#9F715D` `#F3B36C` `#260E0B`
+- **Ascending** — `#E76814` `#C1A58D` `#7B230C` `#F9AA44` `#6484AA`
+- **Fireside** — `#E76814` `#DC8236` `#D8D4BC` `#B8210F` `#891A10` `#714236`
+- **Red Planet** — `#C43D36` `#F48075` `#A5515E` `#612F3A` `#850604`
+- **Sahara Dawn** — `#F16C43` `#612F3A` `#A37777` `#A4645A` `#FFA47C`
+- **Eruption** — `#F3770D` `#A5270D` `#9E704D` `#53362A` `#B7CAD7` `#DF4708`
+- **Maraschino** — `#FC2414` `#9A130B` `#BC9482` `#FC9E7A` `#F1324F` `#EE756D`
+- **Cinnamon Burst** — `#DB2036` `#8D131B` `#F04158` `#A7784E` `#D28D46` `#92592E`
+- **Hearthlight** — `#D6493F` `#D68A68` `#E3B39D` `#E6DDD4`
+- **Harvest** — `#E45C2C` `#EA9536` `#B4C4C4` `#E0C373` `#7F1913` `#6C3C39`
+- **Radiance (rust)** — `#7C0C04` `#BCB2AA` `#6C8C97` `#D15923` `#E4BF8B`
+
+## 🍮 Pastel / Soft / Neutral Themes
+- **Gentle Dunes** — `#F3C09F` `#FEE1BB` `#E083AC` `#69AAAF` `#9DC9C3` `#52DCCE`
+- **Ceramic** — `#F4B279` `#EDCEAB` `#CCB48C` `#EBD9A9` `#D67A4A` `#DC340C`
+- **Terrazzo** — `#EDBD95` `#D1801E` `#374F4E` `#DACCC4` `#AA8552`
+- **Coastal Fog** — `#AA8552` `#DEC7BA` `#E4ECF4` `#B38960` `#363E50` `#E6C97D` `#30608C`
+- **Sepia** — `#ECB48C` `#B75504` `#A47454` `#7C6D6B` `#B9A295` `#893404`
+- **Pebbles and Rain** — `#EFBD8B` `#9C7464` `#2F3648` `#CED3DF` `#17456E` `#F5E2D9`
+- **Soft Linen** — `#E8C09A` `#E9A760` `#F6F5F5` `#ABA19F` `#BF885F` `#B5DCC9`
+- **Pastel Blush** — `#E4A489` `#BC6C54` `#3E4C54` `#A6844E` `#9B9F91` `#E9D9C8`
+- **Driftwood** — `#F4A478` `#DB8755` `#8EC9D5` `#554433` `#EACABB` `#F2DAB6` `#667279`
+- **Minted Linen** — `#EBBD98` `#F7E9EA` `#CC5444` `#AEBFCC` `#544640` `#FC9F8B` `#C7E0D7`
+- **Misty Fjord** — `#CC9A82` `#A77C64` `#E4C2B2` `#2C3C52` `#E5E5EF` `#101C35`
+- **Meadows** — `#ECCCBC` `#846CAC` `#D48A93` `#E6F0F1` `#B6A8D0`
+- **Sage** — `#A39483` `#94B444` `#A8BB6E` `#DDDBDA` `#DBC1A0` `#839546` `#BBBAB9`
+- **Woodland** — `#9F7560` `#AAD31E` `#9E9E9E` `#D4AF9F` `#525034`
+- **Pasticceria** — `#CBB0AA` `#ECD4CD` `#7A9F88` `#82492E` `#35383C` `#EC8880` `#C35A54`
+- **Pistachio Tart** — `#EFC475` `#5C5B2B` `#C1C498` `#844304` `#B3760C`
+- **Palm Springs** — `#FCCDBD` `#3F7F8B` `#5FC3D5` `#FEA0CE` `#F9927C` `#D4E7E8`
+- **Autumn Haze** — `#F1DAE0` `#CCA5A1` `#C45443` `#A472B7` `#E3BB6A` `#EFC0DB` `#4D3F84`
+
+## ❄️ Arctic / Cool / Silver Themes
+- **Arctic Reflection** — `#5289AD` `#ACBCBF` `#243C4C` `#F4FCFB` `#698696`
+- **Silver Whisper** — `#7C848C` `#D8042C` `#DAAFBA` `#999997` `#EFF3F6` `#B6B8B7`
+- **Frostbite** — `#ACC9DB` `#149CDC` `#2C4B5C` `#0C5484` `#ACC9DB` `#E3E9EF`
+- **Aqua Borealis** — `#3C9FB9` `#9BD0DF` `#4E9CAC` `#24344C` `#0C7987` `#081118`
+- **Crystal Pebbles** — `#70BCDB` `#9AE4F5` `#697D97` `#A9C1D5` `#2E4341`
+- **Iridescent** — `#9AE4F5` `#70BCDB` `#A9C1D5` `#494589` `#145089` `#303B4B` `#0E9A7A`
+- **Zephyr (blue)** — `#273B56` `#ECCCB6` `#98796C` `#4C76B3` `#535271` `#BEC2CB`
+- **Solstice** — `#333132` `#EBC7B9` `#809AB4` `#54689E` `#E2E1DC` `#634F46` `#BBC0C3` `#DFAB73`
+- **Ashes** — `#091DBF` `#3B3838` `#DBDBD9` `#09625B` `#161553` `#7A2BD6`
+- **Polar Dawn** — `#2A417A` `#88888D` `#D4C4A2` `#DADADC` `#284EA1` `#566CA2` `#BA7B1B`
+- **Frosted Twilight** — `#3C6CD4` `#14346C` `#5CA4EC` `#DED6C3` `#343D60` `#546797`
+- **Stone Cold** — `#96A8A8` `#574F44` `#240C04` `#B8B1A9` `#6F7365`
+- **Icy Veil** — `#D1C3B6` `#FDBCD7` `#6A7039` `#C0DEEB` `#EAE6E7` `#918273`
+- **Crystal Tide** — `#314D45` `#091224` `#91CA98` `#0F2832` `#3C94B4` `#5AAD7F`
+- **Frigus** — `#45453C` `#77929C` `#37444F` `#8CBCE4` `#6061A9` `#3B4B49` `#766C5F`
+- **Frosted Waves** — `#324A57` `#456377` `#25211F` `#C2D7E2` `#A3B2B5` `#6B8EA3`
+- **Alpine Echo** — `#5271C0` `#95B2F8` `#506695` `#B5C0F3` `#283B60` `#28254F`
+
+## 🌸 Pink / Fuchsia / Floral Themes
+- **Primrose** — `#F78FD5` `#F6D506` `#F3F7F8` `#1F9FFB` `#1E1D27` `#042464`
+- **Fairground** — `#ED147B` `#F6D506` `#FF1E19` `#0BBBC3` `#DE8818` `#F8B3CE`
+- **Blushwave** — `#F09FC2` `#F71941` `#71C7FE` `#675F61` `#D86897` `#FECB00`
+- **Fuchsia** — `#DE2BA9` `#FC90EF` `#71047C` `#935FB3` `#AF90C0` `#3F2E5C`
+- **Blush Metropolis** — `#D43882` `#6B3188` `#FB7C8B` `#CAC5B3` `#FB5E13` `#675B99` `#CD3609`
+- **Digital Rosé** — `#DC09BA` `#860A14` `#AB1691` `#D6C0A0` `#C0B9E6` `#AC3CD1` `#423051`
+- **Amethyst** — `#E25EB4` `#A83775` `#278AB9` `#775AA7` `#BCA9D2` `#D81A38`
+- **Cityscape** — `#FAB1E1` `#ED8ACF` `#2CA3E0` `#BFC9D7` `#ED3CBA` `#2D83C1`
+- **Electric** — `#F034FD` `#062EF9` `#D7D7FF` `#3C4C6C` `#FF9FFF`
+- **Kyoto** — `#E4396E` `#23669A` `#144F7E` `#EC9EBA` `#DBD1C8`
+- **Twilight** — `#E693A3` `#A85F71` `#D10F13` `#A2B3C3` `#565791` `#D86FC7` `#4482A1`
+- **Garnet** — `#D53574` `#9E3985` `#2A9388` `#DD7B96` `#264997`
+- **Intense Hessonite** — `#B1235B` `#DF428E` `#85143E` `#2E0E62` `#4A1FA1` `#4E0A31`
+- **Hibiscus Aura** — `#EA44D4` `#DD3027` `#733D6F` `#5848B3`
+- **Rosewater** — `#F6A0AC` `#A1C3E7` `#908DCE` `#E47C9C` `#EEF1F8` `#D99BD8`
+- **Flamingo** — `#FF69AE` `#A7C0ED` `#F1BFC6` `#542D3C` `#8A1052`
+- **Petals** — `#F5B3F1` `#E286D3` `#FF9A59` `#FCCB96` `#F77E48` `#D34D85`
+- **Boujee** — `#8C2163` `#AD506F` `#2D4A55` `#CC7621` `#B3ABAD` `#C52569`
+- **Atacama Dawn** — `#E96D9D` `#BE3E50` `#DFAEDB` `#B891C4` `#365D99` `#E1425D`
+
+## 🍊 Citrus / Orange / Warm-Bright Themes
+- **Cadaqués** — `#FE8242` `#2454C4` `#407ACE` `#FFD657`
+- **Marmalade** — `#F26405` `#4D2C65` `#EB934C` `#AC8577` `#F6F6F6`
+- **Soft Rust** — `#F48057` `#C57872` `#0162B1` `#849ED1` `#926F87`
+- **Fleetwood** — `#D4542B` `#FCDCC4` `#5CA28A` `#844A35`
+- **Burnt Honey** — `#FC8C04` `#E6375B` `#F0A073` `#99D03A` `#FEDD11` `#22549F`
+- **Persimmon** — `#FE9237` `#FEB913` `#FFD150` `#063A5D` `#F4F5F7` `#A8DBDE` `#2364A0`
+- **Blaze** — `#FCEB14` `#C0D82C` `#DD281D` `#E1511D` `#3B89B0`
+- **De Stijl** — `#E5A82B` `#E280B1` `#012981` `#DEDBE8` `#EA4414` `#1BA8DE` `#599803`
+- **Copper Mirage** — `#C75F38` `#A45C4D` `#4C4555` `#C5DF90` `#77554B`
+- **Golden Hour** — `#E14F01` `#B1A9C1` `#F05F04` `#F68743` `#F2A32D` `#F4B06E` `#AE7167`
+- **Tangerine Swing** — `#E05D2D` `#F77908` `#76160C` `#394C51` `#ACBCCE` `#E1390E` `#E5D7D1`
+- **Poggibonsi** — `#EC6C1C` `#EDD990` `#D2A155` `#C2C187` `#2C444C`
+- **Burdah Rock** — `#F28154` `#FCA075` `#F1CFB6` `#4C2F59` `#4B8CA6` `#004169`
+- **Autumn Serenade** — `#D57221` `#B5501B` `#D1B8B4` `#444C3C` `#E4943E`
+- **Gatorade** — `#FF6B36` `#FE9226` `#FEB5BF` `#BCAB99` `#649142` `#AE9959`
+- **Orange Moon** — `#ED6B47` `#D5422D` `#085075` `#354354` `#FCAC92`
+- **Sorbet Sky** — `#E88914` `#DD72A9` `#106EE2` `#DA5C21` `#CCB9AC` `#D4266D`
+- **Holi** — `#F3B519` `#5C004B` `#A72649` `#E48D24` `#DC4F25`
+- **Nectar** — `#FE8340` `#E35B23` `#A2DDFD` `#FED348` `#30C12F` `#FECAF7` `#FC2707`
+- **Sunset Sky** — `#D7702C` `#4E5943` `#246C72` `#EEAB79` `#CE4D08` `#264E2D`
+
+## 🪨 Grey / Monochrome Themes
+- **Graphite (grey)** — `#C1C0C2` `#837D68` `#F5E9E7` `#8A9DB1` `#ECC5C6`
+- **Alloy** — `#9CACBC` `#807C84` `#4B525C` `#34353B` `#F5EAF5`
+- **Shadow Loft** — `#918D8A` `#E8E8E6` `#636261` `#ADADAD` `#464243` `#C5C2BE`
+- **Soirée** — `#AAABB0` `#A0BFDC` `#DFE0E2` `#263C49` `#10120D`
+- **Flint** — `#C8C7C3` `#B4BCAF` `#E7E8E3` `#718E92` `#F64134` `#3F4245`
+- **Soft Marble** — `#343B41` `#E0D9D1` `#DCB8A2` `#AAAEB1` `#797D80` `#957865` `#8D4A39`
+- **Moonstone** — `#7C7876` `#545353` `#CBCDD0` `#A4A6A8` `#2E2E2D`
+- **Quartz** — `#D9D9D9` `#9C9BA3` `#4C5C8C` `#878778` `#46463F` `#2C3450`
+- **T-1000** — `#808080` `#BDBDBD` `#424242` `#E1E1E1`
+- **Smoky Boulevard** — `#B5B5B5` `#595C61` `#A3A2A0` `#6E44BB` `#75E1EA`
+- **Slate** — `#BEBEBE` `#4DBE55` `#79ED91` `#71776D` `#F1F1F1`
+- **Autumn Luxe** — `#E2E1EB` `#7F7265` `#AAAAAE` `#BF8440` `#322D27`
+- **Calcite** — `#DDDCDB` `#FD7B41` `#EDBF9B` `#3C4044`
+- **Malachite (grey-green)** — `#EBEBEB` `#575757` `#9CDAC9` `#99978B` `#45BA9A`
+- **Frozen Mist** — `#7C7D75` `#FCF8D8` `#ADACA7` `#D9DADF` `#DD700B`
+- **Cinder** — `#E3DFDB` `#7B7D7C` `#4D4C51` `#A1AC9B` `#92BCE1` `#E03D46`
+- **Grey Horizon** — `#606568` `#7D8180` `#CFD476` `#B0BBB5` `#D0BFAF`
+- **Clockwork** — `#919599` `#CDCDCB` `#F8F8F8` `#FBA45C` `#E56515`
+- **Urban Slate** — `#E9E6E7` `#7B7F8A` `#5E5653` `#AB978C` `#6B7C98`
+
+## 🌑 Dark / Noir Themes
+- **Obsidian** — `#1E0B13` `#7A7675` `#F05E1D` `#F5D221` `#A2827C`
+- **Tenebris** — `#292929` `#484848` `#7E7E7E` `#2496CA` `#F3DDB6`
+- **Dark Rust** — `#2C2B29` `#B2633A` `#8F8E8A` `#7E3C21` `#000000`
+- **Inked** — `#000000` `#464545` `#DFDEDC` `#00ACAC` `#A6A7A2`
+- **Wraith** — `#1E1702` `#8C886B` `#E5E3E4` `#047C58` `#342005`
+- **Urban Nocturne** — `#141414` `#D6D6D6` `#444444` `#E2E800` `#979797`
+- **Vantaa** — `#000000` `#26262B` `#F1A21D` `#FCAAD8`
+- **Memphis** — `#333749` `#1F222D` `#BDEFEE` `#E87E55` `#1F85E2` `#B70614`
+- **Pitch** — `#000000` `#291C36` `#F49189` `#CCAC9C` `#A86267` `#6B6866` `#3CECDE`
+- **Deep Cosmos** — `#0A0A0A` `#09033F` `#EA9698` `#5C343E` `#8D8D8D` `#160E70` `#F25758`
+- **Onyx** — `#141823` `#222631` `#6C2C0C` `#284034` `#949391` `#EAB48F`
+- **Mecha** — `#06090C` `#75787D` `#40BFAF` `#494C51` `#B4B4BC` `#928072`
+- **Nighthawk** — `#0F1012` `#F1F0EE` `#F50C20` `#2A2D32` `#F69618` `#64363B`
+- **Abyssal** — `#03020A` `#4A242C` `#F4BC84` `#9F9F9F` `#F76500` `#CCCCCA`
+- **Tenebris Affair** — `#19181C` `#292926` `#B3BBD4` `#62633A` `#F5ED65`
+- **Black Orchid** — `#1A1D28` `#7E7192` `#CCBCA4` `#828489` `#EC9444`
+- **Berlingots** — `#343432` `#5E5E5E` `#39E42C` `#9F5EF9` `#FA742F` `#FC57F6`
+- **Shooting Stars** — `#20323E` `#D75E5E` `#193D6F` `#4A3E5C` `#4F5355`
+- **Borealis** — `#1B2228` `#2C595E` `#E9F0ED` `#449C8C` `#3B3B3B` `#A9CECC`
+
+## 🕊️ White / Light / Porcelain Themes
+- **Alabaster** — `#E6DFE4` `#BCC7D9` `#80B5D7` `#133250` `#EDEDED`
+- **Pearl** — `#E9E3DE` `#E3C49B` `#A5937B` `#666161` `#AF9AC9`
+- **Zephyr (light)** — `#F5F1FA` `#FBB7B7` `#A698C2` `#A0A095` `#DE7A38`
+- **Soft Tears** — `#ECE9E6` `#C1CBCA` `#39445B` `#9F97B8` `#3030CF`
+- **Celeste** — `#D4E4EC` `#8B8A88` `#F6F6F6` `#D0CECF` `#4E90B1` `#565656`
+- **Ivory Glow** — `#E2E7E3` `#E1D3CA` `#FF6B33` `#90D4D7`
+- **Frosted Aura** — `#FFFFFF` `#A2A2A2` `#D4DDE2` `#5C7E8F`
+- **Vichy** — `#FFFFFF` `#878787` `#05AD98` `#BBBFBF`
+- **Creamy Horizon** — `#FFFFFF` `#D3D3D1` `#6B6A68` `#D09D5F` `#9D8960`
+- **Sorbet** — `#CCCCCC` `#FEFEFE` `#EDECEC` `#E0E7D7` `#B7C396` `#BA9A91`
+- **Gossamer** — `#FAFAFA` `#CDCDCF` `#939599` `#2BCFCE` `#EC4D25`
+- **Wisp** — `#E5E5E5` `#B1B2B4` `#0017B2` `#E32F2E` `#F8A747` `#7E7E7E`
+- **Sharp Blades** — `#F3F3F3` `#BCBCBE` `#060606` `#4B4C51` `#D0D0D2`
+- **Opaline** — `#F4F4F6` `#E7E7E7` `#D2D2D4` `#FF634A`
+- **Sibirian Lake** — `#F1EDEE` `#3F5B6E` `#BBC5CE` `#868E86` `#D3D6DB`
+- **Porcelain** — `#DDDEE3` `#384C5A` `#B6B2B5` `#A78573` `#F1F5EE`
+- **Tallgeese** — `#D9D9DC` `#C1C0C0` `#F54B5D` `#FFFFFF` `#111112`
+- **Crystallised Lime** — `#B1B5C0` `#89949A` `#B5DE76` `#F2EE1B` `#E9EDF5`
+- **Vanilla Bean** — `#EDE8D0` `#C9C5B1` `#787569` `#4F4D46`
+- **Beachfront Views** — `#EDE8D0` `#6E632E` `#DBD1ED` `#ABBEED`
+- **Boho Beige** — `#EDE8D0` `#BAB095` `#E0EDBB` `#D6D39A`
+
+## 🌿 Green / Botanical Themes
+- **Malachite (green)** — `#06402B` `#E3FFF5` `#96D9C0` `#51A687`
+- **Woodland (green)** — `#06402B` `#71BFA2` `#BF8D71` `#400606`
+- **Emerald Serenity** — `#06402B` `#1081AD` `#085957` `#09240D`
+- **Citrus Infusion** — `#FFA500` `#DB9D00` `#B38000` `#614500`
+- **Celestial Citrine** — `#FFA500` `#0099FF` `#8683CC` `#7300FF`
+- **Phoenix Rising** — `#FFA500` `#FFD54A` `#FF6D00` `#E04C16`
+- **Green Gables** — `#008000` `#CCFFCC` `#5CE65C` `#0F4D0F`
+- **Avant-Garden** — `#008000` `#FF8380` `#A700B0` `#800400`
+- **Green Goddess** — `#008000` `#8BC462` `#849E00` `#255736`
+- **Regal blue** — `#305CDE` `#59B5F7` `#274AB3` `#182E6F`
+- **Magically Moonlit** — `#305CDE` `#DEC331` `#DE9931` `#444B5E`
+- **Obsidian Blues** — `#000080` `#8080FF` `#4747D4` `#0E0E55`
+- **Nocturnal Glow** — `#000080` `#FFF780` `#807800` `#805900`
+- **Inkblot** — `#000080` `#4564A8` `#004A75` `#031254`
+- **Dreamweaver** — `#0000FF` `#00A1FF` `#5381E6` `#5820C7`
+- **Monochromatic Greens** — `#98A869` `#E7FF9E` `#C2D685` `#535C39`
+- **Complementary Green** — `#98A869` `#A868A7` `#845DC7` `#332333`
+- **Adjacent** — `#98A869` `#80CF59` `#94903E` `#357A39`
+- **Dijon Mustard** — `#FFDE21` `#FFEA99` `#FFD32C` `#E0BC00`
+- **Sunlit Prism** — `#FFDE21` `#6666FF` `#E366FF` `#884AAA`
+- **Zesty Citrus** — `#FFDE21` `#FFF1A3` `#F9AAC0` `#F24E1E`
+- **Calm blue** — `#90D5FF` `#57B9FF` `#77B1D4` `#517891`
+- **Coastal Sunrise** — `#90D5FF` `#FFDE8F` `#FFBC8F` `#5E7380`
+- **Mermaid's Tail** — `#90D5FF` `#8FB1FF` `#8FFFE1` `#6BCAD1`
+- **Late Night Caberet** — `#550000` `#ED8E8E` `#FC0000` `#820000`
+- **Rosewood Forest** — `#550000` `#D46A6A` `#6AD4AC` `#005434`
+- **70s Van Interior** — `#550000` `#804000` `#912064` `#6E007D`
+- **Earthbound** — `#F7D9BC` `#CDB39C` `#AB9682` `#657868`
+- **Beachfront** — `#F7D9BC` `#BCF7F0` `#BCD8F7` `#415B78`
+- **Boho Sunset** — `#F7D9BC` `#F7A497` `#FFBF8F` `#D9BB62`
+- **Mossy Hollow** — `#636B2F` `#BAC095` `#D4DE95` `#3D4127`
+- **Enchanted Glade** — `#636B2F` `#E3A9E8` `#662F6B` `#43298C`
+- **Olive Branch** — `#636B2F` `#D1A649` `#998E1A` `#4F8524`
+- **Rose Petals** — `#FF8DA1` `#DBB2B9` `#8A4C57` `#61212D`
+- **Watermelon Candy** — `#FF8DA1` `#FFC7D1` `#66FFED` `#95E082`
+- **Hydrangea** — `#FF8DA1` `#FFC2BA` `#FF9CE9` `#AD56C4`
+- **Black Abyss** — `#000000` `#8D9797` `#4E545C` `#000401`
+- **Gothic Noir** — `#000000` `#D1D0D0` `#988686` `#5C4E4E`
+- **Graphite (dark)** — `#000000` `#BBC4C2` `#7E7C73` `#464033`
+- **Red Romance** — `#FF2C2C` `#FFBFBF` `#FF7081` `#F43378`
+- **Season's Greetings** — `#FF2C2C` `#FFC2C2` `#D1ED81` `#1E5D3F`
+- **Lip Kit** — `#FF2C2C` `#FF9780` `#F43378` `#AE2BB5`
+- **Summer Wine** — `#660033` `#FF99CC` `#E60073` `#330A1F`
+- **Blooming Romance** — `#660033` `#E673AC` `#469110` `#00520A`
+- **Royal Gemstones** — `#660033` `#B30600` `#951E9C` `#3D0091`
+- **Cherry Blossom** — `#FFB5C0` `#804B53` `#C2FFB5` `#4B8067`
+- **Rococo Romance** — `#FFB5C0` `#F5C8B5` `#FFA294` `#F1B5FF`
+- **Seawater Aquarium** — `#069494` `#9EFCFF` `#13D4D4` `#176161`
+- **Rusty Shipwreck** — `#069494` `#8AFFFF` `#942206` `#945306`
+- **Forest Hearth** — `#00674F` `#E6A373` `#852525` `#662B00`
+- **Green Fairy** — `#00674F` `#007380` `#008539` `#0A5700`
+- **Purple Haze** — `#9D00FF` `#B069DB` `#6E00B3` `#3C0061`
+- **Alchemical Reaction** — `#9D00FF` `#DE811D` `#6BFF00` `#5B8040`
+- **Promenade** — `#FFFFC5` `#CEC4FF` `#F4C4FF` `#754480`
+- **Prairie** — `#FFFFC5` `#D3FF98` `#99FF85` `#FFCC33`
+- **Lavender Lilt** — `#D3D3FF` `#9D9DCC` `#575799` `#090933`
+- **Ethereal Dawn** — `#D3D3FF` `#FFF9A3` `#FFD87D` `#807B3C`
+- **Moon Dust** — `#D3D3FF` `#CEB5FF` `#8EC1DE` `#80A8FF`
+- **Grayscale** — `#898989` `#E0E0E0` `#666666` `#3D3D3D`
+- **Sharp Edge** — `#898989` `#D9D9D9` `#FF4D4D` `#4DFFBC`
+- **Gray Matters** — `#898989` `#D9D9D9` `#4F4F4F` `#0F0F0F`
+- **Lotus Garden** — `#ADEBB3` `#FF857A` `#EBAEE6` `#6B403C`
+- **Spearmint** — `#ADEBB3` `#5FCFB6` `#7FD959` `#439C69`
+- **Blank Page** — `#F2F0EF` `#C9C8C7` `#949392` `#66615E`
+- **Yacht Club** — `#F2F0EF` `#BBBDBC` `#245F73` `#733E24`
+- **Clean Aesthetic** — `#F2F0EF` `#CCCBCA` `#A6A4A4` `#807E7E`
+- **Daybreak** — `#8FD9FB` `#59707A` `#FAD78E` `#DDA17E`
+- **Neptune** — `#8FD9FB` `#4AB5B5` `#6D8BC0` `#525AFF`
+- **Salt And Pepper** — `#FFFFFF` `#D4D4D4` `#B3B3B3` `#2B2B2B`
+- **Misty Lagoon** — `#B3EBF2` `#77CBDA` `#4A9DAE` `#2E6C7B`
+- **Coastal Dawn** — `#B3EBF2` `#F2D9B3` `#FFA257` `#EC790E`
+- **Charming Seaside** — `#B3EBF2` `#85D1DB` `#B6F2D1` `#C9FDF2`
+- **Deep Sapphire** — `#111184` `#7373FF` `#3C3CE8` `#070738`
+- **Mystic Meadows** — `#111184` `#A1A1FF` `#FFF9A1` `#856211`
+- **Nebula** — `#111184` `#3E79BD` `#6D33AB` `#315E65`
+- **Into Nature** — `#895129` `#FFE1CC` `#298A72` `#29638A`
+- **Cozy Campfire** — `#895129` `#AD7A32` `#8A6E29` `#660F09`
+- **Lush Forest** — `#2E6F40` `#CFFFDC` `#68BA7F` `#253D2C`
+- **Forest Berry** — `#2E6F40` `#F0DAD5` `#7D2459` `#9C5140`
+- **Green Grotto** — `#2E6F40` `#54B84D` `#147D6A` `#2F4D13`
+- **Pumpkin Spice Season** — `#BE5103` `#8C4C1F` `#544823` `#332216`
+- **Aztec Sun** — `#BE5103` `#D99B38` `#E06C46` `#BF1004`
+- **Neutral Elegance** — `#FFDBBB` `#CCBEB1` `#997E67` `#664930`
+- **Peach Skyline** — `#FFDBBB` `#BADDFF` `#BAFFF5` `#496580`
+- **Subtle Blush** — `#FFDBBB` `#FFB0A6` `#E0B672` `#CC8A6E`
+- **Lavender Fields** — `#FDFBD4` `#BDB96A` `#C1BFFF` `#CF6DFC`
+- **Desert Oasis** — `#FDFBD4` `#CFC5AE` `#BDB486` `#96A667`
+- **Vivid Vogue** — `#C11C84` `#FF1261` `#EB0CBB` `#C75746`
+- **Herbal Harmony** — `#80EF80` `#8CBD8C` `#768A76` `#173317`
+- **Secret Garden** — `#80EF80` `#FF6963` `#EA81F0` `#705655`
+- **Pistachio Dream** — `#80EF80` `#E3F0A3` `#BADBA2` `#42D674`
+- **24 Karat** — `#EFBF04` `#C2B067` `#856A00` `#403301`
+- **Crown Jewels** — `#EFBF04` `#C4B474` `#A061FF` `#004794`
+- **Marigold** — `#EFBF04` `#FFC766` `#FFDD00` `#F07200`
+- **Lilac Dreams** — `#DAB1DA` `#FFADFF` `#733B73` `#5E095E`
+- **Enigma** — `#DAB1DA` `#BED966` `#8DD691` `#2C592E`
+- **Flirty** — `#DAB1DA` `#D991AE` `#D97068` `#B09AD9`
+- **Fine Wine** — `#B22222` `#FF99A1` `#D44646` `#AD0034`
+- **Cottagecore** — `#B22222` `#56B080` `#BCED64` `#312423`
+- **Crimson Crush** — `#B22222` `#FFBEBB` `#FFB16C` `#D05897`
+- **Under the Moonlight** — `#CCCCFF` `#A3A3CC` `#5C5C99` `#292966`
+- **Sunny Lilac** — `#CCCCFF` `#8F8FBF` `#FFF88F` `#F7D78D`
+- **Wheatfield** — `#FFEE8C` `#DBCC79` `#8A804C` `#615A35`
+- **Sorbet Sunrise** — `#FFEE8C` `#ECFF59` `#FFCB66` `#FFAA71`
+- **Flamingo Paradise** — `#FD3DB5` `#C1EC51` `#49BE12` `#6F2354`
+- **Violet Veil** — `#7F00FF` `#B163FF` `#51158C` `#2B0057`
+- **Ultraviolet Enigma** — `#7F00FF` `#D300FF` `#FF00B7` `#0019A8`
+- **Heartthrob** — `#950606` `#FFB4B4` `#FF8A8A` `#3F1717`
+- **Scarlet Garden** — `#950606` `#FF8A8A` `#73FFC9` `#0E8205`
+- **Neo-Gothic** — `#950606` `#B03D23` `#8C199C` `#5E083C`
+- **Alien Hues** — `#2CFF05` `#45CC2D` `#45663F` `#2B332A`
+- **80s Disco** — `#2CFF05` `#D405FF` `#FF0522` `#871B3F`
+- **Lime Spritzer** — `#2CFF05` `#28D14C` `#B2B500` `#669923`
+- **Psychedelic Punch** — `#FF5C00` `#B34100` `#8A3200` `#612400`
+- **Thrift** — `#FF5C00` `#805740` `#00FFA7` `#406C80`
+- **Hot Sauce** — `#FF5C00` `#FFC278` `#EBA000` `#D10300`
+- **Hamptons** — `#F7E6CA` `#BDAB8E` `#C2F6FF` `#A8BBFF`
+- **Quiet Luxury** — `#F7E6CA` `#E8D59E` `#D9BBB0` `#AD9C8E`
+- **Iris Garden** — `#A47DAB` `#692475` `#82AB7D` `#6A6B4E`
+- **Cotton Candy** — `#A47DAB` `#E3A1CD` `#8776CC` `#8A65AD`
+- **Mediterranean** — `#40E0D0` `#53B6AC` `#588C87` `#244F4B`
+- **Bohemian Tide** — `#40E0D0` `#E09041` `#E05841` `#4D615F`
+- **Seagrass** — `#40E0D0` `#4AFFD5` `#38D95B` `#00C26E`
+- **Vintage Rose** — `#FFC5D3` `#99606E` `#662C39` `#330C15`
+- **Tea Party** — `#FFC5D3` `#ADFFF5` `#D2FFC4` `#448061`
+- **Pink Lemonade** — `#FFC5D3` `#FFA3DD` `#FF8375` `#ED6F3E`
+- **Cyan Serenity** — `#00FFFF` `#23D5D5` `#39AAAA` `#395555`
+- **Neon Earth** — `#00FFFF` `#FF8B00` `#FF3200` `#806240`
+- **Cool Revival** — `#00FFFF` `#00AEFF` `#00DE94` `#00FF52`
+- **Ocean Tide** — `#00CEC8` `#81DACA` `#00B9B3` `#005451`
+- **Tropical Heat** — `#00CEC8` `#FCEFC3` `#FF9C5F` `#EB4203`
+- **Tidal Pool** — `#00CEC8` `#24EDAA` `#79DB70` `#008FD1`
+- **Cappuccino** — `#D6B588` `#C6C0B9` `#705E46` `#422701`
+- **Shoreline** — `#D6B588` `#8F6D42` `#89D1D6` `#89A0D6`
+- **Tawny** — `#D6B588` `#BA902F` `#B87239` `#946253`
+- **Rouge** — `#780606` `#FFD9D9` `#FFA6A6` `#DE6464`
+- **Art Deco** — `#780606` `#F78888` `#88F7CD` `#0E7806`
+- **Fortune Teller** — `#780606` `#9E2308` `#D9530B` `#80065F`
+- **Pressed Flowers** — `#DCA1A1` `#FFD6D6` `#825656` `#3D1D1D`
+- **Peonies** — `#DCA1A1` `#FFD9D9` `#9AE3C7` `#84C77F`
+- **Vintage Floral** — `#DCA1A1` `#BE948B` `#EBABD2` `#97609E`
+- **Equinox** — `#C76E00` `#00C5C7` `#0047C7` `#243047`
+- **Spiced Cider** — `#C76E00` `#FAB728` `#C7A728` `#E0771B`
+- **Island Skies** — `#FFD3AC` `#B5875E` `#ABD6FF` `#ABFFF2`
+- **Fresh Peach** — `#FFD3AC` `#FFB5AB` `#E39A7B` `#DBB06B`
+- **Cosmic Blues** — `#2323FF` `#99A7FF` `#3E51C9` `#111185`
+- **Celestial** — `#2323FF` `#807D52` `#FFBD24` `#FFF224`
+- **Festive Eve** — `#2323FF` `#24AEFF` `#C04AFF` `#7E3DFF`
+- **Dream Curtain** — `#341539` `#CE53E0` `#83358F` `#5B1166`
+- **Berry Bramble** — `#341539` `#B4A0B8` `#9AA13B` `#295E23`
+- **Whimsigoth** — `#341539` `#65358F` `#702A57` `#96383C`
+- **Honeycomb** — `#FFBF00` `#DBA400` `#B38600` `#614900`
+- **Sunny Day** — `#FFBF00` `#807040` `#007EFF` `#2400FF`
+- **Freshly Squeezed** — `#FFBF00` `#F2CF7E` `#FFE642` `#FF7900`
+- **Grape Milkshake** — `#E0AFFF` `#C197DB` `#795F8A` `#4B2861`
+- **Wisteria Lane** — `#E0AFFF` `#F0D9FF` `#E2DD9C` `#A1C588`
+- **Jelly Shoes** — `#E0AFFF` `#C4D6FF` `#DD68E3` `#8866DE`
+- **Stormy Morning** — `#6A89A7` `#BDDDFC` `#88BDF2` `#384959`
+- **Urban Dusk** — `#6A89A7` `#A69668` `#B07643` `#222B33`
+- **Harbor Mist** — `#6A89A7` `#84C3D1` `#41A396` `#384994`
+- **Caffe Mocha** — `#54463A` `#FCD3AE` `#AB8F76` `#826D5A`
+- **Mountain Views** — `#54463A` `#D4A881` `#43615C` `#81ABD4`
+- **The Woods** — `#54463A` `#B39588` `#756449` `#403E39`
+- **Mulled Wine** — `#DEA193` `#BA867B` `#694C45` `#401F18`
+- **Watercolor Wisp** — `#DEA193` `#FFD3C9` `#92DEDC` `#8FFFB0`
+- **Ballet Slippers** — `#DEA193` `#FFD2B8` `#E0BA8D` `#DE7E7C`
+- **Evergreen** — `#88E788` `#7CA37C` `#114F11` `#053305`
+- **Spring Flowers** — `#88E788` `#88B7E7` `#E788E7` `#E7B788`
+- **Fresh Start** — `#88E788` `#D2E861` `#A1FFC0` `#51E8B8`
+- **Country Garden** — `#FFFFE3` `#DBD4FF` `#808034` `#723480`
+- **Platinum Blonde** — `#FFFFE3` `#D8E2C9` `#C9C39B` `#A8A395`
+- **Tourmaline** — `#CBBD93` `#4D442C` `#93AFCC` `#9B93CC`
+- **Autumn Leaves** — `#FFB343` `#DB9A39` `#B37E2E` `#614419`
+- **Glowing Horizon** — `#FFB343` `#42EAFF` `#4272FF` `#FF7E42`
+
+---
+
+## 💡 How to use
+Pick a palette and I'll apply it to your UI (components, dashboard, branding). Tell me which one you like and where to use it (e.g., homepage, player, dashboard, logo).
+
+## 💎 Gem Combinations / Short Palettes
+- **Radiance** — `#CF890F` `#A55400` `#F6DA8D` `#044480` `#5483A0` `#D4CBB1` `#5C4B34`
+- **Radiance (2)** — `#7C0C04` `#BCB2AA` `#6C8C97` `#D15923` `#E4BF8B`
+- **Zephyr** — `#273B56` `#ECCCB6` `#98796C` `#4C76B3` `#535271` `#BEC2CB`
+- **Graphite** — `#C1C0C2` `#837D68` `#F5E9E7` `#8A9DB1` `#ECC5C6`
+- **Malachite** — `#EBEBEB` `#575757` `#9CDAC9` `#99978B` `#45BA9A`
+- **Zephyr (2)** — `#F5F1FA` `#FBB7B7` `#A698C2` `#A0A095` `#DE7A38`
+- **Malachite (2)** — `#06402B` `#E3FFF5` `#96D9C0` `#51A687`
+- **Woodland (2)** — `#06402B` `#71BFA2` `#BF8D71` `#400606`
+- **Mermaid's Tail** — `#90D5FF` `#8FB1FF` `#8FFFE1` `#6BCAD1`
+- **Graphite (2)** — `#000000` `#BBC4C2` `#7E7C73` `#464033`
+- **Flaming Fiesta** — `#FFB343` `#FFD63A` `#FF7C43` `#FF180C`
+- **California Beaches** — `#FFC067` `#66F4FF` `#66C4FF` `#7D99AA`
+- **Saffron Sunset** — `#FFC067` `#FFE466` `#CC9F35` `#D47739`
+- **Iris Bouquet** — `#BBB791` `#A3E0CA` `#DFEFB2` `#3D562F`
+- **Purple Rain** — `#BBB791` `#E4F0C0` `#DFCBEB` `#7A4179`
+- **Third Eye** — `#6C3BAA` `#A379D9` `#5411AB` `#2F0A61`
+- **Stardust** — `#6C3BAA` `#C8B1E6` `#85AB3C` `#D6BB1B`
+- **Euphoria** — `#6C3BAA` `#A957C2` `#FF3BDE` `#254ACF`
+- **Neighbor's Lawn** — `#89F336` `#8BB06F` `#458018` `#244709`
+- **Neon Jungle** — `#89F336` `#38A711` `#F23598` `#A835F2`
+- **Spring Energy** — `#89F336` `#FFFC30` `#4FE0CB` `#00BF33`
+- **Treasure Map** — `#BA8E23` `#99BA23` `#599DCF` `#2B23BA`
+- **Golden Harmony** — `#BA8E23` `#C4BB89` `#E8E000` `#FF9E54`
+- **Bronze Age** — `#CE8946` `#FCA956` `#82572C` `#593C1E`
+- **Solstice (2)** — `#CE8946` `#46CFC3` `#4683CF` `#072D5C`
+- **Golden Hour (2)** — `#CE8946` `#E8C44F` `#A87A23` `#CF624E`
+- **Purple Rain (2)** — `#560591` `#B874E8` `#7000BF` `#290245`
+- **Iris Bouquet (2)** — `#560591` `#BF7CEF` `#B3A405` `#4B9C05`
+- **True Drama** — `#560591` `#3306BA` `#AB06BA` `#B00064`
+- **Forest Moss** — `#C4C4C4` `#D9D9D9` `#451515` `#154533`
+- **Silver Fox** — `#C4C4C4` `#D9D9D9` `#4F4F4F` `#0F0F0F`
+- **Limelight** — `#CCFF00` `#E8FF8A` `#C4F500` `#99BF00`
+- **Vibrant Vortex** — `#CCFF00` `#E6FBAB` `#824B80` `#5A6B3D`
+- **Island Oasis** — `#CCFF00` `#FFF37E` `#9DE05A` `#FFAE25`
+- **Artisanal Mustard** — `#FFCE1B` `#DBA400` `#B38600` `#614900`
+- **Neo-Retro** — `#FFCE1B` `#807040` `#007EFF` `#2400FF`
+- **Sunburst** — `#FFCE1B` `#FFE642` `#F2B67E` `#FF7900`
+- **Tropical Tango** — `#FF4B33` `#95FEF0` `#03D6BA` `#00A39B`
+- **Peach Paradise** — `#FF4B33` `#FFBD01` `#FFA301` `#FF8117`
+- **Blue Eclipse** — `#272757` `#8686AC` `#505081` `#0F0E47`
+- **Twilight Zone** — `#272757` `#B6B6D6` `#52573B` `#573724`
+- **Cosmic** — `#272757` `#56403D` `#561A43` `#264C57`
+- **Industrial** — `#D3D3D3` `#878787` `#5E5E5E` `#363636`
+- **Silver Pine** — `#D3D3D3` `#A1A1A1` `#19543E` `#541919`
+- **Chalkboard** — `#D3D3D3` `#FFD5CC` `#ADCCA3` `#C7A3CC`
+- **The Basics** — `#4A4A4A` `#F2F2F2` `#A1A1A1` `#1A1A1A`
+- **Graphic Charcoal** — `#4A4A4A` `#A1A1A1` `#C93C3C` `#3CC994`
+- **Cold Ash** — `#4A4A4A` `#DCDCDC` `#A1A1A1` `#6E6E6E`
+- **Cherry Kiss** — `#D20A2E` `#FF6B90` `#EE1E52` `#5A051A`
+- **Kinetic** — `#D20A2E` `#36EDAD` `#29D31D` `#B55DF8`
+- **Raspberry Tart** — `#D20A2E` `#E77E4B` `#E43CD0` `#750C68`
+- **Grounded** — `#6D3B07` `#F0B278` `#78B1F0` `#007063`
+- **Camping Trip** — `#6D3B07` `#DB961E` `#A1920F` `#6A7238`
+- **Hazelnut Latte** — `#FFB27F` `#DB9A6E` `#B37D59` `#614430`
+- **Morning Pasture** — `#FFB27F` `#807066` `#80D0FF` `#80FFDB`
+- **Sunset Cruise** — `#FFB27F` `#FFE875` `#FF7D59` `#D15A5A`
+- **Neon Whim** — `#FF13F0` `#FFC4FB` `#994894` `#5E095E`
+- **Hyper Flora** — `#FF13F0` `#80497C` `#B3FA00` `#49804E`
+- **Disco** — `#FF13F0` `#FF1261` `#DB04AD` `#7023EB`
+- **Spice Market** — `#FF8559` `#FFB89E` `#965F4B` `#5E2611`
+- **Pamplona Streets** — `#FF8559` `#FFD4C4` `#59E9FF` `#59FFA6`
+- **Guava** — `#FF8559` `#FFB578` `#E65447` `#CF5376`
+- **Ballerina** — `#E89EB8` `#C4869C` `#734E5B` `#4A323B`
+- **Garden Gala** — `#E89EB8` `#FFDBE8` `#9FF5C3` `#92D175`
+- **Spring Fling** — `#E89EB8` `#FFCBBA` `#FFADFB` `#C779E8`
+- **Fern** — `#7E8C54` `#E7FF9E` `#ABD726` `#535C39`
+- **Mystique** — `#7E8C54` `#EE98ED` `#845DC7` `#332333`
+- **Pickle Jar** — `#5D6532` `#D4E673` `#AFBD5E` `#3D4221`
+- **Whispering Woods** — `#5D6532` `#DFE6B8` `#E3B8E6` `#413366`
+- **Swampland** — `#5D6532` `#857741` `#3DA860` `#3F7D10`
+- **Sunflower Haze** — `#FFED29` `#DBCC23` `#8A8016` `#4D470E`
+- **Electro Pop** — `#FFED29` `#807C54` `#1424FF` `#A829FF`
+- **Lemonade Stand** — `#FFED29` `#FFDA8F` `#C2DB1F` `#D6B222`
+- **Jaded** — `#00BB77` `#00E893` `#00965F` `#00452C`
+- **Jungle Heat** — `#00BB77` `#96FFD9` `#D46E37` `#D10000`
+- **Metropolis** — `#00BB77` `#00DB42` `#10F5ED` `#0084BA`
+- **Picnic** — `#2C5F34` `#BADEC0` `#EA4B38` `#B352A2`
+- **Modern Forest** — `#2C5F34` `#A8CF5F` `#5FCF95` `#419428`
+- **Safari** — `#D5C58A` `#8A7F5A` `#615A3F` `#383424`
+- **Voyager** — `#D5C58A` `#8AD5A0` `#8A9AD5` `#D58AC0`
+- **Country Melody** — `#D5C58A` `#F0E371` `#D6A56F` `#B9C253`
+- **Ink Wash** — `#252525` `#CFCFCF` `#7D7D7D` `#545454`
+- **Charcoal Rose** — `#252525` `#D4D4D4` `#32A67A` `#A63232`
+- **Midnight Shadow** — `#252525` `#D9D9D9` `#9B9B9B` `#616161`
+- **Garnet (2)** — `#ED2100` `#C91B00` `#781000` `#4F0B00`
+- **Macaw** — `#ED2100` `#E28071` `#6ECCC1` `#44B830`
+- **Fireworks** — `#ED2100` `#E88A38` `#960016` `#BF00AC`
+- **Brickstone** — `#E35336` `#FFB0A1` `#9E3A26` `#451911`
+- **Terracotta Terrace** — `#E35336` `#4A6362` `#70FFE5` `#36E364`
+- **Eclectic Affair** — `#E35336` `#F5B673` `#FF8340` `#E3328A`
+- **Brilliant Red** — `#FF746C` `#FF9E99` `#FF645C` `#7A3734`
+- **Coral Coastline** — `#FF746C` `#FFC5C2` `#D3FFE4` `#70BDB4`
+- **Blue Radiance** — `#00F0FF` `#00CDDB` `#00A7B3` `#005A61`
+- **Electric Fusion** — `#00F0FF` `#00FF81` `#FFA900` `#FF6800`
+- **Cool Waters** — `#00F0FF` `#46E083` `#21C297` `#009DFF`
+- **Electric Nightshade** — `#FF00FF` `#FF6958` `#E4016B` `#750137`
+- **Mardi Gras** — `#FF00FF` `#BD3A6B` `#DFFA37` `#A3B82A`
+- **80s Arcade** — `#FF00FF` `#F6CCFF` `#FF8374` `#662F72`
+- **Green Juice** — `#4CBB17` `#48872B` `#39542C` `#293325`
+- **Green Galaxy** — `#4CBB17` `#BA1650` `#8916BA` `#3B242C`
+- **Fresh Mojito** — `#4CBB17` `#B2C288` `#6EE077` `#CFC61B`
+- **Vintage Aqua** — `#81D8D0` `#6DB5AE` `#548C87` `#3C635F`
+- **Retro Calm** — `#81D8D0` `#D99E82` `#D7D982` `#AE82D9`
+- **Aquarius** — `#81D8D0` `#96CAD9` `#A3D9AE` `#51B087`
+- **Sea Shimmer** — `#00FFF0` `#29CCC1` `#3D6663` `#093330`
+- **Shallow Reef** — `#00FFF0` `#40807B` `#FF8200` `#FF2900`
+- **Azure Ocean** — `#00FFF0` `#6CE0B2` `#00BEFF` `#006EFF`
+- **Kelp Forest** — `#66F1C2` `#60A68F` `#018C5E` `#13543E`
+- **Siren's Cove** — `#66F1C2` `#8BCCB6` `#F29A66` `#F26966`
+- **Seaweed Garden** — `#66F1C2` `#00CCCC` `#96FFB9` `#1FBF1D`
+- **Artic Wind** — `#CBCBCB` `#A8A8A8` `#808080` `#575757`
+- **Quite Clear** — `#CBCBCB` `#F2F2F2` `#174D38` `#4D1717`
+- **Meadow blue** — `#6395EE` `#91AFB3` `#406D73` `#102F33`
+- **Sunset Skies** — `#6395EE` `#F2D9B3` `#F2B49D` `#406D73`
+- **Soft Spring** — `#6395EE` `#90B8D6` `#88CFA8` `#85DECB`
+- **Teal Tide** — `#096C6C` `#13EBEB` `#10C2C2` `#064747`
+- **Mosaic** — `#096C6C` `#EBBE88` `#B3690E` `#B32F0E`
+- **Deep Dive** — `#096C6C` `#0DA673` `#0B8531` `#0D709E`
+- **Copperwood** — `#C68346` `#F5A356` `#9E5F24` `#52361D`
+- **Mediterranean (2)** — `#C68346` `#DDDB4A` `#46C7B8` `#4684C7`
+- **Haven** — `#C68346` `#FCC058` `#C7A746` `#C75746`
+- **Raspberry Syrup** — `#FF1D8D` `#E887B7` `#990E53` `#450A28`
+- **Bubblegum Pop** — `#FF1D8D` `#DE99BB` `#52FFE5` `#9BFF54`
+- **Passion Pulse** — `#FF1D8D` `#C51B16` `#D819E2` `#8216C5`
+- **Dark Waters** — `#353E43` `#B9D9EB` `#628699` `#041E2B`
+- **Shadowed Shores** — `#353E43` `#63A1C2` `#C2A669` `#473529`
+- **Dark Tranquility** — `#353E43` `#436A6B` `#91A0BD` `#61617A`
+- **Strawberry Essence** — `#FF7782` `#D68D93` `#C94953` `#61151C`
+- **Florist** — `#FF7782` `#FFBDC2` `#B2FFA6` `#4DD69D`
+- **Flamingo Flair** — `#FF7782` `#FFA478` `#FFBDEA` `#E657FF`
+- **Rave Club** — `#8A00C4` `#D796F2` `#F200FF` `#520075`
+- **Extra Terrestrial** — `#8A00C4` `#C4BC00` `#3EC400` `#2D4522`
+- **Party Bus** — `#8A00C4` `#F345D0` `#C40045` `#2800C4`
+- **Mountain Hike** — `#84B067` `#A7DE83` `#4B633B` `#2C3B23`
+- **Haute Couture** — `#84B067` `#D18CAC` `#D93682` `#8946B0`
+- **Pistachio Ice Cream** — `#84B067` `#A4EDA5` `#C6D67E` `#948F4E`
+- **Minty Fresh** — `#98FBCB` `#BFFFED` `#7FCFA8` `#558B71`
+- **Garden Fresco** — `#98FBCB` `#FAB598` `#FA98AB` `#547A68`
+- **Whimsy And Wonder** — `#98FBCB` `#48E0CA` `#6EC1D4` `#89E099`
+- **Succulents** — `#5D6658` `#D1E6C5` `#ACBDA2` `#415434`
+- **Memoir** — `#5D6658` `#9ECF84` `#B5A3BE` `#825566`
+- **Marshland** — `#5D6658` `#B7BDA3` `#8AA08B` `#47452E`
+- **Cauldron Brew** — `#CCFF00` `#BEE37D` `#8FB300` `#4E6100`
+- **Electropop** — `#CCFF00` `#FF6B00` `#F900FF` `#5200FF`
+- **Tropical Mango** — `#CCFF00` `#E9FF93` `#5FB11E` `#F7C000`
+- **Victorian Rose** — `#E491A6` `#BF7A8C` `#96384F` `#450C1B`
+- **Cactus Flower** — `#E491A6` `#845763` `#92E4BA` `#90C67F`
+- **Aphrodite** — `#E491A6` `#FF7E70` `#DB6EFF` `#1FBF1D`
+- **Ice Bath** — `#82C8E5` `#829FAB` `#345766` `#162A33`
+- **Warm Horizon** — `#82C8E5` `#E6A683` `#E6C583` `#665D4A`
+- **Indie Ocean** — `#82C8E5` `#95F5F3` `#00D98D` `#377A5D`
+- **Honey Glaze** — `#F1C338` `#CFA730` `#7D651D` `#544413`
+- **Your Majesty** — `#F1C338` `#EDD795` `#519DE8` `#4932C9`
+- **Golden Huescheck** — `#F1C338` `#FFD58C` `#FCA04E` `#C97A18`
+- **Red Velvet** — `#942222` `#F67979` `#C22D2D` `#540808`
+- **Art Gallery** — `#942222` `#FFBABA` `#5AE051` `#27A877`
+- **Tapestry** — `#942222` `#B86451` `#BA3C88` `#A119B3`
+- **Starfish Splash** — `#FF7E70` `#806F6E` `#70FFE5` `#40F059`
+- **Seventies Sizzle** — `#FF7E70` `#FFB070` `#D96E43` `#FF70EB`
+- **Muse** — `#A2574F` `#FA877A` `#80453E` `#451915`
+- **Terra** — `#A2574F` `#DBA49E` `#5AB866` `#4FA192`
+- **Desert Dusk** — `#A2574F` `#E68057` `#BF7587` `#993A8B`
+- **Amazonite** — `#8DDCDC` `#C9F0F0` `#53B8B8` `#286B6B`
+- **Salt Lake** — `#8DDCDC` `#C4EDED` `#FFCAAB` `#E3905F`
+- **Pangea** — `#8DDCDC` `#DBFFF2` `#A2DBC8` `#6CB795`
+- **Midday Sun** — `#FFA800` `#806A40` `#00B6FF` `#0015FF`
+- **Orange Squash** — `#FFA800` `#FFBA6B` `#FFD500` `#FF5A00`
+- **Earthly Elegance** — `#E0CD95` `#BDAD7E` `#6B6248` `#423D2C`
+- **Sandcastle** — `#E0CD95` `#FFEFBF` `#96BBE0` `#A196E0`
+- **Wilderness** — `#E0CD95` `#DEB28C` `#FFCE7A` `#C7BA69`
+- **Butternut Soup** — `#FF991C` `#DB8318` `#B36B14` `#613A0B`
+- **Autumn Impressionism** — `#FF991C` `#8A530F` `#9CBFFF` `#0F888A`
+- **Solar Flare** — `#FF991C` `#FFF419` `#FFCF69` `#E03910`
+- **Winter Chill** — `#B8E3E9` `#93B1B5` `#4F7C82` `#0B2E33`
+- **Farmhouse Chic** — `#B8E3E9` `#356369` `#FFEAC9` `#E0A894`
+- **Zephyr (3)** — `#B8E3E9` `#74B6E8` `#97FCE7` `#7DE8AD`
+- **Vintage Glamour** — `#C04657` `#ED556A` `#732933` `#4A1B21`
+- **Rustic Patio** — `#C04657` `#9AB3A7` `#55C995` `#389C24`
+- **Artist's Loft** — `#C04657` `#F58A58` `#DB4FB6` `#972AB0`
+- **Rosey Red** — `#FA003F` `#FB6188` `#D6204E` `#5C0017`
+- **Mystic berry** — `#FA003F` `#00EC99` `#40DC35` `#C9AAE1`
+- **Passion Pop** — `#FA003F` `#FF5300` `#EE00D1` `#A3008F`
+- **Fancy That** — `#FF46A2` `#DE92B8` `#A64C79` `#4F0048`
+- **Vivacity** — `#FF46A2` `#93FF45` `#45FF84` `#62806C`
+- **Radiant Retro** — `#FF46A2` `#FBADFF` `#A85ED6` `#D6524D`
+- **Triton** — `#678DC6` `#AEC6EB` `#3E577D` `#182F52`
+- **Beachwalk** — `#678DC6` `#B5C9E8` `#C7B267` `#C79A67`
+- **Aurora (2)** — `#678DC6` `#67ACC7` `#67C7C4` `#7E67C7`
+- **Regal Rose** — `#E83256` `#C42B4A` `#9C223A` `#4A101C`
+- **Watermelon Slushie** — `#E83256` `#694B51` `#4AA177` `#59E833`
+- **Fashion Show** — `#E83256` `#E8796B` `#FF66E0` `#B600E8`
+- **Tobacco** — `#D47E30` `#CC9460` `#5E3916` `#3B220B`
+- **Patina** — `#D47E30` `#B09B87` `#31D4C0` `#317FD4`
+- **Old Fashioned** — `#D47E30` `#D69A81` `#B08E54` `#B35E34`
+- **Sage Wisdom** — `#A8DCAB` `#8CB88E` `#4E664F` `#2F3D2F`
+- **Wildflowers** — `#A8DCAB` `#519755` `#DBAAA7` `#BE91BE`
+- **Mint Julep** — `#A8DCAB` `#F1FFBF` `#91BEA2` `#88A27B`
+- **Chocolate Cake** — `#713600` `#FFCA99` `#D69456` `#3D240C`
+- **Brownstone** — `#713600` `#F0B278` `#78B1F0` `#007063`
+- **Rustic Charm** — `#713600` `#8F6317` `#6E591A` `#CC4935`
+- **Soft Whisper** — `#B5C7EB` `#94AEE3` `#94A3C0` `#60697C`
+- **Evening Hues** — `#B5C7EB` `#E6D795` `#EBC0A7` `#394A6B`
+- **Lavender Lullaby** — `#B5C7EB` `#9EF0FF` `#A4A5F5` `#8E70CF`
+- **Murky Waters** — `#909EAE` `#687A8F` `#435161` `#152638`
+- **Harbor Haze** — `#909EAE` `#5C8DC5` `#AD9E90` `#736F60`
+- **Misty Cliffs** — `#909EAE` `#A8CBC7` `#6C72A3` `#606F73`
+- **Adjacent (2)** — `#6D8196` `#83B4AE` `#505678` `#322A5C`
+- **Chili Spice** — `#CD1C18` `#FFA896` `#9B1313` `#38000A`
+- **Spicy Red** — `#CD1C18` `#36CCB8` `#1ECC18` `#4D302F`
+- **Love Potion** — `#CD1C18` `#CC5929` `#CC5E9F` `#B211CC`
+- **Old Hollywood** — `#D9D9D9` `#B5B5B5` `#636363` `#3B3B3B`
+- **Business Class** — `#D9D9D9` `#7E8AA2` `#263248` `#FF9800`
+- **Skate Park** — `#D9D9D9` `#8C8C8C` `#3E403F` `#71D9B3`
+- **Circus Tent** — `#E73121` `#FF9793` `#F15D49` `#8B190A`
+- **Exotic Bird** — `#E73121` `#97F0C4` `#00D6B6` `#206E73`
+- **Sangria** — `#E73121` `#F9C4B9` `#FF7033` `#C71D50`
+- **Terracotta** — `#ED7B58` `#C9684B` `#783E2C` `#4F1C0C`
+- **Fire Coral** — `#ED7B58` `#C5B2AC` `#58E3ED` `#51DB88`
+- **Fruit Salad** — `#ED7B58` `#F0BA6E` `#D96493` `#D0564D`
+- **Sundried Tomatoes** — `#E84B3D` `#D9756C` `#73251E` `#4A130E`
+- **Lovebird** — `#E84B3D` `#D98780` `#3CE8C3` `#0ED223`
+- **Ruby Grapefruit** — `#E84B3D` `#F1C6B6` `#E8873C` `#E86B92`
+- **Oyster Shell** — `#FFF1E7` `#DBD0C8` `#8A827D` `#615C58`
+- **Marina** — `#FFF1E7` `#B5D2E6` `#326080` `#805232`
+- **Saltwater Pearl** — `#FFF1E7` `#F0DFB9` `#FFCA8A` `#FFB69E`
+- **Precious Orchid** — `#ED80E9` `#C96DC6` `#784176` `#4F2B4E`
+- **Cupcake Frosting** — `#ED80E9` `#FFD9FE` `#C9ED5C` `#80ED88`
+- **Peony Passion** — `#ED80E9` `#E3827B` `#A479ED` `#A746D4`
+- **Belle Rose** — `#FFD6D1` `#E0A59D` `#94716C` `#57221B`
+- **Macaron** — `#FFD6D1` `#BA8E88` `#A8FFB7` `#6DD1C2`
+- **Turkish Delight** — `#FFD6D1` `#FFBDA1` `#EDA4DE` `#E67088`
+- **Desert Bloom** — `#F2B949` `#F2D394` `#A67F32` `#543D10`
+- **Sandy Beach** — `#F2B949` `#736B5C` `#49C1F2` `#4956F2`
+- **Mango Popsicle** — `#F2B949` `#EDD377` `#F2E829` `#F27430`
+- **Lavender Clay** — `#DAB1DA` `#DAC5B1` `#B1DAB1` `#B1C5DA`
+- **Crimson Teal** — `#B22222` `#22B2B2`
+- **Ruby Aqua** — `#B22222` `#22B26A` `#226AB2`
+- **Ruby Flame** — `#B22222` `#8E1B1B` `#D62929`
+- **Crimson Garnet** — `#B22222` `#B26A22` `#B2226A`
+- **Rustic Sapphire** — `#B22222` `#22B222` `#2222B2`
+- **Cedar Harmony** — `#B22222` `#6AB222` `#22B2B2` `#6A22B2`
+- **Lilac Sunbeam** — `#CCCCFF` `#FFFFCC`
+- **Glimmer Stones** — `#CCCCFF` `#FFE6CC` `#E6FFCC`
+- **Lavender Ice** — `#CCCCFF` `#7070FF` `#FFFFFF`
+- **Celestial Lilac** — `#CCCCFF` `#E5CCFF` `#CCE5FF`
+- **Petal Glow** — `#CCCCFF` `#FFCCCC` `#CCFFCC`
+- **Lavender Breeze** — `#CCCCFF` `#FFCCE6` `#FFFFCC` `#CCFFE6`
+- **Sunlit Periwinkle** — `#FFEE8C` `#8C9DFF`
+- **Lemon Opal** — `#FFEE8C` `#8CD6FF` `#B58CFF`
+- **Lemon Quartz** — `#FFEE8C` `#FFE23D` `#FFFADB`
+- **Sunlit Gemstones** — `#FFEE8C` `#D6FF8C` `#FFB58C`
+- **Citrine Aqua** — `#FFEE8C` `#8CFFEE` `#EE8CFF`
+- **Citrine Garden** — `#FFEE8C` `#8CFFB5` `#8C9DFF` `#FF8CD6`
+- **Topaz Bloom** — `#FD3DB5` `#3DFD85`
+- **Ruby Meadow** — `#FD3DB5` `#55FD3D` `#3DFDE5`
+- **Fuchsia Dream** — `#FD3DB5` `#F9039C` `#FE7BCD`
+- **Fuchsia Mirage** — `#FD3DB5` `#FD3D55` `#E53DFD`
+- **Berry Citrus** — `#FD3DB5` `#B5FD3D` `#3DB5FD`
+- **Gem Blush** — `#FD3DB5` `#FDE53D` `#3DFD85` `#3D55FD`
+- **Amethyst Lime** — `#7F00FF` `#80FF00`
+- **Violet Lemonade** — `#7F00FF` `#FFFF00` `#00FF00`
+- **Amethyst Veil** — `#7F00FF` `#6600CC` `#9933FF`
+- **Violet Fusion** — `#7F00FF` `#FE00FF` `#0000FF`
+- **Amethyst Flame** — `#7F00FF` `#FF7F00` `#00FF7F`
+- **Violet Ruby** — `#7F00FF` `#FF0000` `#80FF00` `#00FFFF`
+- **Ruby Teal** — `#950606` `#069595`
+- **Garnet Ocean** — `#950606` `#06954E` `#064D95`
+- **Crimson Ruby** — `#950606` `#770505` `#B30707`
+- **Crimson Spice** — `#950606` `#954E06` `#95064D`
+- **Ruby Forest** — `#950606` `#069506` `#060695`
+- **Crimson Jade** — `#950606` `#4E9506` `#069595` `#4D0695`
+- **Emerald Magneta** — `#2CFF05` `#D805FF`
+- **Lime Amethyst** — `#2CFF05` `#5B05FF` `#FF05A9`
+- **Green Enchantment** — `#2CFF05` `#20D000` `#58FF39`
+- **Green Citrine** — `#2CFF05` `#05FF5B` `#A9FF05`
+- **Lime Sapphire** — `#2CFF05` `#052CFF` `#FF052C`
+- **Lime Lagoon** — `#2CFF05` `#05A9FF` `#D805FF` `#FF5B05`
+- **Amber Azure** — `#FF5C00` `#00A3FF`
+- **Tangerine Aqua** — `#FF5C00` `#00FFDC` `#0023FF`
+- **Amber Ember** — `#FF5C00` `#CC4A00` `#FF7D33`
+- **Tangerine Jewel** — `#FF5C00` `#FFDB00` `#FF0023`
+- **Citrine Ember** — `#FF5C00` `#00FF5C` `#5C00FF`
+- **Amber Spectrum** — `#FF5C00` `#24FF00` `#00A3FF` `#DB00FF`
+- **Sandy Sky** — `#F7E6CA` `#CADBF7`
+- **Sandstone Mist** — `#F7E6CA` `#CAF2F7` `#D0CAF7`
+- **Beach Blossom** — `#F7E6CA` `#EBC17C` `#FFFFFF`
+- **Golden Fields** — `#F7E6CA` `#F2F7CA` `#F7D0CA`
+- **Harmony Gems** — `#F7E6CA` `#CAF7E6` `#E6CAF7`
+- **Serene Pastels** — `#F7E6CA` `#CAF7D0` `#CADBF7` `#F7CAF1`
+- **Lavender Grove** — `#A47DAB` `#84AB7D`
+- **Lilac Sagebrush** — `#A47DAB` `#9BAB7D` `#7DAB8D`
+- **Lavender Opal** — `#A47DAB` `#885D90` `#BDA1C2`
+- **Lilac Quartz** — `#A47DAB` `#AB7D9B` `#8D7DAB`
+- **Orchid Clay** — `#A47DAB` `#ABA47D` `#7DABA4`
+- **Lavender Drift** — `#A47DAB` `#AB8D7D` `#84AB7D` `#7D9BAB`
+- **Teal Rose** — `#40E0D0` `#E04050`
+- **Turquoise Blossom** — `#40E0D0` `#E040A0` `#E08040`
+- **Turquoise Drift** — `#40E0D0` `#20C6B6` `#72E8DC`
+- **Turquoise Breeze** — `#40E0D0` `#40A0E0` `#40E080`
+- **Turquoise Amethyst** — `#40E0D0` `#D040E0` `#E0D040`
+- **Turquoise Passion** — `#40E0D0` `#8040E0` `#E04050` `#A0E040`
+- **Blush Tide** — `#FFC5D3` `#C5FFF1`
+- **Rosy Mist** — `#FFC5D3` `#C5FFD4` `#C5F0FF`
+- **Rose Foam** — `#FFC5D3` `#FF6B8E` `#FFFFFF`
+- **Petal Quartz** — `#FFC5D3` `#FFD4C5` `#FFC5F0`
+- **Petal Haven** — `#FFC5D3` `#D3FFC5` `#C5D3FF`
+- **Pebble Blush** — `#FFC5D3` `#F0FFC5` `#C5FFF1` `#D4C5FF`
+- **Cyan Ruby** — `#00FFFF` `#FF0000`
+- **Coral Dreams** — `#00FFFF` `#FF0080` `#FF8000`
+- **Aqua Jewel** — `#00FFFF` `#00CCCC` `#33FFFF`
+- **Turquoise Ripple** — `#00FFFF` `#007FFF` `#00FF80`
+- **Crystal Vibe** — `#00FFFF` `#FF00FF` `#FFFF00`
+- **Aqua Orchid** — `#00FFFF` `#7F00FF` `#FF0000` `#80FF00`
+- **Aquamarine Ruby** — `#00CEC8` `#CE0006`
+- **Lagoon Garnet** — `#00CEC8` `#CE006D` `#CE6100`
+- **Turquoise Essence** — `#00CEC8` `#00A5A0` `#00F7F0`
+- **Turquoise Grove** — `#00CEC8` `#006DCE` `#00CE61`
+- **Turquoise Prism** — `#00CEC8` `#C800CE` `#CEC800`
+- **Turquoise Amaranth** — `#00CEC8` `#6100CE` `#CE0006` `#6DCE00`
+- **Autumn Sky** — `#D6B588` `#88A9D6`
+- **Amber Bay** — `#D6B588` `#88D0D6` `#8E88D6`
+- **Desert Topaz** — `#D6B588` `#C49554` `#E8D5BC`
+- **Sandy Citrus** — `#D6B588` `#D0D688` `#D68E88`
+- **Sandy Oasis** — `#D6B588` `#88D6B5` `#B588D6`
+- **Desert Gems** — `#D6B588` `#88D68E` `#88A9D6` `#D688D0`
+- **Garnet Lagoon** — `#780606` `#067878`
+- **Garnet Emerald** — `#780606` `#06783F` `#063F78`
+- **Crimson Gemstone** — `#780606` `#600505` `#900707`
+- **Crimson Jasper** — `#780606` `#783F06` `#78063F`
+- **Garnet Forest** — `#780606` `#067806` `#060678`
+- **Garnet Grove** — `#780606` `#3F7806` `#067878` `#3F0678`
+- **Blush Aqua** — `#DCA1A1` `#A1DCDC`
+- **Blush Fern** — `#DCA1A1` `#A1DCBF` `#A1BEDC`
+- **Blush Garnet** — `#DCA1A1` `#C76969` `#F1D9D9`
+- **Blush Granite** — `#DCA1A1` `#DCBFA1` `#DCA1BE`
+- **Pastel Treasures** — `#DCA1A1` `#A1DCA1` `#A1A1DC`
+- **Blush Harmony** — `#DCA1A1` `#BFDCA1` `#A1DCDC` `#BEA1DC`
+- **Amber Sapphire** — `#C76E00` `#0059C7`
+- **Amber Aquamarine** — `#C76E00` `#00BCC7` `#0B00C7`
+- **Amber Spice** — `#C76E00` `#9F5800` `#EF8400`
+- **Amber Harvest** — `#C76E00` `#BDC700` `#C70B00`
+- **Citrine Emerald** — `#C76E00` `#00C76E` `#6E00C7`
+- **Golden Meadow** — `#C76E00` `#00C70B` `#0059C7` `#C700BC`
+- **Beach Pearl** — `#FFD3AC` `#ACD8FF`
+- **Sunlit Coral** — `#FFD3AC` `#ACFFFC` `#ACAFFF`
+- **Amber Cream** — `#FFD3AC` `#FFA657` `#FFFFFF`
+- **Peach Blossom** — `#FFD3AC` `#FFFCAC` `#FFACAE`
+- **Sandstone Glow** — `#FFD3AC` `#ACFFD3` `#D3ACFF`
+- **Peridot Dream** — `#FFD3AC` `#AEFFAC` `#ACD8FF` `#FDACFF`
+- **Azure Citrine** — `#2323FF` `#FFFF23`
+- **Azure Ember** — `#2323FF` `#FF9123` `#91FF23`
+- **Blue Lapis** — `#2323FF` `#0000E8` `#5D5DFF`
+- **Sapphire Lilac** — `#2323FF` `#9123FF` `#2391FF`
+- **Ruby Sapphire** — `#2323FF` `#FF2323` `#23FF23`
+- **Cobalt Fuchsia** — `#2323FF` `#FF2391` `#FFFF23` `#23FF91`
+- **Amethyst Moss** — `#341539` `#1A3915`
+- **Mystic Thicket** — `#341539` `#2C3915` `#153922`
+- **Amber Cobalt** — `#FFBF00` `#0040FF`
+- **Amber Sky** — `#FFBF00` `#00C0FF` `#4000FF`
+- **Golden Citrine** — `#FFBF00` `#CC9900` `#FFCC33`
+- **Citrine Sunbeam** — `#FFBF00` `#C0FF00` `#FF3F00`
+- **Gem Glow** — `#FFBF00` `#00FFBF` `#BF00FF`
+- **Sunrise Gem** — `#FFBF00` `#00FF40` `#0040FF` `#FF00BF`
+- **Lilac Meadow** — `#E0AFFF` `#CEFFAF`
+- **Lavender Citrus** — `#E0AFFF` `#F6FFAF` `#AFFFB8`
+- **Amethyst Frost** — `#E0AFFF` `#BF59FF` `#FFFFFF`
+- **Lilac Dream** — `#E0AFFF` `#FFAFF6` `#B8AFFF`
+- **Lilac Blossom** — `#E0AFFF` `#FFE0AF` `#AFFFE0`
+- **Gem Haze** — `#E0AFFF` `#FFB8AF` `#CEFFAF` `#AFF6FF`
+- **Rustic Ocean** — `#6A89A7` `#A7886A`
+- **Ocean Garnet** — `#6A89A7` `#A76A6A` `#A7A76A`
+- **Blue Cascade** — `#6A89A7` `#516E89` `#8CA4BB`
+- **Serene Sapphire** — `#6A89A7` `#6A6AA7` `#6AA7A6`
+- **Gemstone Breeze** — `#6A89A7` `#A76A89` `#89A76A`
+- **Berry Oasis** — `#6A89A7` `#A76AA7` `#A7886A` `#6AA76A`
+- **Stone Aura** — `#54463A` `#3A5453` `#3A3B54`
+- **Ermine Olive** — `#54463A` `#54533A` `#543A3B`
+- **Blush Surf** — `#DEA193` `#93D0DE`
+- **Coral Jade** — `#DEA193` `#93DEC6` `#93AADE`
+- **Topaz Coral** — `#DEA193` `#CD705A` `#EFD2CC`
+- **Blush Sandstone** — `#DEA193` `#DEC793` `#DE93AA`
+- **Coral Woodland** — `#DEA193` `#93DEA1` `#A193DE`
+- **Ginger Hues** — `#DEA193` `#AADE93` `#93D0DE` `#C693DE`
+- **Jade Blossom** — `#88E788` `#E788E7`
+- **Enchanted Grove** — `#88E788` `#B788E7` `#E788B8`
+- **Mint Emerald** — `#88E788` `#4BDB4B` `#C5F3C5`
+- **Nature Treasures** — `#88E788` `#88E7B8` `#B8E788`
+- **Leaf Sapphire** — `#88E788` `#8888E7` `#E78888`
+- **Nature's Gems** — `#88E788` `#88B7E7` `#E788E7` `#E7B888`
+- **Sunlit Glow** — `#FFFFE3` `#E3E3FF`
+- **Lemon Frost** — `#FFFFE3` `#E3F1FF` `#F1E3FF`
+- **Sunny Pearl** — `#FFFFE3` `#FFFF83` `#FFFFFF`
+- **Dawn Citrine** — `#FFFFE3` `#F1FFE3` `#FFF1E3`
+- **Gem Tranquil** — `#FFFFE3` `#E3FFFF` `#FFE3FF`
+- **Soft Spring (2)** — `#FFFFE3` `#E3FFF1` `#E3E3FF` `#FFE3F1`
+- **Pebble Harmony** — `#CBBD93` `#93A1CB`
+- **Sapphire Foliage** — `#CBBD93` `#93BDCB` `#A193CB`
+- **Golden Olive** — `#CBBD93` `#B4A064` `#E2DAC2`
+- **Olive Glow** — `#CBBD93` `#BDCB93` `#CBA193`
+- **Amber Haze** — `#CBBD93` `#93CBBD` `#BD93CB`
+- **Earthy Delights** — `#CBBD93` `#93CBA1` `#93A1CB` `#CB93BD`
+- **Citrine Skies** — `#FFB343` `#438FFF`
+- **Amber Breeze** — `#FFB343` `#43EDFF` `#5543FF`
+- **Amber Citrus** — `#FFB343` `#FF9903` `#FFCD83`
+- **Citrus Sunrise** — `#FFB343` `#EDFF43` `#FF5543`
+- **Citrine Harmony** — `#FFB343` `#43FFB3` `#B343FF`
+- **Citrine Blossom** — `#FFB343` `#43FF55` `#438FFF` `#FF43ED`
+- **Solar Topaz** — `#FFC067` `#67A6FF`
+- **Amber Water** — `#FFC067` `#67F2FF` `#7467FF`
+- **Amber Radiance** — `#FFC067` `#FFA21F` `#FFDEAF`
+- **Amber Cascade** — `#FFC067` `#F2FF67` `#FF7467`
+- **Citrine Flora** — `#FFC067` `#67FFC0` `#C067FF`
+- **Amber Fields** — `#FFC067` `#67FF74` `#67A6FF` `#FF67F2`
+- **Sandstone Sapphire** — `#BBB791` `#9195BB`
+- **Coastal Drift** — `#BBB791` `#91AABB` `#A291BB`
+- **Sand Dunes** — `#BBB791` `#A29C68` `#D4D2BA`
+- **Harvest Quartz** — `#BBB791` `#AABB91` `#BBA291`
+- **Tranquil Sands** — `#BBB791` `#91BBB7` `#B791BB`
+- **Savanna Quartz** — `#BBB791` `#91BBA2` `#9195BB` `#BB91AA`
+- **Amethyst Olive** — `#6C3BAA` `#79AA3B`
+- **Amethyst Grove** — `#6C3BAA` `#AAA43B` `#42AA3B`
+- **Amethyst Whisper** — `#6C3BAA` `#562F88` `#8350C2`
+- **Amethyst Waves** — `#6C3BAA` `#A33BAA` `#3B41AA`
+- **Amethyst Sunset** — `#6C3BAA` `#AA6C3B` `#3BAA6C`
+- **Garnet Reef** — `#6C3BAA` `#AA3B42` `#79AA3B` `#3BAAA3`
+- **Emerald Vortex** — `#89F336` `#A036F3`
+- **Lime Violet** — `#89F336` `#4236F3` `#F336E7`
+- **Spring Peridot** — `#89F336` `#6AE00D` `#AAF66E`
+- **Verdant Zest** — `#89F336` `#36F342` `#E7F336`
+- **Gem Vivid** — `#89F336` `#3689F3` `#F33689`
+- **Zesty Sapphire** — `#89F336` `#36E7F3` `#A036F3` `#F34236`
+- **Harvest Gem** — `#BA8E23` `#234FBA`
+- **Harvest Jewel** — `#BA8E23` `#239ABA` `#4323BA`
+- **Golden Beryl** — `#BA8E23` `#95721C` `#D8A731`
+- **Golden Citrus** — `#BA8E23` `#9ABA23` `#BA4323`
+- **Gem Harvest** — `#BA8E23` `#23BA8E` `#8E23BA`
+- **Amber Canopy** — `#BA8E23` `#23BA43` `#234FBA` `#BA239A`
+- **Clay Sapphire** — `#CE8946` `#468BCE`
+- **Amber Wave** — `#CE8946` `#46CECD` `#4647CE`
+- **Terra Topaz** — `#CE8946` `#AF6D2E` `#DAA572`
+- **Sunlit Earth** — `#CE8946` `#CECD46` `#CE4647`
+- **Copper Fern** — `#CE8946` `#46CE89` `#8946CE`
+- **Autumn Escape** — `#CE8946` `#47CE46` `#468BCE` `#CD46CE`
+- **Iris Verdure** — `#560591` `#409105`
+- **Violet Grove** — `#560591` `#869105` `#059110`
+- **Violet Amethyst** — `#560591` `#450474` `#6706AE`
+- **Twilight Amethyst** — `#560591` `#910586` `#100591`
+- **Royal Citrine** — `#560591` `#915605` `#059156`
+- **Jewel Harmony** — `#560591` `#911005` `#409105` `#058691`
+- **Cloud Pebble** — `#C4C4C4` `#9D9D9D` `#EBEBEB`
+- **Citrine Amethyst** — `#CCFF00` `#3300FF`
+- **Neon Flora** — `#CCFF00` `#004CFF` `#B300FF`
+- **Lime Jewel** — `#CCFF00` `#A3CC00` `#D6FF33`
+- **Citrus Bloom** — `#CCFF00` `#4CFF00` `#FFB300`
+- **Citrus Cascade** — `#CCFF00` `#00CCFF` `#FF00CC`
+- **Citrus Emerald** — `#CCFF00` `#00FFB3` `#3300FF` `#FF004C`
+- **Citrine Ocean** — `#FFCE1B` `#1B4CFF`
+- **Gem Horizon** — `#FFCE1B` `#1BBEFF` `#5C1BFF`
+- **Sunlight Citrine** — `#FFCE1B` `#E2B100` `#FFDA53`
+- **Harvest Radiance** — `#FFCE1B` `#BEFF1B` `#FF5C1B`
+- **Citrus Tourmaline** — `#FFCE1B` `#1BFFCE` `#CE1BFF`
+- **Gem Burst** — `#FFCE1B` `#1BFF5C` `#1B4CFF` `#FF1BBE`
+- **Coral Aqua** — `#FF4B33` `#33E7FF`
+- **Crimson Breeze** — `#FF4B33` `#33FFB1` `#3381FF`
+- **Fiery Garnet** — `#FF4B33` `#F51D00` `#FF8170`
+- **Sunset Citrine** — `#FF4B33` `#FFB133` `#FF3381`
+- **Coral Emerald** — `#FF4B33` `#33FF4B` `#4B33FF`
+- **Lava Splash** — `#FF4B33` `#81FF33` `#33E7FF` `#B133FF`
+- **Twilight Saffron** — `#272757` `#575727`
+- **Slate Ember** — `#272757` `#573F27` `#3F5727`
+- **Indigo Dusk** — `#272757` `#1F1F46` `#2F2F68`
+- **Dusky Gemstones** — `#272757` `#3F2757` `#273F57`
+- **Nocturne Ruby** — `#272757` `#572727` `#275727`
+- **Twilight Jewel** — `#272757` `#57273F` `#575727` `#27573F`
+- **Silver Aura** — `#D3D3D3` `#A9A9A9` `#FDFDFD`
+- **Charcoal Mist** — `#4A4A4A` `#3B3B3B` `#595959`
+- **Pomegranate Lagoon** — `#D20A2E` `#0AD2AE`
+- **Crimson Meadow** — `#D20A2E` `#0AD24A` `#0A92D2`
+- **Ruby Essence** — `#D20A2E` `#A80825` `#F4143C`
+- **Ruby Citrus** — `#D20A2E` `#D24A0A` `#D20A92`
+- **Garnet Jade** — `#D20A2E` `#2ED20A` `#0A2ED2`
+- **Ruby Canopy** — `#D20A2E` `#92D20A` `#0AD2AE` `#4A0AD2`
+- **Bronze Sapphire** — `#6D3B07` `#07396D`
+- **Copper Teal** — `#6D3B07` `#076C6D` `#08076D`
+- **Rustic Amber** — `#6D3B07` `#572F06` `#834708`
+- **Cedar Garnet** — `#6D3B07` `#076D3B` `#3B076D`
+- **Cinnamon Grove** — `#6D3B07` `#076D08` `#07396D` `#6D076C`
+- **Citrus Sky** — `#FFB27F` `#7FCCFF`
+- **Peach Breeze** — `#FFB27F` `#7FFFF2` `#7F8CFF`
+- **Amber Bliss** — `#FFB27F` `#FF8433` `#FFE0CB`
+- **Autumn Peach** — `#FFB27F` `#FFF27F` `#FF7F8C`
+- **Harvest Hue** — `#FFB27F` `#7FFFB2` `#B27FFF`
+- **Peach Sapphire** — `#FFB27F` `#8CFF7F` `#7FCCFF` `#F27FFF`
+- **Fuchsia Leaf** — `#FF13F0` `#13FF22`
+- **Radiant Opal** — `#FF13F0` `#7AFF13` `#13FF98`
+- **Vivid Orchid** — `#FF13F0` `#DB00CD` `#FF4AF3`
+- **Berry Dusk** — `#FF13F0` `#FF137A` `#9813FF`
+- **Vivid Prism** — `#FF13F0` `#F0FF13` `#13F0FF`
+- **Orchid Blaze** — `#FF13F0` `#FF9813` `#13FF22` `#137AFF`
+- **Coral Azure** — `#FF8559` `#59D3FF`
+- **Coral Drift** — `#FF8559` `#59FFD8` `#5980FF`
+- **Coral Ember** — `#FF8559` `#FF5214` `#FFB89E`
+- **Peach Radiance** — `#FF8559` `#FFD859` `#FF5980`
+- **Gem Citrus** — `#FF8559` `#59FF85` `#8559FF`
+- **Amber Ocean** — `#FF8559` `#80FF59` `#59D3FF` `#D859FF`
+- **Blush Mint** — `#E89EB8` `#9EE8CE`
+- **Blush Emerald** — `#E89EB8` `#9EE8A9` `#9EDDE8`
+- **Blush Opal** — `#E89EB8` `#D95F8A` `#F7DDE6`
+- **Rose Garnet** — `#E89EB8` `#E8A99E` `#E89EDD`
+- **Meadow Quartz** — `#E89EB8` `#B8E89E` `#9EB8E8`
+- **Blush Essence** — `#E89EB8` `#DDE89E` `#9EE8CE` `#A99EE8`
+- **Autumn Whimsy** — `#7E8C54` `#62548C`
+- **Olive Twilight** — `#7E8C54` `#54628C` `#7E548C`
+- **Olive Harmony** — `#7E8C54` `#657043` `#95A568`
+- **Jade Meadow** — `#7E8C54` `#628C54` `#8C7E54`
+- **Willow Aquamarine** — `#7E8C54` `#547E8C` `#8C547E`
+- **Moss Quartz** — `#7E8C54` `#548C7E` `#62548C` `#8C5462`
+- **Olivine Amethyst** — `#5D6532` `#3A3265`
+- **Olive Topaz** — `#5D6532` `#324465` `#533265`
+- **Olive Jade** — `#5D6532` `#4A5128` `#70793C`
+- **Forest Harmony** — `#5D6532` `#446532` `#655332`
+- **Moss Amethyst** — `#5D6532` `#325D65` `#65325D`
+- **Emerald Dusk** — `#5D6532` `#326554` `#3A3265` `#653244`
+- **Solar Sapphire** — `#FFED29` `#293BFF`
+- **Citrine Cobalt** — `#FFED29` `#29A6FF` `#8229FF`
+- **Sunshine Citrine** — `#FFED29` `#EDD900` `#FFF264`
+- **Morning Gem** — `#FFED29` `#A6FF29` `#FF8229`
+- **Gem Flare** — `#FFED29` `#29FFED` `#ED29FF`
+- **Citrus Gem** — `#FFED29` `#29FF82` `#293BFF` `#FF29A6`
+- **Jade Scarlet** — `#00BB77` `#BB0044`
+- **Garnet Essence** — `#00BB77` `#BB00A2` `#BB1A00`
+- **Jade Oasis** — `#00BB77` `#00965F` `#00E08F`
+- **Teal Meadow** — `#00BB77` `#00A2BB` `#00BB1A`
+- **Beryl Trio** — `#00BB77` `#7700BB` `#BB7700`
+- **Verdant Saffron** — `#00BB77` `#1900BB` `#BB0044` `#A2BB00`
+- **Emerald Magenta** — `#2C5F34` `#5F2C57`
+- **Woodland Sapphires** — `#2C5F34` `#4D2C5F` `#5F2C3E`
+- **Herb Gems** — `#2C5F34` `#234C2A` `#35723E`
+- **Verdant Citrus** — `#2C5F34` `#2C5F4E` `#3E5F2C`
+- **Leafland Harmony** — `#2C5F34` `#342C5F` `#5F342C`
+- **Sapphire Thicket** — `#2C5F34` `#2C3E5F` `#5F2C57` `#5F4D2C`
+- **Topaz Breeze** — `#D5C58A` `#8A9AD5`
+- **Sandstone Horizon** — `#D5C58A` `#8AC0D5` `#9F8AD5`
+- **Golden Luster** — `#D5C58A` `#C2AB56` `#E8DFBE`
+- **Sage Gem** — `#D5C58A` `#BFD58A` `#D5A08A`
+- **Amber Aqua** — `#D5C58A` `#8AD5C5` `#C58AD5`
+- **Emerald Blossom** — `#D5C58A` `#8AD5A0` `#8A9AD5` `#D58AC0`
+- **Crimson Splash** — `#ED2100` `#00CCED`
+- **Garnet Turquoise** — `#ED2100` `#00ED98` `#0055ED`
+- **Scarlet Flame** — `#ED2100` `#BE1A00` `#FF3D1D`
+- **Crimson Blaze** — `#ED2100` `#ED9800` `#ED0055`
+- **Nature Spark** — `#ED2100` `#00ED21` `#2100ED`
+- **Scarlet Verdure** — `#ED2100` `#55ED00` `#00CCED` `#9700ED`
+- **Coral Cascade** — `#E35336` `#36C6E3`
+- **Coral Teal** — `#E35336` `#36E3AA` `#366FE3`
+- **Tangerine Ember** — `#E35336` `#C5381B` `#EA7D67`
+- **Crimson Sunset** — `#E35336` `#E3A936` `#E3366F`
+- **Autumn Jewel** — `#E35336` `#36E353` `#5336E3`
+- **Crimson Tides** — `#E35336` `#70E336` `#36C6E3` `#A936E3`
+- **Coral Ice** — `#FF746C` `#6CF7FF`
+- **Coral Glimmer** — `#FF746C` `#6CFFBE` `#6CAEFF`
+- **Coral Dusk** — `#FF746C` `#FF2F23` `#FFB9B5`
+- **Amber Blossom** — `#FF746C` `#FFBE6C` `#FF6CAD`
+- **Gemstone Flora** — `#FF746C` `#6CFF74` `#746CFF`
+- **Tropical Glimmer** — `#FF746C` `#AEFF6C` `#6CF7FF` `#BD6CFF`
+- **Tropical Splash** — `#00F0FF` `#FF0F00`
+- **Neon Tides** — `#00F0FF` `#FF0071` `#FF8E00`
+- **Aqua Sunrise** — `#00F0FF` `#00C0CC` `#33F3FF`
+- **Aquatic Gemstones** — `#00F0FF` `#0071FF` `#00FF8E`
+- **Neon Lagoon** — `#00F0FF` `#FF00F0` `#F0FF00`
+- **Triton Gems** — `#00F0FF` `#8E00FF` `#FF0F00` `#71FF00`
+- **Fuchsia Forest** — `#FF00FF` `#00FF00`
+- **Fuchsia Moss** — `#FF00FF` `#80FF00` `#00FF80`
+- **Magenta Essence** — `#FF00FF` `#CC00CC` `#FF33FF`
+- **Petal Amethyst** — `#FF00FF` `#FF0080` `#7F00FF`
+- **Chromatic Bloom** — `#FF00FF` `#FFFF00` `#00FFFF`
+- **Magenta Citrus** — `#FF00FF` `#FF8000` `#00FF00` `#007FFF`
+- **Peridot Violet** — `#4CBB17` `#8617BB`
+- **Emerald Indigo** — `#4CBB17` `#3417BB` `#BB179E`
+- **Lime Emerald** — `#4CBB17` `#3D9612` `#5BE01C`
+- **Spring Emerald** — `#4CBB17` `#17BB34` `#9EBB17`
+- **Peridot Azure** — `#4CBB17` `#174CBB` `#BB174C`
+- **Lush Brilliance** — `#4CBB17` `#179EBB` `#8617BB` `#BB3417`
+- **Teal Rosewood** — `#81D8D0` `#D88189`
+- **Oasis Trio** — `#81D8D0` `#D881B4` `#D8A581`
+- **Teal Tranquil** — `#81D8D0` `#4CC8BC` `#B6E8E4`
+- **Aqua Gemstone** — `#81D8D0` `#81B4D8` `#81D8A5`
+- **Jewel Sands** — `#81D8D0` `#D081D8` `#D8D081`
+- **Aquamarine Blossom** — `#81D8D0` `#A581D8` `#D88189` `#B4D881`
+- **Aqua Ruby** — `#00FFF0` `#FF000F`
+- **Pink Paradise** — `#00FFF0` `#FF008E` `#FF7100`
+- **Tropical Tide** — `#00FFF0` `#00CCC0` `#33FFF3`
+- **Aquamarine Breeze** — `#00FFF0` `#008EFF` `#00FF71`
+- **Vivid Aquamarine** — `#00FFF0` `#F000FF` `#FFF000`
+- **Crystal Springs** — `#00FFF0` `#7000FF` `#FF000F` `#8EFF00`
+- **Aqua Rose** — `#66F1C2` `#F16695`
+- **Eternal Splash** — `#66F1C2` `#F166DA` `#F17D66`
+- **Tropical Mint** — `#66F1C2` `#27EBA9` `#A5F7DB`
+- **Mint Lagoon** — `#66F1C2` `#66DBF1` `#66F17D`
+- **Gem Mirage** — `#66F1C2` `#C266F1` `#F1C266`
+- **Gem Cascade** — `#66F1C2` `#7D66F1` `#F16695` `#DBF166`
+- **Overcast Elegance** — `#CBCBCB` `#A2A2A2` `#F4F4F4`
+- **Citrine Sky** — `#6395EE` `#EEBC63`
+- **Sapphire Spice** — `#6395EE` `#EE7663` `#DBEE63`
+- **Azure Serenity** — `#6395EE` `#266CE7` `#A0BEF5`
+- **Sapphire Harmony** — `#6395EE` `#7763EE` `#63DBEE`
+- **Serene Gems** — `#6395EE` `#EE6395` `#95EE63`
+- **Azure Cascade** — `#6395EE` `#EE63DA` `#EEBC63` `#63EE77`
+- **Azure Garnet** — `#096C6C` `#6C0909`
+- **Ocean Quartz** — `#096C6C` `#6C093B` `#6C3B09`
+- **Teal Oasis** — `#096C6C` `#075656` `#0B8282`
+- **Teal Breeze** — `#096C6C` `#093A6C` `#096C3B`
+- **Teal Trio** — `#096C6C` `#6C096C` `#6C6C09`
+- **Mineral Canopy** — `#096C6C` `#3A096C` `#6C0909` `#3B6C09`
+- **Sandstone Azure** — `#C68346` `#4689C6`
+- **Cinnamon Lagoon** — `#C68346` `#46C6C3` `#4649C6`
+- **Amber Caramel** — `#C68346` `#A46932` `#D39E6F`
+- **Amber Earth** — `#C68346` `#C6C346` `#C64649`
+- **Sienna Gem** — `#C68346` `#46C683` `#8346C6`
+- **Auburn Fields** — `#C68346` `#49C646` `#4689C6` `#C346C6`
+- **Fuchsia Fern** — `#FF1D8D` `#1DFF8F`
+- **Garden Glamour** — `#FF1D8D` `#1DFF1E` `#1DFEFF`
+- **Rose Tourmaline** — `#FF1D8D` `#E30071` `#FF56AA`
+- **Crimson Rose** — `#FF1D8D` `#FF1E1D` `#FF1DFE`
+- **Vivid Trio** — `#FF1D8D` `#8DFF1D` `#1D8DFF`
+- **Prism Harmony** — `#FF1D8D` `#FEFF1D` `#1DFF8F` `#1E1DFF`
+- **Slate Waters** — `#353E43` `#2A3236` `#404A50`
+- **Cherry Turquoise** — `#FF7782` `#77FFF4`
+- **Blush Jades** — `#FF7782` `#77FFB0` `#77C6FF`
+- **Ruby Blossom** — `#FF7782` `#FF2C3D` `#FFC2C7`
+- **Coral Citrine** — `#FF7782` `#FFB077` `#FF77C6`
+- **Serene Blossom** — `#FF7782` `#82FF77` `#7782FF`
+- **Coral Lime** — `#FF7782` `#C6FF77` `#77FFF4` `#B077FF`
+- **Amethyst Sprout** — `#8A00C4` `#3AC400`
+- **Amethyst Zest** — `#8A00C4` `#9CC400` `#00C428`
+- **Amethyst Jewel** — `#8A00C4` `#6E009D` `#A600EB`
+- **Majestic Amethyst** — `#8A00C4` `#C4009C` `#2800C4`
+- **Violet Citrine** — `#8A00C4` `#C48A00` `#00C48A`
+- **Violet Ember** — `#8A00C4` `#C42800` `#3AC400` `#009CC4`
+- **Violet Moss** — `#84B067` `#9367B0`
+- **Jade Lilac** — `#84B067` `#6F67B0` `#B067A9`
+- **Earth Gem** — `#84B067` `#68934C` `#A2C38C`
+- **Leaf Velvet** — `#84B067` `#67B06F` `#A9B067`
+- **Forest Symphony** — `#84B067` `#6784B0` `#B06784`
+- **Olive Vibe** — `#84B067` `#67A9B0` `#9367B0` `#B06F67`
+- **Mint Blush** — `#98FBCB` `#FB98C8`
+- **Mint Quartz** — `#98FBCB` `#FB98FA` `#FB9998`
+- **Emerald Aqua** — `#98FBCB` `#4AF8A4` `#E6FEF2`
+- **Seaspray Essence** — `#98FBCB` `#98F9FB` `#98FB9A`
+- **Gem Haven** — `#98FBCB` `#CB98FB` `#FBCB98`
+- **Pistachio Harmony** — `#98FBCB` `#9A98FB` `#FB98C8` `#FAFB98`
+- **Nature's Canvas** — `#5D6658` `#615866`
+- **Garnet Glen** — `#5D6658` `#5A5866` `#665864`
+- **Herb Quartz** — `#5D6658` `#4A5246` `#707A6A`
+- **Garnet Lime** — `#CCFF00` `#3300FF`
+- **Citrus Jewel** — `#CCFF00` `#004CFF` `#B300FF`
+- **Lime Gemstone** — `#CCFF00` `#A3CC00` `#D6FF33`
+- **Lime Citrine** — `#CCFF00` `#4CFF00` `#FFB300`
+- **Citrus Ocean** — `#CCFF00` `#00CCFF` `#FF00CC`
+- **Electric Bloom** — `#CCFF00` `#00FFB3` `#3300FF` `#FF004C`
+- **Rose Turquoise** — `#E491A6` `#91E4CF`
+- **Blossom Jade** — `#E491A6` `#91E4A6` `#91D0E4`
+- **Coral Charm** — `#E491A6` `#D55576` `#F3CDD6`
+- **Rose Sunrise** — `#E491A6` `#E4A591` `#E491D0`
+- **Coral Blossom** — `#E491A6` `#A6E491` `#91A6E4`
+- **Harmony Gemstones** — `#E491A6` `#D0E491` `#91E4CF` `#A591E4`
+- **Aqua Ember** — `#82C8E5` `#E59F82`
+- **Lagoon Delight** — `#82C8E5` `#E58296` `#E5D182`
+- **Azure Gem** — `#82C8E5` `#47AED9` `#BDE2F1`
+- **Aquatic Bliss** — `#82C8E5` `#8296E5` `#82E5D1`
+- **Aqua Petals** — `#82C8E5` `#E582C8` `#C8E582`
+- **Azure Peridot** — `#82C8E5` `#D182E5` `#E59F82` `#96E582`
+- **Sapphire Sunbeam** — `#F1C338` `#3866F1`
+- **Sunlit Voyage** — `#F1C338` `#38C2F1` `#6738F1`
+- **Sunlit Saffron** — `#F1C338` `#DEAB10` `#F5D46F`
+- **Citrine Dawn** — `#F1C338` `#C2F138` `#F16638`
+- **Amber Zephyr** — `#F1C338` `#38F1C3` `#C338F1`
+- **Citrine Jewel** — `#F1C338` `#38F167` `#3866F1` `#F138C2`
+- **Russet Teal** — `#942222` `#229494`
+- **Autumn Garnet** — `#942222` `#22945B` `#225B94`
+- **Crimson Terra** — `#942222` `#761B1B` `#B22929`
+- **Crimson Maple** — `#942222` `#945B22` `#94225B`
+- **Garnet Flora** — `#942222` `#229422` `#222294`
+- **Earthly Garnet** — `#942222` `#5B9422` `#229494` `#5B2294`
+- **Coral Breeze** — `#FF7E70` `#70F1FF`
+- **Ethereal Coral** — `#FF7E70` `#70FFC5` `#70AAFF`
+- **Coral Flame** — `#FF7E70` `#FF3C27` `#FFC0B9`
+- **Sunset Coral** — `#FF7E70` `#FFC570` `#FF70A9`
+- **Tangerine Jade** — `#FF7E70` `#70FF7E` `#7E70FF`
+- **Coral Gemstone** — `#FF7E70` `#AAFF70` `#70F1FF` `#C570FF`
+- **Desert Rose** — `#A2574F` `#4F9AA2`
+- **Terra Garnet** — `#A2574F` `#4FA281` `#4F70A2`
+- **Terra Ruby** — `#A2574F` `#82463F` `#B7726B`
+- **Sunset Ember** — `#A2574F` `#A2814F` `#A24F70`
+- **Terracotta Fern** — `#A2574F` `#4FA257` `#574FA2`
+- **Molten Sunset** — `#A2574F` `#71A24F` `#4F9AA2` `#814FA2`
+- **Aquatic Rose** — `#8DDCDC` `#DC8D8D`
+- **Aquamarine Blush** — `#8DDCDC` `#DC8DB5` `#DCB58D`
+- **Spa Serenity** — `#8DDCDC` `#56CBCB` `#C4EDED`
+- **Teal Crystal** — `#8DDCDC` `#8DB4DC` `#8DDCB5`
+- **Tranquil Gems** — `#8DDCDC` `#DC8DDC` `#DCDC8D`
+- **Vibrant Seascape** — `#8DDCDC` `#B48DDC` `#DC8D8D` `#B5DC8D`
+- **Sunlit Azure** — `#FFA800` `#0057FF`
+- **Amber Splash** — `#FFA800` `#00D6FF` `#2800FF`
+- **Amber Topaz** — `#FFA800` `#CC8600` `#FFB933`
+- **Saffron Citrus** — `#FFA800` `#D6FF00` `#FF2900`
+- **Citrus Gemstones** — `#FFA800` `#00FFA8` `#A800FF`
+- **Sunset Gem** — `#FFA800` `#00FF29` `#0057FF` `#FF00D7`
+- **Lemon Sapphire** — `#E0CD95` `#95A8E0`
+- **Gem Tranquility** — `#E0CD95` `#95CEE0` `#A895E0`
+- **Golden Pasture** — `#E0CD95` `#CFB25B` `#F1E8CF`
+- **Desert Blossom** — `#E0CD95` `#CEE095` `#E0A895`
+- **Sunlit Gem** — `#E0CD95` `#95E0CD` `#CD95E0`
+- **Safari Gem** — `#E0CD95` `#95E0A8` `#95A8E0` `#E095CE`
+- **Topaz Wave** — `#FF991C` `#1C82FF`
+- **Citrus Horizon** — `#FF991C` `#1CF3FF` `#281CFF`
+- **Citrus Flame** — `#FF991C` `#E27D00` `#FFB255`
+- **Tangerine Sunrise** — `#FF991C` `#F3FF1C` `#FF281C`
+- **Citrine Fern** — `#FF991C` `#1CFF99` `#991CFF`
+- **Tangerine Meadow** — `#FF991C` `#1CFF28` `#1C82FF` `#FF1CF3`
+- **Serene Coral** — `#B8E3E9` `#E9BEB8`
+- **Crystal Seas** — `#B8E3E9` `#E9B8CA` `#E9D7B8`
+- **Aqua Gleam** — `#B8E3E9` `#78CAD5` `#F8FCFD`
+- **Aquatic Dream** — `#B8E3E9` `#B8CAE9` `#B8E9D7`
+- **Tranquil Treasure** — `#B8E3E9` `#E9B8E3` `#E3E9B8`
+- **Aquatic Pasture** — `#B8E3E9` `#D7B8E9` `#E9BEB8` `#CAE9B8`
+- **Crimson Aquamarine** — `#C04657` `#46C0AF`
+- **Coral Essence** — `#C04657` `#46C072` `#4694C0`
+- **Crimson Bloom** — `#C04657` `#9C3544` `#CD6D7A`
+- **Scarlet Amber** — `#C04657` `#C07246` `#C04694`
+- **Crimson Canopy** — `#C04657` `#57C046` `#4657C0`
+- **Jade Berry** — `#C04657` `#94C046` `#46C0AF` `#7246C0`
+- **Ruby Reef** — `#FA003F` `#00FABB`
+- **Cherry Forest** — `#FA003F` `#00FA3E` `#00BCFA`
+- **Lustrous Ruby** — `#FA003F` `#C80032` `#FF2D62`
+- **Scarlet Passion** — `#FA003F` `#FA3E00` `#FA00BC`
+- **Rose Verdant** — `#FA003F` `#3FFA00` `#003FFA`
+- **Fuchsia Lime** — `#FA003F` `#BCFA00` `#00FABB` `#3E00FA`
+- **Berry Leaf** — `#FF46A2` `#46FFA3`
+- **Floral Whimsy** — `#FF46A2` `#46FF46` `#46FFFF`
+- **Pink Tourmaline** — `#FF46A2` `#FF0581` `#FF87C3`
+- **Berry Blush** — `#FF46A2` `#FF4646` `#FF46FF`
+- **Gem Foliage** — `#FF46A2` `#A2FF46` `#46A2FF`
+- **Fuchsia Sparkle** — `#FF46A2` `#FFFF46` `#46FFA3` `#4646FF`
+- **Sapphire Amber** — `#678DC6` `#C6A067`
+- **Ocean Blossom** — `#678DC6` `#C67167` `#BDC667`
+- **Azure Sapphire** — `#678DC6` `#426DAF` `#93AED6`
+- **Cornflower Gems** — `#678DC6` `#7167C6` `#67BCC6`
+- **Gem Hues** — `#678DC6` `#C6678D` `#8DC667`
+- **Celestial Tide** — `#678DC6` `#C667BD` `#C6A067` `#67C671`
+- **Crimson Turquoise** — `#E83256` `#32E8C4`
+- **Ruby Petal** — `#E83256` `#CB173A` `#EE6580`
+- **Berry Flame** — `#E83256` `#E86932` `#E832B1`
+- **Coral Grove** — `#E83256` `#56E832` `#3256E8`
+- **Vibrant Gems** — `#E83256` `#B1E832` `#32E8C4` `#6932E8`
+- **Canyon Splash** — `#D47E30` `#3086D4`
+- **Citrine Horizon** — `#D47E30` `#30D4D0` `#3034D4`
+- **Golden Ember** — `#D47E30` `#AC6524` `#DD995B`
+- **Autumn Citrus** — `#D47E30` `#D4D030` `#D43034`
+- **Sunset Gems** — `#D47E30` `#30D47E` `#7E30D4`
+- **Amber Grove** — `#D47E30` `#34D430` `#3086D4` `#D030D4`
+- **Garden Opal** — `#A8DCAB` `#DCA8D9`
+- **Peridot Lilac** — `#A8DCAB` `#C5A8DC` `#DCA8BF`
+- **Mint Jasper** — `#A8DCAB` `#71C676` `#DFF2E0`
+- **Herb Cascade** — `#A8DCAB` `#A8DCC5` `#BFDCA8`
+- **Ocean Spritz** — `#A8DCAB` `#ABA8DC` `#DCABA8`
+- **Mint Opal** — `#A8DCAB` `#A8BFDC` `#DCA8D9` `#DCC5A8`
+- **Earth Sapphire** — `#713600` `#003B71`
+- **Terracotta Teal** — `#713600` `#00716F` `#000271`
+- **Molten Chestnut** — `#713600` `#5A2B00` `#884100`
+- **Earthy Amber** — `#713600` `#716E00` `#710002`
+- **Earthy Gems** — `#713600` `#007136` `#360071`
+- **Chestnut Jade** — `#713600` `#027100` `#003B71` `#6E0071`
+- **Celestial Dawn (2)** — `#B5C7EB` `#EBD9B5`
+- **Crystal Bloom** — `#B5C7EB` `#EBBEB5` `#E2EBB5`
+- **Gentle Sky** — `#B5C7EB` `#7495D9` `#F6F9FD`
+- **Celestial Cascade** — `#B5C7EB` `#BEB5EB` `#B5E2EB`
+- **Serene Gem** — `#B5C7EB` `#EBB5C7` `#C7EBB5`
+- **Breeze Gem** — `#B5C7EB` `#EBB5E2` `#EBD9B5` `#B5EBBE`
+- **Coastal Alloy** — `#909EAE` `#AEA090`
+- **Ocean Canopy** — `#909EAE` `#AE9190` `#ADAE90`
+- **Slate Blue** — `#909EAE` `#6B7E93` `#B5BEC9`
+- **Slate Serenity** — `#909EAE` `#9190AE` `#90ADAE`
+- **Twilight Fog** — `#909EAE` `#AE909E` `#9EAE90`
+- **Azure Mist** — `#909EAE` `#AE90AD` `#AEA090` `#90AE91`
+- **Slate Mist** — `#6D8196` `#96826D`
+- **Seashell Gems** — `#6D8196` `#966E6D` `#95966D`
+- **Slate Harmony** — `#6D8196` `#576779` `#8B9BAC`
+- **Starlit Gem** — `#6D8196` `#6D6D96` `#6D9696`
+- **Slate Tranquil** — `#6D8196` `#966D81` `#81966D`
+- **Coastal Aura** — `#6D8196` `#966D95` `#96826D` `#6D966E`
+- **Crimson Aqua** — `#CD1C18` `#18C9CD`
+- **Ruby Verdure** — `#CD1C18` `#18CD77` `#186ECD`
+- **Crimson Jewel** — `#CD1C18` `#A41613` `#E6312C`
+- **Crimson Citrine** — `#CD1C18` `#CD7718` `#CD186E`
+- **Ruby Verdant** — `#CD1C18` `#18CD1C` `#1C18CD`
+- **Tropical Jewel** — `#CD1C18` `#6FCD18` `#18C9CD` `#7618CD`
+- **Fiery Turquoise** — `#E73121` `#21D7E7`
+- **Scarlet Sage** — `#E73121` `#21E794` `#2174E7`
+- **Crimson Reef** — `#E73121` `#BF2215` `#EC5D51`
+- **Flame Citrine** — `#E73121` `#E79421` `#E72174`
+- **Gemfire Trio** — `#E73121` `#21E731` `#3121E7`
+- **Crimson Forest** — `#E73121` `#74E721` `#21D7E7` `#9421E7`
+- **Coral Zephyr** — `#ED7B58` `#58CAED`
+- **Coral Verdant** — `#ED7B58` `#58EDC6` `#587FED`
+- **Salmon Quartz** — `#ED7B58` `#E74D1D` `#F3A993`
+- **Canyon Sunset** — `#ED7B58` `#EDC658` `#ED587F`
+- **Terra Trio** — `#ED7B58` `#58ED7B` `#7B58ED`
+- **Gleaming Zircon** — `#ED7B58` `#7FED58` `#58CAED` `#C658ED`
+- **Coral Lagoon** — `#E84B3D` `#3DDAE8`
+- **Crimson Wave** — `#E84B3D` `#3DE8A1` `#3D84E8`
+- **Scarlet Shore** — `#E84B3D` `#D22819` `#EE7C71`
+- **Coral Sunset** — `#E84B3D` `#E8A13D` `#E83D84`
+- **Gem Harmony** — `#E84B3D` `#3DE84B` `#4B3DE8`
+- **Harvest Spectrum** — `#E84B3D` `#84E83D` `#3DDAE8` `#A13DE8`
+- **Peach Frost** — `#FFF1E7` `#E7F5FF`
+- **Peach Drift** — `#FFF1E7` `#E7FFFD` `#E7E9FF`
+- **Luminous Coral** — `#FFF1E7` `#FFB886` `#FFFFFF`
+- **Dawn Petals** — `#FFF1E7` `#FFFDE7` `#FFE7E9`
+- **Dream Pastels** — `#FFF1E7` `#E7FFF1` `#F1E7FF`
+- **Serene Dawn** — `#FFF1E7` `#E9FFE7` `#E7F5FF` `#FDE7FF`
+- **Spring Amethyst** — `#ED80E9` `#80ED84`
+- **Blossom Breeze** — `#ED80E9` `#B3ED80` `#80EDBB`
+- **Lilac Pearl** — `#ED80E9` `#E440DE` `#F6C0F4`
+- **Petal Luminescence** — `#ED80E9` `#ED80B3` `#BB80ED`
+- **Floral Opal** — `#ED80E9` `#E9ED80` `#80E9ED`
+- **Lush Gemstones** — `#ED80E9` `#EDBA80` `#80ED84` `#80B2ED`
+- **Morning Coral** — `#FFD6D1` `#D1FAFF`
+- **Petal Gem** — `#FFD6D1` `#D1FFED` `#D1E3FF`
+- **Peach Passion** — `#FFD6D1` `#FF8374` `#FFFFFF`
+- **Blush Petals** — `#FFD6D1` `#FFEDD1` `#FFD1E3`
+- **Nature Blush** — `#FFD6D1` `#D1FFD6` `#D6D1FF`
+- **Blossom Aura** — `#FFD6D1` `#E3FFD1` `#D1FAFF` `#EDD1FF`
+- **Sunbeam Ocean** — `#F2B949` `#4982F2`
+- **Sunstone Gems** — `#F2B949` `#49D7F2` `#6449F2`
+- **Golden Topaz** — `#F2B949` `#EBA211` `#F6D084`
+- **Harvest Glow** — `#F2B949` `#D7F249` `#F26549`
+- **Tropical Trio** — `#F2B949` `#49F2B9` `#B949F2`
+- **Gem Reflections** — `#F2B949` `#49F264` `#4982F2` `#F249D7`
+- **Pastel Sands** — `#EDE8D0` `#D0D5ED`
+- **Seaside Quartz** — `#EDE8D0` `#D0E4ED` `#DAD0ED`
+- **Moonlit Meadow** — `#EDE8D0` `#D4C990` `#FFFFFF`
+- **Eucalyptus Pearl** — `#EDE8D0` `#E4EDD0` `#EDDAD0`
+- **Gem Blossom** — `#EDE8D0` `#D0EDE8` `#E8D0ED`
+- **Zen Oasis** — `#EDE8D0` `#D0EDDA` `#D0D5ED` `#EDD0E4`
+- **Emerald Rose** — `#06402B` `#40061B`
+- **Forest Jewel** — `#06402B` `#400638` `#400E06`
+- **Emerald Canopy** — `#06402B` `#053322` `#074D34`
+- **Verdant Depths** — `#06402B` `#063840` `#06400E`
+- **Mystic Gems** — `#06402B` `#0E0640` `#40061B` `#384006`
+- **Citrine Sapphire** — `#FFA500` `#005AFF`
+- **Sunset Lagoon** — `#FFA500` `#00D9FF` `#2500FF`
+- **Sunset Amber** — `#FFA500` `#CC8400` `#FFB733`
+- **Citrus Blaze** — `#FFA500` `#D9FF00` `#FF2600`
+- **Tropical Fiesta** — `#FFA500` `#00FFA5` `#A500FF`
+- **Citrus Zephyr** — `#FFA500` `#00FF25` `#005AFF` `#FF00DA`
+- **Jungle Amethyst** — `#008000` `#800080`
+- **Gem Meadow** — `#008000` `#400080` `#800040`
+- **Verdant Essence** — `#008000` `#006600` `#009A00`
+- **Emerald Grove** — `#008000` `#008040` `#408000`
+- **Gem Trio** — `#008000` `#000080` `#800000`
+- **Gemstone Grove** — `#008000` `#004080` `#800080` `#804000`
+- **Sapphire Citrine** — `#305CDE` `#DEB230`
+- **Sapphire Ember** — `#305CDE` `#DE5B30` `#B3DE30`
+- **Sapphire Voyage** — `#305CDE` `#1E45BA` `#5F81E5`
+- **Sapphire Drift** — `#305CDE` `#5B30DE` `#30B3DE`
+- **Gem Flora** — `#305CDE` `#DE305C` `#5CDE30`
+- **Gem Breeze** — `#305CDE` `#DE30B3` `#DEB230` `#30DE5B`
+- **Sapphire Olive** — `#000080` `#808000`
+- **Sapphire Earth** — `#000080` `#804000` `#408000`
+- **Sapphire Depths** — `#000080` `#000066` `#00009A`
+- **Sapphire Whisper** — `#000080` `#400080` `#004080`
+- **Sapphire Garnet** — `#000080` `#800000` `#008000`
+- **Sapphire Orchard** — `#000080` `#800040` `#808000` `#008040`
+- **Sapphire Sunburst** — `#0000FF` `#FFFF00`
+- **Ocean Sunrise** — `#0000FF` `#FF8000` `#80FF00`
+- **Sapphire Tide** — `#0000FF` `#0000CC` `#3333FF`
+- **Sapphire Amethyst** — `#0000FF` `#7F00FF` `#007FFF`
+- **Primary Jewels** — `#0000FF` `#FF0000` `#00FF00`
+- **Gem Radiance** — `#0000FF` `#FF0080` `#FFFF00` `#00FF80`
+- **Olive Amethyst** — `#98A869` `#7969A8`
+- **Garden Gemstones** — `#98A869` `#6978A8` `#9869A8`
+- **Olive Quartet** — `#98A869` `#7B8A50` `#B0BC8C`
+- **Meadowstone Harmony** — `#98A869` `#79A869` `#A89969`
+- **Olive Aquamarine** — `#98A869` `#6998A8` `#A86998`
+- **Olive Citrine** — `#98A869` `#69A899` `#7969A8` `#A86979`
+- **Citrine Azure** — `#FFDE21` `#2142FF`
+- **Citrine Wave** — `#FFDE21` `#21B1FF` `#6F21FF`
+- **Amber Dusk** — `#FFDE21` `#E6C400` `#FFE75B`
+- **Amber Orchard** — `#FFDE21` `#B1FF21` `#FF6F21`
+- **Citrine Lagoon** — `#FFDE21` `#21FFDE` `#DE21FF`
+- **Citrine Oasis** — `#FFDE21` `#21FF6F` `#2142FF` `#FF21B1`
+- **Sky Coral** — `#90D5FF` `#FFBA90`
+- **Ocean Rose** — `#90D5FF` `#FF909E` `#FFF290`
+- **Azure Horizon** — `#90D5FF` `#40B7FF` `#E0F3FF`
+- **Sky Jewel** — `#90D5FF` `#909EFF` `#90FFF1`
+- **Ocean Bloom** — `#90D5FF` `#FF90D5` `#D5FF90`
+- **Gem Serenade** — `#90D5FF` `#F190FF` `#FFBA90` `#9EFF90`
+- **Garnet Teal** — `#550000` `#005555`
+- **Garnet Sea** — `#550000` `#00552B` `#002A55`
+- **Garnet Ember** — `#550000` `#440000` `#660000`
+- **Crimson Ember** — `#550000` `#552B00` `#55002A`
+- **Trio Treasures** — `#550000` `#005500` `#000055`
+- **Crimson Harmony** — `#550000` `#2B5500` `#005555` `#2A0055`
+- **Coral Skies** — `#F7D9BC` `#BCDAF7`
+- **Apricot Aqua** — `#F7D9BC` `#BCF7F7` `#BCBCF7`
+- **Amber Dew** — `#F7D9BC` `#EEAD6E` `#FFFFFF`
+- **Sunlit Quartz** — `#F7D9BC` `#F7F7BC` `#F7BCBC`
+- **Sunlit Gems** — `#F7D9BC` `#BCF7D9` `#D9BCF7`
+- **Coral Meadow** — `#F7D9BC` `#BCF7BC` `#BCDAF7` `#F7BCF7`
+- **Olive Orchid** — `#636B2F` `#372F6B`
+- **Olive Sapphire** — `#636B2F` `#2F456B` `#552F6B`
+- **Olive Gemstone** — `#636B2F` `#4F5626` `#778038`
+- **Olive Gem** — `#636B2F` `#456B2F` `#6B552F`
+- **Olive Pearl** — `#636B2F` `#2F636B` `#6B2F63`
+- **Emerald Twilight** — `#636B2F` `#2F6B55` `#372F6B` `#6B2F45`
+- **Blush Shore** — `#FF8DA1` `#8DFFEB`
+- **Blush Breeze** — `#FF8DA1` `#8DFFB2` `#8DDAFF`
+- **Rose Quartz** — `#FF8DA1` `#FF3E60` `#FFDCE2`
+- **Coral Harmony** — `#FF8DA1` `#FFB28D` `#FF8DDA`
+- **Rosy Fields** — `#FF8DA1` `#A1FF8D` `#8DA1FF`
+- **Blush Oasis** — `#FF8DA1` `#DAFF8D` `#8DFFEB` `#B28DFF`
+- **Ruby Turquoise** — `#FF2C2C` `#2CFFFF`
+- **Coral Splash** — `#FF2C2C` `#2CFF96` `#2C95FF`
+- **Crimson Flame** — `#FF2C2C` `#EF0000` `#FF6868`
+- **Ruby Sunset** — `#FF2C2C` `#FF962C` `#FF2C95`
+- **Gem Spectrum** — `#FF2C2C` `#2CFF2C` `#2C2CFF`
+- **Crimson Cascade** — `#FF2C2C` `#96FF2C` `#2CFFFF` `#952CFF`
+- **Raspberry Pine** — `#660033` `#006633`
+- **Crimson Evergreen** — `#660033` `#006600` `#006666`
+- **Berry Velvet** — `#660033` `#520029` `#7A003D`
+- **Garnet Bloom** — `#660033` `#660000` `#660066`
+- **Berry Forest** — `#660033` `#336600` `#003366`
+- **Garnet Meadow** — `#660033` `#666600` `#006633` `#000066`
+- **Coral Mint** — `#FFB5C0` `#B5FFF4`
+- **Blush Mist** — `#FFB5C0` `#B5FFCF` `#B5E5FF`
+- **Rose Frost** — `#FFB5C0` `#FF5E76` `#FFFFFF`
+- **Petal Bliss** — `#FFB5C0` `#FFCFB5` `#FFB5E5`
+- **Blush Canopy** — `#FFB5C0` `#C0FFB5` `#B5C0FF`
+- **Blossom Hues** — `#FFB5C0` `#E5FFB5` `#B5FFF4` `#CFB5FF`
+- **Teal Garnet** — `#069494` `#940606`
+- **Turquoise Garnet** — `#069494` `#94064D` `#944D06`
+- **Teal Waters** — `#069494` `#057676` `#07B2B2`
+- **Lagoon Harmony** — `#069494` `#064D94` `#06944D`
+- **Aquamarine Amethyst** — `#069494` `#940694` `#949406`
+- **Gem Essence** — `#069494` `#4D0694` `#940606` `#4D9406`
+- **Jade Ruby** — `#00674F` `#670018`
+- **Turquoise Ruby** — `#00674F` `#67004B` `#671C00`
+- **Emerald Tides** — `#00674F` `#00523F` `#007C5F`
+- **Teal Forest** — `#00674F` `#004B67` `#00671C`
+- **Emerald Amethyst** — `#00674F` `#4F0067` `#674F00`
+- **Sapphire Pine** — `#00674F` `#1B0067` `#670018` `#4B6700`
+- **Amethyst Leaf** — `#9D00FF` `#62FF00`
+- **Amethyst Citrus** — `#9D00FF` `#E2FF00` `#00FF1D`
+- **Amethyst Orchid** — `#9D00FF` `#7E00CC` `#B133FF`
+- **Amethyst Sky** — `#9D00FF` `#FF00E2` `#1D00FF`
+- **Amethyst Citrine** — `#9D00FF` `#FF9D00` `#00FF9D`
+- **Luminous Gemstones** — `#9D00FF` `#FF1D00` `#62FF00` `#00E1FF`
+- **Vanilla Sapphire** — `#FFFFC5` `#C5C5FF`
+- **Sunbeam Gems** — `#FFFFC5` `#C5E2FF` `#E2C5FF`
+- **Morning Lemonade** — `#FFFFC5` `#FFFF6B` `#FFFFFF`
+- **Lemon Breeze** — `#FFFFC5` `#E2FFC5` `#FFE2C5`
+- **Citrine Mist** — `#FFFFC5` `#C5FFFF` `#FFC5FF`
+- **Lemon Spritz** — `#FFFFC5` `#C5FFE2` `#C5C5FF` `#FFC5E2`
+- **Periwinkle Lemon** — `#D3D3FF` `#FFFFD3`
+- **Lavender Peach** — `#D3D3FF` `#FFE9D3` `#E9FFD3`
+- **Lavender Mist** — `#D3D3FF` `#7676FF` `#FFFFFF`
+- **Lavender Tranquility** — `#D3D3FF` `#E9D3FF` `#D3E9FF`
+- **Amethyst Dawn** — `#D3D3FF` `#FFD3D3` `#D3FFD3`
+- **Serene Ember** — `#D3D3FF` `#FFD3E9` `#FFFFD3` `#D3FFE9`
+- **Stone Reflection** — `#898989` `#6E6E6E` `#A4A4A4`
+- **Mint Blossom** — `#ADEBB3` `#EBADE5`
+- **Mint Amethyst** — `#ADEBB3` `#D2ADEB` `#EBADC6`
+- **Mint Meadow** — `#ADEBB3` `#6BDB76` `#EFFBF0`
+- **Fresh Herb** — `#ADEBB3` `#ADEBD2` `#C6EBAD`
+- **Emerald Lilac** — `#ADEBB3` `#B3ADEB` `#EBB3AD`
+- **Garden Glimpse** — `#ADEBB3` `#ADC6EB` `#EBADE5` `#EBD2AD`
+- **Pebble Beach** — `#F2F0EF` `#C7BEBA` `#FFFFFF`
+- **Hazy Porcelain** — `#F2F0EF` `#F2F2EF` `#F2EFF0`
+- **Azure Coral** — `#8FD9FB` `#FBB18F`
+- **Crystal Ripple** — `#8FD9FB` `#FB8FA3` `#FBE78F`
+- **Sky Crystal** — `#8FD9FB` `#43BFF8` `#DBF3FE`
+- **Aquatic Gems** — `#8FD9FB` `#8FA3FB` `#8FFBE7`
+- **Lagoon Gems** — `#8FD9FB` `#FB8FD9` `#D9FB8F`
+- **Azure Blossom** — `#8FD9FB` `#E78FFB` `#FBB18F` `#A3FB8F`
+- **Pearl Mist** — `#FFFFFF` `#CCCCCC`
+- **Aqua Coral** — `#B3EBF2` `#F2BAB3`
+- **Aqua Bloom** — `#B3EBF2` `#F2B3CB` `#F2D9B3`
+- **Aqua Breeze** — `#B3EBF2` `#6BD8E6` `#FBFEFE`
+- **Aquatic Harmony** — `#B3EBF2` `#B3CBF2` `#B3F2DA`
+- **Aquatic Pastels** — `#B3EBF2` `#F2B3EB` `#EBF2B3`
+- **Pastel Voyage** — `#B3EBF2` `#D9B3F2` `#F2BAB3` `#CCF2B3`
+- **Indigo Olive** — `#111184` `#848411`
+- **Indigo Earth** — `#111184` `#844A11` `#4B8411`
+- **Indigo Lagoon** — `#111184` `#0E0E6A` `#14149E`
+- **Sapphire Violet** — `#111184` `#4A1184` `#114A84`
+- **Ruby Leaf** — `#111184` `#841111` `#118411`
+- **Indigo Blush** — `#111184` `#84114B` `#848411` `#11844B`
+- **Copper Marine** — `#895129` `#296189`
+- **Topaz Current** — `#895129` `#298981` `#293189`
+- **Autumn Gems** — `#895129` `#6E4121` `#A46131`
+- **Rustic Earth** — `#895129` `#898129` `#892931`
+- **Earthy Emeralds** — `#895129` `#298951` `#512989`
+- **Copper Grove** — `#895129` `#318929` `#296189` `#812989`
+- **Moss Berry** — `#2E6F40` `#6F2E5D`
+- **Emerald Mulberry** — `#2E6F40` `#612E6F` `#6F2E3D`
+- **Jade Garden** — `#2E6F40` `#255933` `#37854D`
+- **Pine Emerald** — `#2E6F40` `#2E6F61` `#3D6F2E`
+- **Gem Verdure** — `#2E6F40` `#402E6F` `#6F402E`
+- **Emerald Sapphire** — `#2E6F40` `#2E3D6F` `#6F2E5D` `#6F612E`
+- **Copper Sapphire** — `#BE5103` `#0370BE`
+- **Amber Turquoise** — `#BE5103` `#03BEAF` `#0312BE`
+- **Amber Flame** — `#BE5103` `#984102` `#E46104`
+- **Amber Citrine** — `#BE5103` `#BEAE03` `#BE0312`
+- **Rusty Emeralds** — `#BE5103` `#03BE51` `#5103BE`
+- **Spice Canopy** — `#BE5103` `#12BE03` `#0370BE` `#AE03BE`
+- **Peach Sky** — `#FFDBBB` `#BBDFFF`
+- **Coral Glacier** — `#FFDBBB` `#BBFFFD` `#BBBDFF`
+- **Peach Cream** — `#FFDBBB` `#FFAC63` `#FFFFFF`
+- **Apricot Glow** — `#FFDBBB` `#FFFDBB` `#FFBBBD`
+- **Sandstone Opal** — `#FFDBBB` `#BBFFDB` `#DBBBFF`
+- **Amber Mist** — `#FFDBBB` `#BDFFBB` `#BBDFFF` `#FDBBFF`
+- **Lemon Amethyst** — `#FDFBD4` `#D4D6FD`
+- **Sunstone Breeze** — `#FDFBD4` `#D4EBFD` `#E7D4FD`
+- **Buttercup Quartz** — `#FDFBD4` `#F9F37B` `#FFFFFF`
+- **Dew Crystal** — `#FDFBD4` `#EBFDD4` `#FDE7D4`
+- **Gentle Dew** — `#FDFBD4` `#D4FDFB` `#FBD4FD`
+- **Garden Quartz** — `#FDFBD4` `#D4FDE7` `#D4D6FD` `#FDD4EB`
+- **Berry Jade** — `#C11C84` `#1CC159`
+- **Jewel Flora** — `#C11C84` `#32C11C` `#1CC1AB`
+- **Berry Dream** — `#C11C84` `#9A166A` `#E0299C`
+- **Fuchsia Flora** — `#C11C84` `#C11C32` `#AB1CC1`
+- **Berry Meadow** — `#C11C84` `#84C11C` `#1C84C1`
+- **Berry Sapphire** — `#C11C84` `#C1AB1C` `#1CC159` `#1C32C1`
+- **Meadow Amethyst** — `#80EF80` `#EF80EF`
+- **Vibrant Flora** — `#80EF80` `#B780EF` `#EF80B8`
+- **Spring Gems** — `#80EF80` `#3FE73F` `#C1F7C1`
+- **Mint Oasis** — `#80EF80` `#80EFB8` `#B8EF80`
+- **Crimson Sapphire** — `#80EF80` `#8080EF` `#EF8080`
+- **Garden Aura** — `#80EF80` `#80B7EF` `#EF80EF` `#EFB880`
+- **Golden Sapphire** — `#EFBF04` `#0434EF`
+- **Citrine Voyage** — `#EFBF04` `#04A9EF` `#4A04EF`
+- **Harvest Gleam** — `#EFBF04` `#BF9903` `#FBD028`
+- **Citrine Topaz** — `#EFBF04` `#04EFBF` `#BF04EF`
+- **Golden Tapestry** — `#EFBF04` `#04EF4A` `#0434EF` `#EF04A9`
+- **Lavender Fern** — `#DAB1DA` `#B1DAB1`
+- **Lilac Fields** — `#DAB1DA` `#C5DAB1` `#B1DAC5`
+- **Lilac Haze** — `#DAB1DA` `#C17BC1` `#F3E7F3`
+- **Lavender Gem** — `#DAB1DA` `#DAB1C5` `#C5B1DA`

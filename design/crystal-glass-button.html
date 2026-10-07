@@ -1,0 +1,103 @@
+<!--
+  CRYSTAL GLASS BUTTON  — backdrop-filter + SVG feDisplacementMap refraction
+  Technique:
+    1. <feImage> loads a normal/displacement map (a noise PNG) into the filter.
+    2. backdrop-filter: url(#glass) runs that filter on everything behind the button.
+    3. feGaussianBlur + feDisplacementMap (scale ~0.8, R->x, G->y) warp the backdrop
+       => the button looks like a real lump of crystal/glass refracting the page.
+    4. Background image slowly pans (@keyframes floatBG) so the refraction reads "live".
+  Reusable: swap the feImage URL for any noise/normal map; tune stdDeviation + scale.
+  NOTE: the displacement map must be same-origin or CORS-enabled for backdrop-filter
+        to sample it. If you self-host map.png, keep the fetch+blob pattern below.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal Glass Button</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    min-height: 150vh;
+    /* Animated backdrop so the refraction is visible */
+    background: url("https://images.unsplash.com/photo-1683657535824-5b570c7a1749?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+    background-size: cover;
+    animation: floatBG 15s ease-in-out infinite;
+  }
+
+  @keyframes floatBG {
+    0%, 100% { background-position: center center; }
+    25%      { background-position: 30% 70%; }
+    50%      { background-position: 70% 30%; }
+    75%      { background-position: 40% 60%; }
+  }
+
+  .glass-button {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    outline: none;
+    width: 350px;
+    height: 180px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+    backdrop-filter: url(#glass);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+  }
+
+  .glass-button span {
+    font-family: "Orbitron", sans-serif;
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .glass-button:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+  <button class="glass-button">
+    <span>CRYSTAL</span>
+  </button>
+
+  <!--
+    The glass filter:  backdrop-filter: url(#glass)
+    feImage = the displacement map (normal/noise map). Loaded via fetch->blob
+    (JS below) so a CORS-enabled URL can be used.
+  -->
+  <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
+    <filter id="glass" x="-50%" y="-50%" width="200%" height="200%" primitiveUnits="objectBoundingBox">
+      <feImage x="-50%" y="-50%" width="200%" height="200%" result="map" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.02" result="blur" />
+      <feDisplacementMap id="disp" in="blur" in2="map" scale="0.8" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </svg>
+
+  <script>
+    // Load the displacement map as a blob (CORS-safe) and point feImage at it.
+    const feImage = document.querySelector("feImage");
+    fetch("https://essykings.github.io/JavaScript/map.png")
+      .then((response) => response.blob())
+      .then((blob) => {
+        const objURL = URL.createObjectURL(blob);
+        feImage.setAttribute("href", objURL);
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Cloudflare: wrangler login",
+			"type": "shell",
+			"command": "npx wrangler login",
+			"options": {
+				"cwd": "${workspaceFolder}/cloudflare-workers/video-watermark-processor"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Cloudflare: deploy watermark worker",
+			"type": "shell",
+			"command": "npx wrangler deploy",
+			"options": {
+				"cwd": "${workspaceFolder}/cloudflare-workers/video-watermark-processor"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Cloudflare: wrangler login",
+			"type": "shell",
+			"command": "npx wrangler login",
+			"problemMatcher": []
+		},
+		{
+			"label": "Cloudflare: wrangler login",
+			"type": "shell",
+			"command": "npx wrangler login",
+			"problemMatcher": []
+		},
+		{
+			"label": "Cloudflare: deploy watermark worker",
+			"type": "shell",
+			"command": "npx wrangler deploy",
+			"problemMatcher": []
+		}
+	]
+}

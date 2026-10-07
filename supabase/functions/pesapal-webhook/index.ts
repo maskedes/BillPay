@@ -64,21 +64,38 @@ serve(async (req) => {
 
     // 4. Automated Actions
     if (status === 'COMPLETED' && transaction) {
-      // Auto-upgrade to Premium
-      if (transaction.description.toLowerCase().includes('premium') || transaction.amount >= 19000) {
-        await supabaseAdmin
-          .from('profiles')
-          .update({ is_premium: true, updated_at: new Date().toISOString() })
-          .eq('id', transaction.user_id)
-      }
+      if (transaction.type === 'donation') {
+        // Record the donation
+        await supabaseAdmin.from('donations').insert({
+          donor_id: transaction.user_id,
+          creator_id: transaction.creator_id,
+          video_id: transaction.video_id,
+          amount: transaction.amount,
+          currency: transaction.currency || 'UGX',
+          status: 'COMPLETED',
+          merchant_reference: transaction.merchant_reference,
+          order_tracking_id: transaction.order_tracking_id
+        })
 
-      await supabaseAdmin.from('notifications').insert({
-        user_id: transaction.user_id,
-        type: 'payment',
-        title: 'Payment Successful',
-        message: `Your payment of ${transaction.amount} ${transaction.currency} was successful. Premium is active!`,
-        read: false
-      })
+        // Notify the creator
+        if (transaction.creator_id) {
+          await supabaseAdmin.from('notifications').insert({
+            user_id: transaction.creator_id,
+            type: 'donation_received',
+            video_id: transaction.video_id,
+            read: false
+          })
+        }
+
+        // Notify the donor
+        await supabaseAdmin.from('notifications').insert({
+          user_id: transaction.user_id,
+          type: 'donation_sent',
+          video_id: transaction.video_id,
+          read: false
+        })
+      }
+      // NOTE: Premium subscriptions are now handled by the Dodo Payments webhook.
     } else if (status === 'FAILED' && transaction) {
       await supabaseAdmin.from('notifications').insert({
         user_id: transaction.user_id,

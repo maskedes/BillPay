@@ -116,24 +116,16 @@ serve(async (req) => {
           await supabaseAdmin.from('notifications').insert({
             user_id: transaction.creator_id,
             type: 'donation_received',
-            read: false,
-            // metadata should match your app's notification format
-            metadata: {
-              donor_id: transaction.user_id,
-              amount: transaction.amount,
-              video_id: transaction.video_id
-            }
+            video_id: transaction.video_id,
+            read: false
           })
           
           // Notify donor
           await supabaseAdmin.from('notifications').insert({
             user_id: transaction.user_id,
             type: 'donation_sent',
-            read: false,
-            metadata: {
-              creator_id: transaction.creator_id,
-              amount: transaction.amount
-            }
+            video_id: transaction.video_id,
+            read: false
           })
           
           console.log(`Donation processed successfully for reference ${merchantReference}`)
@@ -159,7 +151,6 @@ serve(async (req) => {
           })
         }
       }
-    }
 
     return new Response(JSON.stringify({ message: "Webhook processed" }), {
       headers: { "Content-Type": "application/json" },

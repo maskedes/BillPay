@@ -9,7 +9,7 @@ interface PremiumUpgradeButtonProps {
   amount?: number;
 }
 
-export default function PremiumUpgradeButton({ className, amount = 3500 }: PremiumUpgradeButtonProps) {
+export default function PremiumUpgradeButton({ className, amount = 19000 }: PremiumUpgradeButtonProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showIframe, setShowIframe] = useState(false);
@@ -92,7 +92,7 @@ export default function PremiumUpgradeButton({ className, amount = 3500 }: Premi
                 style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)', color: '#fff', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem'}}
               >×</button>
             </div>
-            <iframe src={iframeUrl} style={{ width: '100%', height: '580px', border: 'none', display: 'block' }} title="Pesapal Secure Checkout" />
+            <iframe src={iframeUrl} style={{ width: '100%', height: '580px', border: 'none', display: 'block' }} title="Secure Checkout" />
           </div>
         </div>
       )}

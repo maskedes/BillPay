@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>macOS Liquid Glass</title>
+<style>
+  body {
+    font-family: sans-serif;
+    font-weight: 300;
+    background: url(https://raw.githubusercontent.com/lucasromerodb/liquid-glass-effect-macos/refs/heads/main/assets/flowers.jpg) center center;
+    background-size: 400px;
+    height: 100vh;
+    -webkit-animation: moveBackground 60s linear infinite;
+            animation: moveBackground 60s linear infinite;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .glassContainer {
+    position: fixed;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    width: 300px;
+    height: 200px;
+    border-radius: 30px;
+  }
+
+  .glassContainer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: 30px;
+    -webkit-box-shadow: inset 2px 2px 0px -2px rgba(255, 255, 255, 0.7), inset 0 0 3px 1px rgba(255, 255, 255, 0.7);
+            box-shadow: inset 2px 2px 0px -2px rgba(255, 255, 255, 0.7), inset 0 0 3px 1px rgba(255, 255, 255, 0.7);
+  }
+
+  .glassContainer::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 30px;
+    -webkit-backdrop-filter: blur(0px);
+            backdrop-filter: blur(0px);
+    -webkit-filter: url(#container-glass);
+            filter: url(#container-glass);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .glassBtn {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    cursor: pointer;
+    width: 70px;
+    height: 70px;
+    padding: 15px;
+    background: transparent;
+    border-radius: 9999px;
+    outline: none;
+    border: none;
+    z-index: 0;
+  }
+
+  .glassBtn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: 9999px;
+    -webkit-box-shadow: inset 2px 2px 0px -2px rgba(255, 255, 255, 0.7), inset 0 0 3px 1px rgba(255, 255, 255, 0.7);
+            box-shadow: inset 2px 2px 0px -2px rgba(255, 255, 255, 0.7), inset 0 0 3px 1px rgba(255, 255, 255, 0.7);
+    background-color: rgb(255 255 255 / 10%);
+  }
+
+  .glassBtn::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 9999px;
+    -webkit-backdrop-filter: blur(0px);
+            backdrop-filter: blur(0px);
+    -webkit-filter: url(#btn-glass);
+            filter: url(#btn-glass);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .glassBtn svg {
+    width: 100%;
+    height: 100%;
+    stroke: #fff;
+  }
+
+  @-webkit-keyframes moveBackground {
+    from { background-position: 0% 0%; }
+    to   { background-position: 0% -1000%; }
+  }
+
+  @keyframes moveBackground {
+    from { background-position: 0% 0%; }
+    to   { background-position: 0% -1000%; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="glassContainer">
+    <button type="button" class="glassBtn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"/>
+        <path d="M12 5v14"/>
+      </svg>
+    </button>
+  </div>
+
+  <svg style="display: none">
+    <filter id="container-glass" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="92" result="noise" />
+      <feGaussianBlur in="noise" stdDeviation="0.02" result="blur" />
+      <feDisplacementMap in="SourceGraphic" in2="blur" scale="77" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="btn-glass" primitiveUnits="objectBoundingBox">
+      <feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAF6ESURBVHgB7b1ZsWe5aSb8nfMyZwGCWNpSlOrWOB3T4bgdjrQ2PVpns3z0ufXR0W9/9N1yN8xqlp1oPp1Rx/l/dIHyBzKvf6U6gFbSVTkZICYsuGxWHxL/x/v/G9j45/Gg9jACEk1gSFrBOlIQmW1KYfHLiFxL4owrSqZAQd4m2pnlHPJCtbVT21KtL0bXJEDVRBAGnI1pPzr2/dBUzGQO5SvcVw8D81Am4zDOSTci47fGc6oMriVGyJzDtJxGhnlwkBfXXlXj8Piz4RJ4rBHzxWgKTJRNuRqFMNpTnZCl4wH9HUtnWjZKtEbXH59QzWLSu0H9vCF4v7cjjGEAY4AnYmPpQfYgGBqs7DhaO/b0XFZO9cCAhAhUS+GMXVwR0B0Pp82yTqYcxjYmrDk7JgcFL7SzdpPKxT6uIqFnzx89XpzfJpLUNyp4kaU2JqNxrIRGiGGmbI7iO6XZtCvsL5QYQmRlwM7e3usYLnAN3vZlNjeEtTzF5nXz4fmNM+/eXt0LGFfG7mvT6JIN6QByM6bsOZFSsz7XNbY+YbXep5soGIYgHVEZRx2510zD63QZZouuu0y5yYsYjezEs48UzX7qi0yrzLKKjKj+kPZ6UDvKhd4QZErOS+dX/dMLdCV41dyMz8oz7b+8eqy7dBKysjovP/bnL2nFrB7F8x6ixXAJbQGEMwG2yBNTSpJ274pR5mQ6lCmMdc7r8rPz2jY6zq7BHctdJys6g9Xbrxc81bVq0mT3+hUGJfcMvXqK+zY6GI8g1B0xbICCLOWj9W6oAo0JDFRtxlYB+uj0jGCsgCxw5CxuJGMNKNZ6qLSgktKy9HM195HZ3g8YUzPvRz3MZq0wcH6Nx5HUWq/0PQ+ah9QP5rw+lUfwEUZ6FmnZbglTCY/6aUeDXqO/nLwJbv5X3vOVbwhIDEQH4RsM3v19tH71/j2adttMy+GNN+Vk9J86mmWEiFK3drv5PcGxVhBHEjE4+PxcOcDXEN5PTWQfE9TKWkgO4zB4Tu2sEakS5O5Gkbq12JyDeN7N4D11O87t+9E4CjSHZHvVImNfOp4bxuHfYPRckHr5O8X+eZHniJzAIk+I8SgTVbCP9y52R+Uzn/iR0d0R7Mp72i5oU7oHPa4hxwdzEzAgxT2WGcxfZvj8M/sqAdEJS90cT3A2HX7/a133n1phhBmQ7N5dJhvBiH9VZ0TzRlq5pVdGxO5V3BI==
+" x="0" y="0" width="1" height="1" result="map"></feImage>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.02" result="blur"></feGaussianBlur>
+      <feDisplacementMap id="disp" in="blur" in2="map" scale="1" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+</body>
+</html>

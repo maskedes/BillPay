@@ -1,0 +1,17 @@
+name = "video-watermark-processor"
+main = "src/index.ts"
+compatibility_date = "2026-07-06"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# Environment variables
+[vars]
+SUPABASE_URL = "https://qpcajgjkqdgwonazgcpu.supabase.co"
+SUPABASE_SERVICE_ROLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFwY2FqZ2prcWRnd29uYXpnY3B1Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MTk0NTg4MywiZXhwIjoyMDg3NTIxODgzfQ.g5qW6AJECAJ_fo_kNI9D-6XWzqAmKm-vaUFkJ1PXzUU"
+R2_ENDPOINT = "https://09292c1f14d47158ffa4668c5145ce1a.r2.cloudflarestorage.com"
+R2_ACCESS_KEY_ID = "6e31c83c0a269cca908626f32e40b5de"
+R2_SECRET_ACCESS_KEY = "40b59d629cc294cd6da90c053a4ab7809d131951ecd4bb193e173898b279d94d"
+R2_BUCKET_NAME = "porn"
+R2_PUBLIC_DOMAIN = "https://pub-6de60f78482f425fb30f09693438335d.r2.dev"
+WATERMARK_TEXT = "LUMINA.QD.JE"
+INTERNAL_SECRET = "LUMINA_INTERNAL_SYNC_SECRET_2026"

@@ -2,6 +2,7 @@ import Navbar from '@/components/layout/Navbar';
 import Sidebar from '@/components/layout/Sidebar';
 import Footer from '@/components/layout/Footer';
 import LiveBanner from '@/components/live/LiveBanner';
+import TelegramBanner from '@/components/TelegramBanner';
 import { getLiveSessions } from '@/lib/liveStream';
 import styles from './Live.module.css';
 
@@ -24,10 +25,12 @@ export default async function LivePage() {
             LIVE SHOWS <span className={styles.liveIndicator}>LIVE</span>
           </div>
           <p className={styles.description}>
-            Watch your favorite creators live now. Broadcast from your browser for free —
-            real-time, peer-to-peer. Interact, chat, and support them live.
+            Watch your favorite creators live now. Start streaming instantly from your browser —
+            real-time, interactive. Interact, chat, and support them live.
           </p>
         </header>
+
+        <TelegramBanner />
 
         <LiveBanner initialSessions={liveSessions} />
       </main>

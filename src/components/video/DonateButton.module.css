@@ -1,6 +1,6 @@
 .donateBtnOuter {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
+  background: transparent;
+  border: none;
   color: var(--text-primary);
   padding: 8px 16px;
   border-radius: 99px;
@@ -15,7 +15,7 @@
 
 .donateBtnOuter:hover {
   background: rgba(var(--accent-rgb), 0.15);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  color: var(--accent);
 }
 
 .giftIcon {

@@ -3,9 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Peer } from 'peerjs';
 import Hls from 'hls.js';
-import { Volume2, VolumeX, Users, Radio, WifiOff, Loader2 } from 'lucide-react';
+import { Volume2, VolumeX, Users, WifiOff, Loader2 } from 'lucide-react';
+import LiveIcon from '@/components/icons/LiveIcon';
 import styles from './LivePlayer.module.css';
 import { LiveProvider } from '@/lib/liveStream';
+import {
+  getPreferredQuality,
+  pickHlsLevelIndex,
+  subscribeToPreferredQuality,
+} from '@/lib/playbackQuality';
 
 export type LiveStatus = 'connecting' | 'live' | 'offline' | 'error';
 
@@ -101,6 +107,11 @@ export default function LivePlayer({
   }, [status]);
 
   // --- HLS / file playback -------------------------------------------
+  const applyPreferredQuality = (hls: Hls) => {
+    // -1 lets hls.js adapt freely; otherwise lock to the closest level.
+    hls.currentLevel = pickHlsLevelIndex(hls.levels, getPreferredQuality());
+  };
+
   const setupHlsOrFile = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -119,6 +130,7 @@ export default function LivePlayer({
         hls.attachMedia(video);
 
         hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          applyPreferredQuality(hls);
           video.muted = muted;
           video
             .play()
@@ -166,7 +178,13 @@ export default function LivePlayer({
       setupHlsOrFile();
     }
 
+    // Re-apply the saved quality preference whenever it changes.
+    const unsubscribeQuality = subscribeToPreferredQuality(() => {
+      if (hlsRef.current) applyPreferredQuality(hlsRef.current);
+    });
+
     return () => {
+      unsubscribeQuality();
       callRef.current?.close();
       peerRef.current?.destroy();
       hlsRef.current?.destroy();
@@ -217,7 +235,7 @@ export default function LivePlayer({
       {showBadge && status === 'live' && (
         <div className={styles.topBar}>
           <span className={styles.liveBadge}>
-            <Radio size={12} /> LIVE
+            <LiveIcon size={12} /> LIVE
           </span>
           {viewerCount > 0 && (
             <span className={styles.viewerBadge}>

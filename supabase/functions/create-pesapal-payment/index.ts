@@ -23,7 +23,9 @@ serve(async (req) => {
     const { data: { user }, error: userError } = await supabaseAdmin.auth.getUser(authHeader.replace('Bearer ', ''))
     if (userError || !user) throw new Error('Invalid user session')
 
-    const { amount, currency = 'UGX', description = 'Premium Upgrade', metadata } = await req.json()
+    const { amount, currency = 'UGX', description = 'Donation', metadata, type = 'donation' } = await req.json()
+    const creatorId = metadata?.creator_id || null
+    const videoId = metadata?.video_id || null
 
     // 1. Get Auth Token
     const authRes = await fetch(
@@ -80,6 +82,10 @@ serve(async (req) => {
       currency: currency,
       description: description,
       status: 'PENDING',
+      type: type,
+      creator_id: creatorId,
+      video_id: videoId,
+      payment_method: 'pesapal',
       metadata: metadata || {}
     })
 

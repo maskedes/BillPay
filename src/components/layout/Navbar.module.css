@@ -429,6 +429,19 @@
   gap: 12px;
 }
 
+.settingsFlagBadge {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1.5px solid var(--bg-primary, #080810);
+  object-fit: cover;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
 .flagImgClickable {
   width: 24px;
   height: auto;
@@ -673,6 +686,10 @@
   .center { display: none; }
   .mobileSearchBtn { display: flex; }
   .globalSortWrapper { display: none; }
+
+  .premiumContainer .premium-btn {
+    display: none;
+  }
 
   .premiumContainer {
     gap: 6px;

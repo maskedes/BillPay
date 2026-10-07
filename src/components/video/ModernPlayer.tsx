@@ -2,15 +2,25 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Play, Pause, Volume2, VolumeX, RotateCcw } from 'lucide-react';
+import Hls from 'hls.js';
 import styles from './ModernPlayer.module.css';
+import {
+  getPreferredQuality,
+  pickHlsLevelIndex,
+  pickRenditionSrc,
+  subscribeToPreferredQuality,
+  VideoRenditions,
+} from '@/lib/playbackQuality';
 
 interface ModernPlayerProps {
   src: string;
   poster?: string;
   autoPlay?: boolean;
+  /** Pre-transcoded 480p/720p/1080p files (videos.renditions). */
+  renditions?: VideoRenditions;
 }
 
-const ModernPlayer = ({ src, poster, autoPlay = true }: ModernPlayerProps) => {
+const ModernPlayer = ({ src, poster, autoPlay = true, renditions }: ModernPlayerProps) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false); // User requested audio enabled by default
   const [showControls, setShowControls] = useState(true);
@@ -18,7 +28,29 @@ const ModernPlayer = ({ src, poster, autoPlay = true }: ModernPlayerProps) => {
   const [loadError, setLoadError] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const originalSrcRef = useRef<string>(src);
+  const hlsRef = useRef<Hls | null>(null);
+  // Refs so the quality subscription inside the setup effect never goes stale.
+  const srcPropRef = useRef(src);
+  srcPropRef.current = src;
+  const renditionsRef = useRef(renditions);
+  renditionsRef.current = renditions;
+  // Playback position captured right before a quality-driven source swap.
+  const pendingResumeRef = useRef<{ time: number; paused: boolean; muted: boolean } | null>(null);
+
+  // The actual file being played: original source or a preferred rendition.
+  const [activeSrc, setActiveSrc] = useState(() =>
+    pickRenditionSrc(src, renditions, getPreferredQuality())
+  );
+
+  useEffect(() => {
+    setActiveSrc(pickRenditionSrc(src, renditions, getPreferredQuality()));
+  }, [src, renditions]);
+
+  const applyPreferredQuality = useCallback((hls: Hls | null) => {
+    if (!hls) return;
+    // -1 lets hls.js adapt freely; otherwise lock to the closest level.
+    hls.currentLevel = pickHlsLevelIndex(hls.levels, getPreferredQuality());
+  }, []);
 
   const resetControlsTimeout = useCallback(() => {
     if (controlsTimeoutRef.current) {
@@ -54,21 +86,108 @@ const ModernPlayer = ({ src, poster, autoPlay = true }: ModernPlayerProps) => {
     video.addEventListener('timeupdate', handleTimeUpdate);
     video.addEventListener('error', handleError);
 
-    // Direct autoplay (branding/preroll removed)
-    if (autoPlay) {
-      try {
-        video.src = originalSrcRef.current || src;
+    // Set up the source (branding/preroll removed); autoplay only when enabled.
+    try {
+      const isHls = /\.m3u8($|\?)/i.test(activeSrc);
+
+      if (isHls && Hls.isSupported()) {
+        // HLS via hls.js so the preferred quality setting can pick the level.
         video.muted = true; // Mute so browsers allow autoplay
+        video.removeAttribute('src');
         video.load();
-        video.play().catch((err) => {
-          if (err.name !== 'AbortError' && err.name !== 'NotSupportedError') {
-            console.warn('Autoplay blocked/failed:', err);
+
+        const hls = new Hls();
+        hlsRef.current = hls;
+        hls.loadSource(activeSrc);
+        hls.attachMedia(video);
+
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          applyPreferredQuality(hls);
+          if (autoPlay) {
+            video.play().catch((err) => {
+              if (err.name !== 'AbortError' && err.name !== 'NotSupportedError') {
+                console.warn('Autoplay blocked/failed:', err);
+              }
+            });
           }
         });
-      } catch (err) {
-        console.warn('Autoplay error:', err);
+
+        hls.on(Hls.Events.ERROR, (_event, data) => {
+          if (!data.fatal) return;
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+            hls.startLoad();
+          } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+            hls.recoverMediaError();
+          } else {
+            setLoadError(true);
+          }
+        });
+      } else {
+        // Progressive source. When a quality switch just happened we restore
+        // the previous position/state instead of restarting from zero.
+        const resume = pendingResumeRef.current;
+        pendingResumeRef.current = null;
+
+        video.src = activeSrc;
+        video.muted = resume ? resume.muted : true;
+        video.load();
+
+        const startPlayback = () => {
+          if (resume) {
+            if (
+              resume.time > 0 &&
+              Number.isFinite(video.duration) &&
+              video.duration > 0
+            ) {
+              video.currentTime = Math.min(resume.time, Math.max(video.duration - 0.2, 0));
+            }
+            if (!resume.paused) {
+              video.play().catch((err) => {
+                if (err.name !== 'AbortError' && err.name !== 'NotSupportedError') {
+                  console.warn('Autoplay blocked/failed:', err);
+                }
+              });
+            }
+          } else if (autoPlay) {
+            video.play().catch((err) => {
+              if (err.name !== 'AbortError' && err.name !== 'NotSupportedError') {
+                console.warn('Autoplay blocked/failed:', err);
+              }
+            });
+          }
+        };
+
+        if (video.readyState >= 1) {
+          startPlayback();
+        } else {
+          video.addEventListener('loadedmetadata', startPlayback, { once: true });
+        }
       }
+    } catch (err) {
+      console.warn('Autoplay error:', err);
     }
+
+    // Re-apply the saved quality preference whenever it changes.
+    const unsubscribeQuality = subscribeToPreferredQuality(() => {
+      if (hlsRef.current) {
+        // HLS stream: lock/unlock the level directly.
+        applyPreferredQuality(hlsRef.current);
+        return;
+      }
+      // Progressive source: swap to the rendition matching the new preference.
+      const next = pickRenditionSrc(srcPropRef.current, renditionsRef.current, getPreferredQuality());
+      if (next !== activeSrc) {
+        const videoEl = videoRef.current;
+        if (videoEl) {
+          pendingResumeRef.current = {
+            time: videoEl.currentTime,
+            paused: videoEl.paused,
+            muted: videoEl.muted,
+          };
+        }
+        setActiveSrc(next);
+      }
+    });
 
     return () => {
       video.removeEventListener('play', handlePlay);
@@ -77,14 +196,17 @@ const ModernPlayer = ({ src, poster, autoPlay = true }: ModernPlayerProps) => {
       video.removeEventListener('error', handleError);
       // (ended listener removed with branding)
       if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
+      unsubscribeQuality();
+      hlsRef.current?.destroy();
+      hlsRef.current = null;
     };
-  }, [autoPlay, src]);
+  }, [autoPlay, activeSrc, applyPreferredQuality]);
 
   const togglePlay = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (videoRef.current) {
       if (videoRef.current.paused) {
-        if (!videoRef.current.src || videoRef.current.src.length === 0) {
+        if ((!videoRef.current.src || videoRef.current.src.length === 0) && !hlsRef.current) {
           console.warn("ModernPlayer: No video source to play.");
           return;
         }
@@ -121,6 +243,11 @@ const ModernPlayer = ({ src, poster, autoPlay = true }: ModernPlayerProps) => {
     resetControlsTimeout();
   };
 
+  // hls.js needs full control of the media element; native HLS (Safari/iOS)
+  // still relies on the src attribute.
+  const isHlsSrc = /\.m3u8($|\?)/i.test(activeSrc);
+  const useNativeSrc = !isHlsSrc || !Hls.isSupported();
+
   return (
     <div 
       className={styles.container} 
@@ -131,7 +258,7 @@ const ModernPlayer = ({ src, poster, autoPlay = true }: ModernPlayerProps) => {
     >
       <video
         ref={videoRef}
-        src={src}
+        src={useNativeSrc ? activeSrc : undefined}
         poster={poster}
         playsInline
         className={styles.video}

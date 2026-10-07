@@ -2,6 +2,7 @@ import Navbar from '@/components/layout/Navbar';
 import Sidebar from '@/components/layout/Sidebar';
 import VideoCard from '@/components/video/VideoCard';
 import { supabase } from '@/lib/supabase';
+import { createServerSupabaseClient } from '@/lib/supabaseServer';
 import { getLikedVideos } from '@/lib/videoService';
 import { CheckCircle2, Users, Play, Heart, Settings } from 'lucide-react';
 import AccountSettingsCard from '@/components/video/AccountSettingsCard';
@@ -50,7 +51,7 @@ export default async function ProfilePage({
     videos = await getProfileVideos(params.id);
   }
 
-  const { data: { user: authUser } } = await supabase.auth.getUser();
+  const { data: { user: authUser } } = await createServerSupabaseClient().auth.getUser();
   const isOwnProfile = authUser?.id === params.id;
 
   if (!profile) {

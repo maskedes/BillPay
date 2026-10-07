@@ -1,0 +1,34 @@
+# Dependencies
+node_modules
+
+# Build output
+.next
+out
+build
+
+# Vercel internals
+.vercel
+
+# Dashboard (separate project)
+dashboard
+
+# Server (separate deployment)
+server
+
+# Local env files
+.env*.local
+.env.local
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Misc
+.sixth
+.wrangler
+build.log
+dkim_body.json
+EMAIL_PASSWORDS.md
+ZOHOMAIL_SETUP.md
+zoho_zone.txt
+COLOR_PALETTES.md

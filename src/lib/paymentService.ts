@@ -1,6 +1,6 @@
 import { supabase } from './supabase';
 
-export const initiatePremiumPayment = async (amount: number = 3500) => {
+export const initiatePremiumPayment = async (amount: number = 19000) => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
     
@@ -9,12 +9,12 @@ export const initiatePremiumPayment = async (amount: number = 3500) => {
     }
 
     const { data: { session } } = await supabase.auth.getSession();
-    const { data, error } = await supabase.functions.invoke('create-pesapal-payment', {
+    const { data, error } = await supabase.functions.invoke('create-dodo-payment', {
       headers: {
         Authorization: `Bearer ${session?.access_token}`,
       },
       body: { 
-        amount: amount || 19000, 
+        amount: 19000, 
         description: 'Lumina Studio Premium Subscription',
         type: 'premium'
       }

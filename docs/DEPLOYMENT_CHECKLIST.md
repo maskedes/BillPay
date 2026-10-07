@@ -129,6 +129,58 @@ npx supabase db push
 # Paste into Supabase SQL editor and execute
 ```
 
+### 1b. Apply the Cloudflare Stream Live Migration
+```bash
+supabase db push --linked
+```
+> ⚠️ If prompted (401 Unauthorized), provide your Supabase **database password**:
+> ```bash
+> $env:SUPABASE_DB_PASSWORD="<your_db_password>"; supabase db push --linked
+> ```
+> Or paste the contents of `supabase/migrations/20260810000000_add_cloudflare_live.sql`
+> into the Supabase SQL editor and run it (adds `provider='cloudflare'` + `playback_url` column).
+
+### 1b2. Fix Stale Guest-Session Cleanup
+```bash
+# Same command — applies BOTH pending migrations:
+supabase db push --linked
+```
+> `supabase/migrations/20260810000100_allow_guest_session_cleanup.sql` grants `anon`
+> DELETE only for **stale guest sessions** (heartbeat >60s or offline), so phantom
+> "LIVE" cards get cleaned by the client. Active broadcasts are unaffected.
+>
+> To immediately purge currently-stale phantom streams, run in the Supabase SQL editor:
+> ```sql
+> DELETE FROM public.live_sessions
+> WHERE is_live = true
+>   AND last_heartbeat < (now() - interval '60 seconds');
+> ```
+
+### 1c. Required Environment Variables (Cloudflare Stream Live)
+These are **required** for the real-time kit to engage. Without them, the app
+gracefully falls back to the built-in PeerJS broadcaster.
+
+Add to BOTH `.env.local` **and** the Vercel project (Settings → Environment Variables):
+
+```env
+# Supabase service role (needed by ALL server API routes incl. /api/live/*)
+SUPABASE_SERVICE_ROLE_KEY=your_service_key
+
+# Cloudflare Stream Live — create API token with Stream:Edit at
+# https://dash.cloudflare.com/profile/api-tokens
+CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id
+CLOUDFLARE_API_TOKEN=your_cloudflare_api_token
+
+# Optional: only if your account has a custom customer code;
+# otherwise HLS playback uses videodelivery.net automatically.
+CLOUDFLARE_STREAM_CUSTOMER_CODE=
+```
+
+> **Note:** `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` are secrets. Do NOT
+> prefix with `NEXT_PUBLIC_`. When adding to Vercel CLI, run
+> `vercel env add CLOUDFLARE_API_TOKEN production` and paste the value directly
+> into the terminal prompt.
+
 ### 2. Deploy Code to Vercel
 ```bash
 # Option A: Via Git push

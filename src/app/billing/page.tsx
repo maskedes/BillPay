@@ -223,8 +223,8 @@ function BillingPageContent() {
       return;
     }
     try {
-      const { data, error } = await supabase.functions.invoke('create-pesapal-payment', {
-        body: { amount, currency, description, user_email: session.user.email }
+      const { data, error } = await supabase.functions.invoke('create-dodo-payment', {
+        body: { amount, currency, description, type: 'premium', user_email: session.user.email }
       });
       if (error) throw error;
       const redirectUrl = data.redirectUrl || data.redirect_url;

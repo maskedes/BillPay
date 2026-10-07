@@ -3,16 +3,16 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Home,
   Compass,
   Bell,
   CreditCard,
   Settings,
-  Upload,
   User,
-  TrendingUp,
-  Radio,
 } from 'lucide-react';
+import HomeIcon from '@/components/icons/HomeIcon';
+import UploadIcon from '@/components/icons/UploadIcon';
+import LiveIcon from '@/components/icons/LiveIcon';
+import TrendingIcon from '@/components/icons/TrendingIcon';
 import styles from './Sidebar.module.css';
 
 interface SidebarProps {
@@ -20,12 +20,12 @@ interface SidebarProps {
 }
 
 const navItems = [
-  { href: '/', label: 'Home', icon: Home },
-  { href: '/?sortBy=newest', label: 'Trending', icon: TrendingUp },
-  { href: '/live', label: 'Live', icon: Radio },
+  { href: '/', label: 'Home', icon: HomeIcon as any },
+  { href: '/?sortBy=newest', label: 'Trending', icon: TrendingIcon as any },
+  { href: '/live', label: 'Live', icon: LiveIcon as any },
   { divider: true },
   { section: 'Creator' },
-  { href: 'https://e-porn-dashboard.vercel.app', label: 'Creator Studio', icon: Upload },
+  { href: 'https://e-porn-dashboard.vercel.app', label: 'Creator Studio', icon: UploadIcon as any },
 ];
 
 export default function Sidebar(props: SidebarProps) {

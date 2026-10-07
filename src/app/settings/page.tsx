@@ -6,21 +6,29 @@ import React, { useEffect, useState } from 'react';
 import Navbar from '@/components/layout/Navbar';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { 
-  ChevronRight, User
+  ChevronRight, MonitorPlay, User
 } from 'lucide-react';
 import Link from 'next/link';
 import styles from './Settings.module.css';
 import { useRouter } from 'next/navigation';
+import {
+  getPreferredQuality,
+  setPreferredQuality,
+  VIDEO_QUALITY_OPTIONS,
+  VideoQuality,
+} from '@/lib/playbackQuality';
 
 export default function SettingsPage() {
   const { theme, toggleTheme } = useTheme();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [videoPreviews, setVideoPreviews] = useState(true);
+  const [videoQuality, setVideoQuality] = useState<VideoQuality>('auto');
 
   useEffect(() => {
     const savedPreviews = localStorage.getItem('video-previews') !== 'false';
     setVideoPreviews(savedPreviews);
+    setVideoQuality(getPreferredQuality());
     setLoading(false);
   }, []);
 
@@ -31,6 +39,11 @@ export default function SettingsPage() {
       window.dispatchEvent(new CustomEvent('video-previews-changed', { detail: videoPreviews }));
     }
   }, [videoPreviews, loading]);
+
+  const handleQualityChange = (quality: VideoQuality) => {
+    setVideoQuality(quality);
+    setPreferredQuality(quality);
+  };
 
   if (loading) return (
     <div className={styles.wrapper}>
@@ -97,7 +110,36 @@ export default function SettingsPage() {
               </div>
             </section>
 
+            {/* Playback Section */}
+            <section className={styles.section}>
+              <div className={styles.sectionHeader}>
+                <MonitorPlay size={20} />
+                <h2>Playback</h2>
+              </div>
 
+              <div className={styles.row}>
+                <div className={styles.info}>
+                  <h3>Video Quality</h3>
+                  <p>Preferred playback quality for videos and streams. Auto adjusts to your connection.</p>
+                </div>
+                <div className={styles.control}>
+                  <div className={styles.themeOptionsGrid} role="radiogroup" aria-label="Video quality">
+                    {VIDEO_QUALITY_OPTIONS.map((option) => (
+                      <button
+                        key={option.value}
+                        role="radio"
+                        aria-checked={videoQuality === option.value}
+                        title={option.hint}
+                        className={`${styles.themeOption} ${videoQuality === option.value ? styles.themeActive : ''}`}
+                        onClick={() => handleQualityChange(option.value)}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
 
             {/* Account Management Link */}
             <section className={styles.section}>

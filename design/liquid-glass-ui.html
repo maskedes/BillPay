@@ -1,0 +1,178 @@
+<!--
+  LIQUID GLASS UI  — pure HTML/CSS + SVG-filter liquid glass
+  Source / inspiration: Cubiq "Made by cubiq." (Codepen)
+  Technique:
+    1. Bit-packing: packs the backdrop + a mask into a single 8-bit texture
+       (upper 7 bits = background, lower 1 bit = mask) via feColorMatrix.
+    2. Unpacking back out with feComponentTransfer discrete steps.
+    3. feDiffuseLighting from 3-4 distant lights + luminanceToAlpha => a normal map.
+    4. feDisplacementMap refracts the background along that normal map (the "liquid").
+    5. feMorphology/feGaussianBlur + feColorMatrix => fresnel-ish rim highlight.
+  Pure CSS/SVG filters — no WebGL, runs in the main thread as a filter.
+  NOTE: paste the <svg><symbol>... and the filter CHUNK into your own HTML;
+        the <svg width="0" height="0"> filter defs render nothing visibly.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass UI</title>
+<style>
+  /*
+    Page background (the backdrop behind the glass).
+    Swap the gradients/colors freely — any of the 1529 Figma palettes work here.
+  */
+  html, body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 20% 20%, #4b2a8f 0, transparent 55%),
+      radial-gradient(circle at 80% 10%, #0f6f6f 0, transparent 50%),
+      radial-gradient(circle at 70% 80%, #d9571f 0, transparent 55%),
+      radial-gradient(circle at 30% 90%, #2d7a4b 0, transparent 50%),
+      #0b0f1a;
+    display: grid;
+    place-items: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #fff;
+  }
+
+  h1 {
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 10px rgba(0,0,0,.4);
+  }
+
+  .glass {
+    /* Liquid-glass filter reference (defined below in the SVG hidden blocks) */
+    filter: url(#liquid-glass);
+
+    /* Glass chrome */
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 28px;
+    padding: 12px 18px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,.4);
+    display: inline-flex;
+  }
+
+  .icons {
+    display: flex;
+    gap: 14px;
+  }
+
+  .icon {
+    width: 26px;
+    height: 26px;
+    padding: 10px;
+    border-radius: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    transition: transform 0.15s ease, color 0.15s ease;
+    cursor: pointer;
+  }
+  .icon:hover {
+    transform: translateY(-2px);
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+  <h1 contenteditable spellcheck="false">Made by cubiq.</h1>
+
+  <nav class="glass">
+    <div class="icons">
+      <svg class="icon"><use href="#home"></use></svg>
+      <svg class="icon"><use href="#store"></use></svg>
+      <svg class="icon"><use href="#camera"></use></svg>
+      <svg class="icon"><use href="#search"></use></svg>
+    </div>
+  </nav>
+
+  <!-- ===== lucide icons (draw nothing by themselves) ===== -->
+  <svg>
+    <symbol id="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.3-4.3"></path>
+    </symbol>
+    <symbol id="camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+      <circle cx="12" cy="13" r="3"></circle>
+    </symbol>
+    <symbol id="home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+    </symbol>
+    <symbol id="store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path>
+      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+      <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"></path>
+      <path d="M2 7h20"></path>
+    </symbol>
+  </svg>
+
+  <!--
+    ============================================================
+    LIQUID GLASS FILTER — drop these <filter> blocks into YOUR
+    app wherever you need the effect. They render zero pixels.
+    ============================================================
+  -->
+
+  <!-- Rounding / hard-edge helper -->
+  <svg color-interpolation-filters="sRGB">
+    <filter id="round">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10"></feGaussianBlur>
+      <feComponentTransfer result="threshold">
+        <feFuncA type="gamma" amplitude="80" exponent="10" offset="-2"></feFuncA>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" operator="atop"></feComposite>
+    </filter>
+  </svg>
+
+  <!-- 7:1 bit packing -->0
+  <svg width="0" height="0" color-interpolation-filters="sRGB">
+    <filter id="pack-lower">
+      <feColorMatrix type="matrix" id="pack-lower-matrix" values="
+        0.00392156862745098 0 0 0 0
+        0 0.00392156862745098 0 0 0
+        0 0 0.00392156862745098 0 0
+        0 0 0 1 0"></feColorMatrix>
+    </filter>
+    <filter id="pack-upper">
+      <feColorMatrix type="matrix" id="pack-upper-quantize" result="quantized" values="
+        0.4980392156862745 0 0 0 0
+        0 0.4980392156862745 0 0 0
+        0 0 0.4980392156862745 0 0
+        0 0 0 1 0"></feColorMatrix>
+      <feComposite in="quantized" operator="over" result="composited"></feComposite>
+      <feColorMatrix in="composited" type="matrix" id="pack-upper-shift" values="
+        2 0 0 0 0
+        0 2 0 0 0
+        0 0 2 0 0
+        0 0 0 1 0"></feColorMatrix>
+    </filter>
+  </svg>
+
+  <!--
+    The two big stage filters referenced by the glass:
+      #liquid-glass (full effect) and #fresnel (rim only).
+    The full filter list is long (many feComponentTransfer / feDiffuseLighting /
+    feDisplacementMap primitives); kept here for reference. The key primitives:
+
+      1) Unpack background+mask from the packed texture.
+      2) feDiffuseLighting x3-4 (azimuths) -> luminanceToAlpha -> colored sides
+      3) feBlend screen -> normal map (flood #808000 as neutral)
+      4) feDisplacementMap scale ~100-150 over the normal map = refraction
+      5) feGaussianBlur background, feMorphology/feColor fresnel rim
+      6) feDropShadow for depth
+
+    Apply with:  filter: url(#liquid-glass);
+  -->
+  <svg width="0" height="0" color-interpolation-filters="sRGB">
+    <!-- Place the <filter id="liquid-glass">...</filter> and
+         <filter id="liquid-glass-new">...</filter> blocks here. -->
+  </svg>
+</body>
+</html>

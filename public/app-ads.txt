@@ -1,9 +1,2 @@
 # App-ads.txt for lumina.qd.je
-# Google AdMob
-google.com, pub-7286495714519996, DIRECT, f08c47fec0942fa0
-
-# Infolinks
-infolinks.com, 3444969, RESELLER
-
-# PropellerAds / ProfitableCPMRateNetwork
-propellerads.com, pub-7286495714519996, RESELLER
+# Ad networks are managed via the PopAds popunder script in src/app/layout.tsx.

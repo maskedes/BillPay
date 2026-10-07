@@ -38,7 +38,7 @@ function Pagination({ currentPage, totalPages, currentSort, currentCategory, cur
 }) {
   if (totalPages <= 1) return null;
 
-  // Show up to 7 page buttons: [1] ... [4] [5] [6] ... [N]
+  // Smart page range: show up to 7 buttons with ellipsis
   const pages: (number | 'ellipsis')[] = [];
   const maxVisible = 7;
   
@@ -57,24 +57,24 @@ function Pagination({ currentPage, totalPages, currentSort, currentCategory, cur
   }
 
   return (
-    <div className={styles.pagination}>
+    <nav className={styles.pagination} aria-label="Pagination">
       <Link
         href={buildPageUrl(currentPage - 1, currentSort, currentCategory, currentQuery, currentType)}
-        className={`${styles.pageBtn} ${currentPage <= 1 ? styles.pageBtnDisabled : ''}`}
-        aria-disabled={currentPage <= 1}
-        style={currentPage <= 1 ? { pointerEvents: 'none' } : undefined}
+        className={`${styles.pageBtn} ${styles.pageArrow} ${currentPage <= 1 ? styles.pageBtnDisabled : ''}`}
+        aria-label="Previous page"
       >
-        ‹ Prev
+        ‹
       </Link>
 
       {pages.map((p, i) =>
         p === 'ellipsis' ? (
-          <span key={`ellipsis-${i}`} className={styles.pageBtn} style={{ background: 'transparent', border: 'none', cursor: 'default' }}>…</span>
+          <span key={`ellipsis-${i}`} className={styles.pageEllipsis}>…</span>
         ) : (
           <Link
             key={p}
             href={buildPageUrl(p, currentSort, currentCategory, currentQuery, currentType)}
             className={`${styles.pageBtn} ${p === currentPage ? styles.pageBtnActive : ''}`}
+            aria-label={`Page ${p}`}
           >
             {p}
           </Link>
@@ -83,13 +83,12 @@ function Pagination({ currentPage, totalPages, currentSort, currentCategory, cur
 
       <Link
         href={buildPageUrl(currentPage + 1, currentSort, currentCategory, currentQuery, currentType)}
-        className={`${styles.pageBtn} ${currentPage >= totalPages ? styles.pageBtnDisabled : ''}`}
-        aria-disabled={currentPage >= totalPages}
-        style={currentPage >= totalPages ? { pointerEvents: 'none' } : undefined}
+        className={`${styles.pageBtn} ${styles.pageArrow} ${currentPage >= totalPages ? styles.pageBtnDisabled : ''}`}
+        aria-label="Next page"
       >
-        Next ›
+        ›
       </Link>
-    </div>
+    </nav>
   );
 }
 

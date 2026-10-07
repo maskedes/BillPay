@@ -1,0 +1,9 @@
+$ORIGIN lumina.qd.je.
+$TTL 3600
+@ IN NS dns1.digitalplat.org.
+@ IN NS dns2.digitalplat.org.
+@ IN MX 10 mx.zoho.com.
+@ IN MX 20 mx2.zoho.com.
+@ IN MX 50 mx3.zoho.com.
+@ IN TXT "v=spf1 include:zohomail.com ~all"
+_dmarc IN TXT "v=DMARC1; p=quarantine; sp=quarantine; rua=mailto:maskedes@lumina.qd.je; ruf=mailto:maskedes@lumina.qd.je;"

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chromatic Glass Capsule</title>
+<style>
+  :root {
+    --glass-frost: 0.1;
+    --glass-saturation: 1.2;
+    --filter-id: url(#glass-filter);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 200vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    color: white;
+    background: url(https://images.unsplash.com/photo-1551384963-cccb0b7ed94b?q=80&w=3247&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D) center / cover;
+    overflow: auto;
+  }
+
+  .liquidglass {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%);
+    z-index: 1;
+    width: 340px;
+    background: hsl(0 0% 0% / var(--glass-frost, 0));
+    -webkit-backdrop-filter: var(--filter-id) saturate(var(--glass-saturation, 1));
+    backdrop-filter: var(--filter-id) saturate(var(--glass-saturation, 1));
+    box-shadow:
+      inset 0 0 2px 1px lab(100% 0 0 / .35),
+      inset 0 0 10px 4px lab(100% 0 0 / .15),
+      inset 0 4px 16px lab(5.32203% 1.61424 -5.88284 / .0509804),
+      inset 0 8px 24px lab(5.32203% 1.61424 -5.88284 / .0509804),
+      inset 0 6px 56px lab(5.32203% 1.61424 -5.88284 / .0509804);
+    border-radius: 9999px;
+    height: 140px;
+    pointer-events: none;
+  }
+
+  .glass-surface__filter {
+    pointer-events: none;
+    opacity: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+</style>
+</head>
+<body>
+
+  <div class="liquidglass">
+    <svg class="glass-surface__filter" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glass-filter-r-b" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+          <feImage
+            x="0" y="0" width="100%" height="100%"
+            preserveAspectRatio="none" result="map"
+            href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApQAAAIdCAYAAACDcO0sAAAQAElEQVR4Aey9iZrcOo+k7bdnZjSewv0K9TgkJwVBFEJpTZVVdM6zeQYVKmHZolmZw+/z9f/+w69fv34rgN8W//AP//Db4t/9u3/328e///f/flv8h//wH35b/Mf/+B9/W/yn//Sfflv85//8n3/7+C//5b/8tviv//W//rb4b//tv322+O///b//9vE//sf/+G3xP//n//zt4x//8R9//6OL//X//zO3jH/8x3/8/+Ms/uu//uPv3fynf/qn3zv627/9j/y6uw2dnfP7v9PzN/a2/5Pe3tvbsz97Yu/+2N7/z63/P9j+/w/spv+f/tvt/+69f3/6/7nG///v//v/H+P/8/+M/8f/Z8D+989e/6z/7v2d//9n/e9+f+e/fazfb/9n/3/n/2P8PPz0R3V+5/9fz8Nf7/+3+mcWnyf/ev/3teH7z/q9k/3Zvv+vr5nl//vr+f3/eRuf/N9f5987/+/7of7/PZ/vr/s9vL9///k9b/93fN+zfb3+vpzT/v/P/fv9/uv19/v5/379/87+vv8n+/v+f2eP/v/vd//+/vve7vP7/P+3Pf7+v2c+v7/eM+e//v6f/58X9+f5/z0+v7+TZ7+erv7fnr7f35+u/2+v6/fv87v+/vO/v+fn5/P3/5/f7Ne3r/ft5/r8/n6vX9/n88f39/P6/Vz3+nz8/n5/+/4/f+///9/8/97v9/frf7/f5fX7+/v9vb5/f9O3+/392v6/P9+n7/t7f39fz+fv7/35e356/Pn/fn5f/73vv//+f73/P+v9+/26P/f++1x3+/z+/7+/j7/v+fHz+/n5fv7f+9/z5v3e1kf3+e3tfR/f7+P//+u///n///3fv+/nz33/Pz8v+f3/9rw/nzff/v3/dt/+/37t9/f0/pub+/+9/6/nz/v9/fz1vb6/39/fH8/f3/v7v3+/v9/v5f7/f7///9f3z+fn5/T69/r8e/3z//0+f7+z0/f7/P9+v9+fn7/Xi/P7+nX+//z9//+8/5/f9/+/v1/fvz+x/f+9+n7//+v+f9++/f3///9v+337+/P9//v6f3+ff63u/v3/f+7//r8/L5fn9/v9/3f7/1/fN8P3/f/09Px/v+///z9u378/v4/d95v/9/7/L/9nzv6+f2/fn7/ff++/3sv3/P56fP9+f39/n5+/n6f+575Pn9/f5/H57/f7+7ze/3/ft9+f3/vvef7/v4/Pv/f/7/f+9+X3eP3e/7/ed7+/v2/P6/f7+vZfp/eX33/uf7/v3+/7/P/9fb7+/d9/n7+X3/Pj9/f5/fXv+/1/n/e/58////5+n/f9/3/fv3/f5+f3/+vz2v7+f35/b5/fv5/f752v7+9+vv5+fv9/f///1e/b6/P7+/f9/31+v3+3+/v5/Pv58f3+v/tef39/z+//x8e/+/6fN9e/7+/L8+X3+///z+fv7+/v9/f7+/r+1+7/f9/v7//X7+3z+vv7fr//P7//15e/v//f39/v5/P9/3fP9/fn7/Pj6+/7f/+/v9/no/s/v29Pv4/fuf9+vv+f9+vr+/X9+fn9/t7fv7+3v+/v3+fz/eP53/3+v3//25/P7/f1/Pn/fz/P/9/Pz///3f4/P6/Pt9en9/37e3z7/P9fXf7/P9/f3+vx9P3+f3/fh+/79/P2n/78/fy/P7+/d9+/z9/fv7/v7/f69v7+Pv5/P7+f/7+f3+/P1+3/7/fh//f9+fP3/7/v89/x6e/X/v17eXr+/05/39/f/7+f37f/P7/fv5/Hx8/v+v39/fv7/fv6/v3/3/5/nz+fv3+Pz9+/v39/v334+fP7/vz9/X7+37+P3///x5/P9+f7/f98+33//v4+fv39+f5+P/fn6/P3fP98f5/f9/f7/v19/n+/3+//9/f7+f/9///o8/f/z+7t9/z8+/78/36//v7+/3+f3+/Pz9/P7+fz9+fP7+D+fP3//fnu/P9+/37/fv3/fb+/33/fv9//X9+f3+3f7//9/v2/f3/ff8/fw8ePz8/e+/T7/z+/36////3+9+/vz7/P37+P/+T/f6+ff5+f7+/y8+/z+f7/fv7+/v99/f3+/35/vv+/f7///v6+fv3/fv+/P7+/r5/fn+/vz7/f7+/v36+fz9///78fPx/v3//n9vz9+ff6/X3+/X9+f7+3/7+vv3+v2+///+/f3+fT9+/v9e3f+/v////5+fz/v3/+vz7/f3+v////+/v8/f7+3v6/vv//x/f17/3//v7+/P9+f3//3v7/f5/f7vvv/v5+f39+/7+f5+ef/+f3++f7+/V+vv5+/v9+/1/f3+//3/v+fnx+P7+P3+/v9ff37+/v9/P7+/n7+/v7/r9/fz+/f9+/v69/T7/fv3+9/9/f79/P3+v/9+ffv79fv7/f3+9f7+/3//f3/+/X9+fv9/37/v3+/3+/v9/f3//b9/f3+/v9+/9+/X+7v/3f7///7v/ev//vz/v9/f2+/3+/37+/3+ef3+Of9+/v6+v39fP7+/n9+f3+fv1/v3+/v7/v////338+P7+/v3+v9+/v9/f3+/39/f3//f3+/v6f39/f3+/f3+fn7+//19f3+f3+//r8/v79/Pv79/f4fPz8/33/f3+/f7/f38+f7+/3/f7+fv9/f39/f/8+f7+/v3+/v4+//9/fv7+fr7/f7+/v3/f39/f3+vn5/f3+/f3+/f3+fn7+Pf39/f29///16/f7+/v9/f3//f4+/v4+fv6/f3+/3+f3+/f3//fx7/f7+/f7+/v3+/f4+fv7/+/37+/v7+fv9/f3+/f39/fv5/+/3+/v7/v7+/v7+v3+/v39/f3+//3+/f7+/v3+vn3+//79/f39//z9/f3+/v3+/v3+fn9/f3+/v3+v36+/v7+/v3+/f3+/37+/v7+f39f7+/f3+//+/3///v7+PP7+//t9/H9/f3+//3//r9/f3+//3+/v7/f3+f1/v7/v3+f3+/z/f/7/fv9+/v7+/v3+/v7+33+/b9/fv5/f7+/v6/f7+/3+b9/f39/f3+/0/f3+/f3+///3/vn7+33+fv3+/v3+//P7+/v7+t/39/f39/v1/v7+/3+9/v9/f3+//3+/v1+f37+///9//2+f39/f7+/v6+/v3+v7+/v+9/v///f/n735/v3+/v3///98/f3+/v7+f7v3+//3//37+/v3+/f3+/z+v7+/v3+//3+ez+/n7+f3+/f3+/3/fv7+/v6+f7+/v3/+/v69/f3+/v7+vn7+/v5+//+f/9/f3+/v3+/v7+v3+/v3+/vw9+/v7+v3+/v7+fn7+/t/fn+/v7+///v/9+/v9/f3+/v7+/v7+/v7+/P7+/3+v3+/v3+/v3+/v9/Y+/f7+/v3+/v7///z+/v7+fv7+/v4+//3+/v7+/v3+#f3+/f7+/v3+/v9/f8+/v7/f3//2/f3+f3+/v7+//3+/v7+/v7+/n9/f3+/f7+/v3+/v4+P99/f39/f3+//7+fv7//f7+v//7+/v7+fn7+/v7+/v7+//f9/f3+/v7/+/3+/v7+/v7+///+/v7+//7+/v7+/v/79/f3+/f7+/v1+/v3+/v///7+V/75+/v34+b+/P7+/f7+fv3+/3/v39/f3///v7+//v7+/v//9/f3+/v7+/v3+/v9//3+/v7+//v3+/v3+/v70+/v3+v3+/v3+v3+/v36+/v/+7///v7+/v3+/v1+/v7+/7/f3+/v7+/v7+/v7+fv9+/v7+//H9+f3+/v7+/v3+/v7+/v77/P7+/f9+/v7+/v3+/v7+/v9+/v7+v3+/d3+/v7+/v7+v3+/v3+/v//v7+/v3+/v39/APf7+/v3+/v7+/v7+/v//7+/v7//34+/v3+/v3+/v7+//v7+/f7+/v3+/v7+/v3+/v7+/v3+3+/v9/f3+/v7+/v7+/v3+/t9+/v3+/v7+/v3+/v5+/v7+fv0+/v3+/v4+/v4+v3+/d+/v39+/v7+fv7+/j7/f3+/X+/v7+fn7/f//9+f39+fv9+/v7+e/3+/v3+z/+v//4+v0+/v3+/v7+fv7+/f7+/v7+/v9//f3+/v3/v7+/v3+/v4+/v7+/v7+fv7+/v7+f/3+/f39+fv9+/v7+v/+/P7+/v7+/v7+v/+z/fz+/v9///7+/v7+fv7+/v7+//7//f7+v/v8/Pv7+v13+/v3+v/+/v3+/n7+/v7+v7+/v7+//v3+/v3+/v3+v3+/v3+//f7+fn9+/v3+/v7+/f3+/v3+/v1+v3+/v76//v7+/v2+/v7+/v6+//7+/v7+fv7+/v7+//v1+/v3+/v7+/v7+/v3+//t+/v3+i/7+/v7+/v7+/9/3+/f4+/v3+/v3+//v3+///v3+/v9+/v3+/v9+f3+/v3+/vjd+/v3+///v3+/v3+v3+/v3+//v3+/v3+/v3+/v3+2+/v3+///v3+v3+/v3+//v3+/v3+///v9+/v3+/v3+///7+/v3+v3+/v3+///f39+fv9+/V+/v3+/v51+/v3+//v3+/v5+v3+/v3+/v3+v3+/v9+f3+///f3+/v1+/v3+L+/v7+/v1+/v3+/v4+/v4+v3+39+/v3+/v9+f3+/v3+/v3+/v2+/v7+/vX+/v3+/v8+/v3+/v3+/v3+/v3+/v3+///t+/v3+/v3+/vz+/v3+P/v39+/v3+/r/v7+/v7+fv7+//3+/v7+fv7+/v7+/v3+/v3+/v3+fv7///v2+/v3+/v3+/v3+/v5+/v7+/v3+/v3+7+/v3+///f7+/v3+/v3+/v3+/v9+f3+/v3+v3+/v3+/v1+P39+/v3+/v3+/v6+fv3+/v3+//3+/vn+fv4+/v4+/v3+8f7+/v3+/v7+n7+/v3+/v3+//7+/v3+/v3+/v3+/j5+/v3+/v3+/v3+/v9+//f3/v3+/v0+fH+/v3+/v8+/v3+vX7+/v3+/v7+/v3+/v7+//v3+/v3+/v3+/v7+/v3+/v7+///f3+/v3+/v3+/v7+/v3+/v3+//v5+/v3+/v3+/v3+/v9+f3+/v7+/v3+v3+/v7+/v7+/v3+v3+/v7+//v3+/v3+/v9+/v3+/v2+/v3+/v3+/v3+/D9+/v3+/v3+/v3+/v3+//v3+/v3+/v7+/v3+snX+/f7+/v3+/v3+/v3+/v3+///v3+/v0/vkav3+/v3+/v3+/v3+/////f3+/v3+/v3+/v7+/v3+v3+/v6+./v3+/v3+///77+/v7+/v3+/v3+/v+2+/v9+/v1+v0+fv3+/v7+/v8+/v7+/v7+/v7+/v3+/v3+/v3+/v7+/v6+fv3+/v3+/v7+/v3+//f3+/v3+/v3+/v7+/v0+fX+/v3+/v3+//v3+2+/v3+/v8+fv3+///v3+/v3+v0+fM+//v3+/v3+/v3+//f3+/v7+/v3+/v7+/v3+/v3+/v7+//v1+/v3+/v3+/v7+//v3+/v7+//v3+/v3+/v7+/v7+2+mfv3+/v3+/v3+/v1+v3+/v3+/v7+/v7+/v3+/v9+f3+v3+/v3+/v3+//v9+/v7+v3+/v3+/v7+/v3+v3+/v7+/v7+//v3+2/v1+/v7+v3+/v3+//v3+2/v1+///v3+/v3+/v3+/v3+3v+/v7+/v3+/v3+/v3+/v7+/v3+/v3+/v9+//7+/v3+/v7+/v3+/v7+/v3+/v6/3+/v6+//v3+/v6+//v7+/v7+//3+/f7+v3+/v7+//z3+v3+/v3+/v7+/v3+v3+/v9+//7+/v3+//v3+/v7+//v3+/v3+//v3+/v7+v3+/v8+v3+/v3+//v1+/v3+/v7+/v7+v3+/v9+//v3+/v7+/v7+//3/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module/module:module" />
+          <feDisplacementMap in="SourceGraphic" in2="map" id="redchannel" result="dispRed" scale="-20" xChannelSelector="R" yChannelSelector="G" />
+          <feColorMatrix in="dispRed" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
+          <feDisplacementMap in="SourceGraphic" in2="map" id="greenchannel" result="dispGreen" scale="-24" xChannelSelector="R" yChannelSelector="G" />
+          <feColorMatrix in="dispGreen" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green" />
+          <feDisplacementMap in="SourceGraphic" in2="map" id="bluechannel" result="dispBlue" scale="-28" xChannelSelector="R" yChannelSelector="G" />
+          <feColorMatrix in="dispBlue" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue" />
+          <feBlend in="red" in2="green" mode="screen" result="rg" />
+          <feBlend in="rg" in2="blue" mode="screen" result="output" />
+          <feGaussianBlur in="output" stdDeviation="3" />
+        </filter>
+      </defs>
+    </svg>
+  </div>
+
+  <h1>Chromatic Glass Capsule</h1>
+</body>
+</html>

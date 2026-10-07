@@ -3,7 +3,7 @@ import Sidebar from '@/components/layout/Sidebar';
 import VideoCard from '@/components/video/VideoCard';
 import { getVideos, getVideoById } from '@/lib/videoService';
 import { CheckCircle2 } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { createServerSupabaseClient } from '@/lib/supabaseServer';
 import Tags from '@/components/ui/Tags';
 import Link from 'next/link';
 import ViewTracker from '@/components/video/ViewTracker';
@@ -19,15 +19,75 @@ import styles from './VideoDetail.module.css';
 
 export const dynamic = 'force-dynamic';
 
+export async function generateMetadata({ params }: { params: { id: string } }) {
+  const video = await getVideoById(params.id);
+  if (!video) return {};
+  
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://lumina.qd.je';
+  const title = video.caption || 'Untitled Video';
+  const description = video.caption || `Watch this video on Lumina Pornz`;
+  
+  // Ensure thumbnail URL is absolute and has a fallback
+  let thumbnailUrl = video.thumbnail_url || '';
+  if (thumbnailUrl && !thumbnailUrl.startsWith('http')) {
+    thumbnailUrl = `${siteUrl}${thumbnailUrl.startsWith('/') ? '' : '/'}${thumbnailUrl}`;
+  }
+  // Fallback thumbnail if none exists
+  if (!thumbnailUrl) {
+    thumbnailUrl = `${siteUrl}/default-thumbnail.jpg`;
+  }
+  
+  return {
+    title: `${title} | Lumina Pornz`,
+    description: description,
+    openGraph: {
+      title: title,
+      description: description,
+      images: [thumbnailUrl],
+      type: 'video.other',
+      url: `https://lumina.qd.je/video/${params.id}`,
+      site_name: 'Lumina Pornz',
+      locale: 'en_US',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: title,
+      description: description,
+      images: [thumbnailUrl],
+      site: '@LuminaPornz',
+    },
+  };
+}
+
 const formatCount = (num: number) => {
   if (num >= 1000000) return (num / 1000000) % 1 === 0 ? (num / 1000000) + 'm' : (num / 1000000).toFixed(1) + 'm';
   if (num >= 1000) return (num / 1000) % 1 === 0 ? (num / 1000) + 'k' : (num / 1000).toFixed(1) + 'k';
   return num;
 };
 
+function generateVideoSchema(video: any) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    'name': video.caption || 'Untitled Video',
+    'description': video.caption || '',
+    'thumbnailUrl': video.thumbnail_url || '',
+    'contentUrl': video.video_url,
+    'embedUrl': `${process.env.NEXT_PUBLIC_APP_URL || 'https://lumina.qd.je'}/video/${video.id}`,
+    'uploadDate': video.created_at,
+    'duration': video.duration ? `PT${Math.floor(video.duration / 60)}M${Math.round(video.duration % 60)}S` : undefined,
+    'interactionCount': video.views_count || video.likes_count || 0,
+    'author': {
+      '@type': 'Person',
+      'name': video.profiles?.username || 'Anonymous'
+    }
+  };
+}
+
 export default async function VideoDetailPage({ params }: { params: { id: string } }) {
   const video = await getVideoById(params.id);
   const { videos: relatedVideos } = await getVideos();
+  const supabase = createServerSupabaseClient();
   const { data: { user } } = await supabase.auth.getUser();
   const isOwner = user?.id === video?.user_id;
   
@@ -36,6 +96,8 @@ export default async function VideoDetailPage({ params }: { params: { id: string
     : { data: null };
     
   const canWatch = !video?.is_premium || isOwner || viewerProfile?.is_premium;
+
+  const videoSchema = video ? generateVideoSchema(video) : null;
 
   if (!video) {
     return (
@@ -54,6 +116,12 @@ export default async function VideoDetailPage({ params }: { params: { id: string
 
   return (
     <div className={styles.wrapper}>
+      {videoSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
+        />
+      )}
       <Navbar />
       <Sidebar />
       <ViewTracker videoId={params.id} />
@@ -73,6 +141,7 @@ export default async function VideoDetailPage({ params }: { params: { id: string
                   <ModernPlayer 
                     src={video.video_url} 
                     poster={video.thumbnail_url || undefined}
+                    renditions={video.renditions}
                     autoPlay
                   />
                 )
@@ -117,6 +186,7 @@ export default async function VideoDetailPage({ params }: { params: { id: string
                 videoId={params.id} 
                 creatorId={video.user_id}
                 initialLikes={video.likes_count} 
+                initialComments={video.comments_count}
                 isOwner={isOwner}
                 onDelete={async () => {
                    'use server'
