@@ -14,7 +14,7 @@ const POPULAR_TAGS = [
 export default function TagCloud() {
   return (
     <div className={styles.container}>
-      <h3 className={styles.title}>Popular Tags</h3>
+      <h2 className={styles.title}>Popular Tags</h2>
       <div className={styles.cloud}>
         {POPULAR_TAGS.map((tag) => (
           <Link key={tag} href={`/?q=${encodeURIComponent(tag)}`} className={styles.tag}>

@@ -57,9 +57,10 @@ export default function RealtimeVideoGrid({ initialVideos, currentCategory, curr
 
   return (
     <>
-      {videos.map((video) => (
+      {videos.map((video, i) => (
         <VideoCard 
           key={video.id}
+          priority={i === 0}
           id={video.id}
           thumbnail={video.thumbnail_url || ''}
           videoUrl={video.video_url}

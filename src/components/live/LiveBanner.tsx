@@ -168,7 +168,7 @@ export default function LiveBanner({ initialSessions }: LiveBannerProps) {
                 {(session.provider === 'peerjs' || session.provider === 'realtimekit') && (
                   <div className={styles.thumbPlaceholder}>
                     {session.thumbnail_url ? (
-                      <img src={session.thumbnail_url} alt={session.title} className={styles.thumbImg} />
+                      <img src={session.thumbnail_url} alt={session.title} className={styles.thumb} width={360} height={640} />
                     ) : (
                       <LiveIcon size={48} />
                     )}
@@ -177,7 +177,7 @@ export default function LiveBanner({ initialSessions }: LiveBannerProps) {
 
                 {/* HLS with thumbnail */}
                 {session.provider !== 'peerjs' && session.provider !== 'realtimekit' && session.thumbnail_url && (
-                  <img src={session.thumbnail_url} alt={session.title} className={styles.thumbImg} />
+                  <img src={session.thumbnail_url} alt={session.title} className={styles.thumb} width={360} height={640} />
                 )}
 
                 <span className={styles.liveTag}>
@@ -200,7 +200,7 @@ export default function LiveBanner({ initialSessions }: LiveBannerProps) {
                 <div className={styles.cardMeta}>
                   <span className={styles.avatar}>
                     {session.profiles?.avatar_url ? (
-                      <img src={session.profiles.avatar_url} alt="" />
+                      <img src={session.profiles.avatar_url} alt="" width={26} height={26} />
                     ) : (
                       <LiveIcon size={14} />
                     )}
@@ -272,7 +272,7 @@ export default function LiveBanner({ initialSessions }: LiveBannerProps) {
               <div className={styles.watchMeta}>
                 <span className={styles.avatar}>
                   {selected.profiles?.avatar_url ? (
-                    <img src={selected.profiles.avatar_url} alt="" />
+                    <img src={selected.profiles.avatar_url} alt="" width={26} height={26} />
                   ) : (
                     <LiveIcon size={14} />
                   )}

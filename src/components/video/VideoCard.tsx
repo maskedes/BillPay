@@ -21,6 +21,7 @@ interface VideoCardProps {
   contentType?: 'video' | 'image' | 'account';
   isPremium?: boolean;
   variant?: 'standard' | 'compact';
+  priority?: boolean;
 }
 
 function VideoCard({
@@ -37,7 +38,8 @@ function VideoCard({
   videoUrl,
   contentType = 'video',
   isPremium = false,
-  variant = 'standard'
+  variant = 'standard',
+  priority = false
 }: VideoCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [hoverPreviewsEnabled, setHoverPreviewsEnabled] = useState(true);
@@ -117,7 +119,7 @@ function VideoCard({
             className={styles.thumbnail}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             referrerPolicy="no-referrer"
-            priority={false}
+            priority={priority}
           />
         ) : (
           <div className={styles.thumbnailPlaceholder}>
@@ -135,7 +137,7 @@ function VideoCard({
       <h3 className={styles.title} title={displayTitle}>{displayTitle}</h3>
       <div className={styles.meta}>
         <span className={styles.author}>{author || 'Anonymous'}</span>
-        {verified && <img src="/verified-badge.png" alt="Verified" className={styles.verifiedBadge} />}
+        {verified && <img src="/verified-badge.png" alt="Verified" className={styles.verifiedBadge} width={12} height={12} />}
         <span className={styles.dot}>·</span>
         <span>{formatViews(views)} views</span>
       </div>

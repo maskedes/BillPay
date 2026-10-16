@@ -22,7 +22,7 @@ export default function Footer() {
         <div className={styles.grid}>
           <div className={styles.column}>
             <div className={styles.logoContainer}>
-              <img src="/logo.png" alt="Lumina Logo" className={styles.logoImage} />
+              <img src="/logo.png" alt="Lumina Logo" className={styles.logoImage} width={50} height={50} />
               <span className={styles.logoText}>Lumina Pornz</span>
             </div>
             <p className={styles.tagline}>Porn Entertainment.</p>

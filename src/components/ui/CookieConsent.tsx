@@ -43,7 +43,7 @@ export default function CookieConsent() {
           <p className={styles.description}>
             We use cookies to enhance your experience, analyse traffic, and serve personalised 
             content. You can choose which cookies to allow.{' '}
-            <Link href="/cookies" className={styles.link}>Learn more</Link>
+            <Link href="/cookies" className={styles.link}>Read our Cookie Policy</Link>
           </p>
         </div>
         <div className={styles.actions}>

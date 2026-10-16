@@ -37,7 +37,7 @@
 }
 
 .liveBanner {
-  background: var(--accent);
+  background: var(--accent-deep);
   color: white;
   padding: 8px 0;
   margin-bottom: 28px;

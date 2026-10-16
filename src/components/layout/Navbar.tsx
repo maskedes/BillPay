@@ -258,7 +258,7 @@ function NavbarContent() {
             <Menu size={24} />
           </button>
           <Link href="/" className={styles.logo}>
-            <img src="/favicon.svg" alt="Lumina Logo" className={styles.logoImage} />
+            <img src="/favicon.svg" alt="Lumina Logo" className={styles.logoImage} width={40} height={40} />
             <span className={styles.logoText}>LUMINA</span>
           </Link>
 
@@ -416,6 +416,8 @@ function NavbarContent() {
                     alt={countryCode} 
                     className={styles.settingsFlagBadge}
                     title={`Region: ${countryCode}`}
+                    width={14}
+                    height={14}
                   />
                 )}
               </button>
@@ -430,7 +432,7 @@ function NavbarContent() {
           <div className={styles.drawer} onClick={(e) => e.stopPropagation()}>
             <div className={styles.drawerHeader}>
               <Link href="/" className={styles.logo} onClick={() => setShowDrawer(false)}>
-                <img src="/favicon.svg" alt="Lumina Logo" className={styles.logoImage} />
+                <img src="/favicon.svg" alt="Lumina Logo" className={styles.logoImage} width={40} height={40} />
                 <span className={styles.logoText}>Lumina Pornz</span>
               </Link>
               <button 
@@ -532,6 +534,8 @@ function NavbarContent() {
                        src={getFlagUrl(countryCode)} 
                        alt={countryCode} 
                        className={styles.settingsFlag}
+                        width={20}
+                        height={15}
                      />
                    )}
                 </div>

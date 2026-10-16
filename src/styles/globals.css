@@ -12,6 +12,8 @@
   --glass:         rgba(255,255,255,0.04);
   --glass-border:  rgba(255,255,255,0.08);
   --accent:        #e63461;
+  --accent-deep:   #c81e4e;
+  --accent-bright: #f04b74;
   --accent-dim:    rgba(230,52,97,0.18);
   --accent-rgb:    230,52,97;
   --accent-hover:  #ff4575;
@@ -117,7 +119,7 @@ body::before {
 
 /* ─── PREMIUM BUTTONS ─── */
 .premium-btn {
-  background: var(--accent);
+  background: var(--accent-deep);
   color: white;
   border: none;
   border-radius: var(--radius-md);

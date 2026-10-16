@@ -48,7 +48,7 @@
 
 .warning {
   font-size: 0.8rem;
-  color: #666;
+  color: var(--text-secondary);
   margin-bottom: 32px;
 }
 
@@ -59,7 +59,7 @@
 }
 
 .verifyBtn {
-  background: var(--accent);
+  background: var(--accent-deep);
   color: white;
   padding: 16px;
   border-radius: 12px;

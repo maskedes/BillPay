@@ -90,8 +90,6 @@ export default function RootLayout({
         <meta name="google-site-verification" content="P3HEIVpIfOjyuvny3l6sDw-_Xx6VHWX4TlWLVHOacuo" />
         {supabaseUrl && (
           <>
-            <link rel="preconnect" href={supabaseUrl} crossOrigin="anonymous" />
-            <link rel="dns-prefetch" href={supabaseUrl} />
             <link rel="preconnect" href="https://pub-6de60f78482f425fb30f09693438335d.r2.dev" crossOrigin="anonymous" />
             <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
             <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
