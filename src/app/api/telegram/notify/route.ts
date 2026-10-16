@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { postToX, postToBluesky } from '@/lib/socialPost';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -102,7 +103,17 @@ async function postVideo(supabase: ReturnType<typeof getAdmin>, video: VideoRow)
     .from('telegram_posts')
     .upsert({ video_id: video.id, message_id: messageId }, { onConflict: 'video_id' });
 
-  return { posted: true, message_id: messageId, logError: logError?.message ?? null };
+  // Cross-post to X + Bluesky (best-effort; skipped silently when unconfigured).
+  const social = { title, pageUrl, meta, thumbnailUrl: video.thumbnail_url };
+  const [x, bsky] = await Promise.all([postToX(social), postToBluesky(social)]);
+
+  return {
+    posted: true,
+    message_id: messageId,
+    logError: logError?.message ?? null,
+    x: x.ok ? 'posted' : x.error ?? 'skipped',
+    bluesky: bsky.ok ? 'posted' : bsky.error ?? 'skipped',
+  };
 }
 
 async function fetchUnposted(supabase: ReturnType<typeof getAdmin>, sinceIso: string, limit: number) {
