@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     "RATING": "RTA-5042-1996-1400-1577-RTA",
   },
   verification: {
-    // File-based verification is served from /public (google*.html, yandex_*.html).
+    // File-based verification is served from /public (google*.html).
     // A token-based meta is set explicitly in <head> below.
-    yandex: "0e14b3bdd52f78d7",
+    yandex: "8b98ce55a558769a",
   },
   openGraph: {
     type: "website",
