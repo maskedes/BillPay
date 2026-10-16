@@ -1,1 +1,1 @@
-{"crons":[{"path":"/api/seo/submit","schedule":"0 2 * * *"}]}
+{"crons":[{"path":"/api/seo/submit","schedule":"0 2 * * *"},{"path":"/api/telegram/notify","schedule":"0 7 * * *"}]}
