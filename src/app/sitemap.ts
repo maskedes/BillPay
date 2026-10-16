@@ -9,19 +9,23 @@ import { supabase } from '@/lib/supabase';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://lumina.qd.je';
 
-  // 1. Static base routes
+  // 1. Static base routes (only indexable pages — settings/login/account are noindex).
   const staticRoutes = [
-    '',
-    '/settings',
-    '/about',
-    '/privacy',
-    '/terms',
-    '/contact',
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
+    { path: '', priority: 1, changeFrequency: 'daily' as const },
+    { path: '/about', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/live', priority: 0.9, changeFrequency: 'daily' as const },
+    { path: '/upload', priority: 0.8, changeFrequency: 'weekly' as const },
+    { path: '/countries', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/billing', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/terms', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/cookies', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/contact', priority: 0.5, changeFrequency: 'yearly' as const },
+  ].map(({ path, priority, changeFrequency }) => ({
+    url: `${baseUrl}${path}`,
     lastModified: new Date(),
-    changeFrequency: 'daily' as const,
-    priority: route === '' ? 1 : 0.8,
+    changeFrequency,
+    priority,
   }));
 
   try {
@@ -52,29 +56,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
-    // 4. Common categories and tags for SEO
-    const categories = ['Premium', 'Amateur', 'Photos'];
-    const popularTags = [
-      'Amateur', 'Asian', 'Blowjob', 'Milf', 'POV', 'Creampie', 'Threesome', 
-      'Anal', 'Teen', 'Ebony', 'Latina', 'Japanese', 'Hardcore', 'Interracial',
-      'Busty', 'Mature', 'Big Ass', 'Big Tits', 'Orgy', 'Bondage', 'Public',
-      'Squirt', 'Squirting', 'BDSM', 'Cuckold', 'Gangbang', 'Massage', 'Office',
-      'Uniform', 'Doctor', 'Nurse', 'Student', 'Teacher', 'Verified', 'Exclusive',
-      'VR', 'VR Porn', '360 Video', 'Full HD', '4K', '60fps', 'Solo', 'Solo Female',
-      'Solo Male', 'Double Penetration', 'DP', 'Fisting', 'Footjob', 'Handjob',
-      'Deepthroat', 'Facefuck', 'Pornstar', 'Camgirl', 'Live', 'Reality'
-    ];
-
-    const categoryRoutes = categories.map((cat) => ({
-      url: `${baseUrl}/?category=${encodeURIComponent(cat)}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    }));
-
-    // Avoid exposing search result and query URLs in the sitemap.
-    // Search pages use query params (e.g. `/?q=...`) and are poor candidates for indexing.
-    // Return only core static, profile and video routes here.
+    // Search-result and query URLs (e.g. `/?q=...`, `/?sortBy=...`) are intentionally
+    // excluded — they are noindex and poor indexing candidates.
     return [...staticRoutes, ...profileRoutes, ...videoRoutes];
   } catch (e) {
     return staticRoutes;

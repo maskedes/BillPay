@@ -236,8 +236,16 @@ const regions = [
 ];
 
 export const metadata = {
-  title: 'Where We Operate | Lumina Pornz',
+  title: 'Where We Operate',
   description: 'Explore the countries where Lumina Pornz operates. Our service is available worldwide across Africa, Asia, Europe, North America, South America, and Oceania.',
+  keywords: ['countries', 'where we operate', 'global streaming', 'worldwide adult streaming'],
+  alternates: { canonical: 'https://lumina.qd.je/countries' },
+  openGraph: {
+    type: 'website',
+    url: 'https://lumina.qd.je/countries',
+    title: 'Where We Operate | Lumina Pornz',
+    description: 'Lumina Pornz is available in countries across all six continents.',
+  },
 };
 
 export default function CountriesPage() {

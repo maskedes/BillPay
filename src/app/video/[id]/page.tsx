@@ -21,11 +21,20 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: { id: string } }) {
   const video = await getVideoById(params.id);
-  if (!video) return {};
+  if (!video) {
+    return {
+      title: 'Video not found',
+      robots: { index: false, follow: false },
+    };
+  }
   
   const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://lumina.qd.je';
   const title = video.caption || 'Untitled Video';
-  const description = video.caption || `Watch this video on Lumina Pornz`;
+  const canonical = `${siteUrl}/video/${params.id}`;
+  const tagList = video.tags ? video.tags.split(',').map((t) => t.trim()).filter(Boolean) : [];
+  const description =
+    (video.caption ? `${video.caption} — ` : '') +
+    `Watch this video on Lumina Pornz in HD${tagList.length ? ` (${tagList.slice(0, 6).join(', ')})` : ''}. Premium adult streaming, new videos daily.`;
   
   // Ensure thumbnail URL is absolute and has a fallback
   let thumbnailUrl = video.thumbnail_url || '';
@@ -34,19 +43,22 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
   }
   // Fallback thumbnail if none exists
   if (!thumbnailUrl) {
-    thumbnailUrl = `${siteUrl}/default-thumbnail.jpg`;
+    thumbnailUrl = `${siteUrl}/logo.png`;
   }
   
   return {
-    title: `${title} | Lumina Pornz`,
-    description: description,
+    title,
+    description,
+    keywords: [...tagList, 'porn video', 'adult streaming', 'lumina pornz'],
+    alternates: { canonical },
+    robots: { index: true, follow: true },
     openGraph: {
-      title: title,
-      description: description,
-      images: [thumbnailUrl],
+      title: `${title} | Lumina Pornz`,
+      description,
+      images: [{ url: thumbnailUrl, alt: title }],
       type: 'video.other',
-      url: `https://lumina.qd.je/video/${params.id}`,
-      site_name: 'Lumina Pornz',
+      url: canonical,
+      siteName: 'Lumina Pornz',
       locale: 'en_US',
     },
     twitter: {
@@ -66,14 +78,19 @@ const formatCount = (num: number) => {
 };
 
 function generateVideoSchema(video: any) {
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://lumina.qd.je';
+  let thumbnail = video.thumbnail_url || `${siteUrl}/logo.png`;
+  if (thumbnail && !thumbnail.startsWith('http')) {
+    thumbnail = `${siteUrl}${thumbnail.startsWith('/') ? '' : '/'}${thumbnail}`;
+  }
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     'name': video.caption || 'Untitled Video',
     'description': video.caption || '',
-    'thumbnailUrl': video.thumbnail_url || '',
+    'thumbnailUrl': thumbnail,
     'contentUrl': video.video_url,
-    'embedUrl': `${process.env.NEXT_PUBLIC_APP_URL || 'https://lumina.qd.je'}/video/${video.id}`,
+    'embedUrl': `${siteUrl}/video/${video.id}`,
     'uploadDate': video.created_at,
     'duration': video.duration ? `PT${Math.floor(video.duration / 60)}M${Math.round(video.duration % 60)}S` : undefined,
     'interactionCount': video.views_count || video.likes_count || 0,

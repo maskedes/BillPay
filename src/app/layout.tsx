@@ -24,36 +24,34 @@ export const metadata: Metadata = {
     default: "Lumina Pornz | Premium porn videoz",
     template: "%s | Lumina Pornz"
   },
-  description: "Experience the next generation of high-performance video streaming with Lumina. Discover, stream, and connect with top creators worldwide.",
+  description: "Stream premium adult videos in 4K on Lumina Pornz — fast, ad-light porn streaming with live shows, creator uploads and HD playback. New videos daily.",
   applicationName: "Lumina Pornz",
   authors: [{ name: "Lumina Team" }],
-  keywords: ["video streaming", "premium content", "billpay", "lumina", "creators"],
+  keywords: [
+    "porn videos", "free porn", "adult streaming", "4K porn videos",
+    "hd sex videos", "live cam shows", "porn streaming site",
+    "adult video platform", "creator studio", "lumina pornz",
+  ],
   other: {
     "RATING": "RTA-5042-1996-1400-1577-RTA",
   },
   verification: {
-    google: "google7fd2a7d70091e49f.html",
+    // File-based verification is served from /public (google*.html, yandex_*.html).
+    // A token-based meta is set explicitly in <head> below.
     yandex: "0e14b3bdd52f78d7",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://lumina.qd.je",
-    siteName: "Lumina",
+    siteName: "Lumina Pornz",
     title: "Lumina Pornz | Premium porn videoz",
-    description: "The premier platform for high-performance video streaming and creator monetization.",
-    images: [{
-      url: "/og-image.png", // Recommended 1200x630
-      width: 1200,
-      height: 630,
-      alt: "Lumina Platform Preview",
-    }],
+    description: "Stream premium adult videos in 4K, watch live shows and discover new creators on Lumina Pornz.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Lumina Pornz | Premium porn videoz",
-    description: "Next-gen video streaming for creators and enthusiasts.",
-    images: ["/og-image.png"],
+    description: "Stream premium adult videos in 4K and watch live shows on Lumina Pornz.",
   },
   icons: {
     icon: [
@@ -121,10 +119,32 @@ export default function RootLayout({
               "@type": "WebSite",
               "name": "Lumina Pornz",
               "url": "https://lumina.qd.je",
+              "description": "Premium adult video streaming platform with 4K videos, live shows and creator uploads.",
               "potentialAction": {
                 "@type": "SearchAction",
-                "target": "https://lumina.qd.je/search?q={search_term_string}",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://lumina.qd.je/?q={search_term_string}"
+                },
                 "query-input": "required name=search_term_string"
+              }
+            })
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Lumina Pornz",
+              "url": "https://lumina.qd.je",
+              "logo": "https://lumina.qd.je/logo.png",
+              "sameAs": [],
+              "contactPoint": {
+                "@type": "ContactPoint",
+                "contactType": "customer support",
+                "email": "support@lumina.qd.je"
               }
             })
           }}
@@ -134,7 +154,6 @@ export default function RootLayout({
           <ConsentScripts />
           <AgeVerification />
           <AuthModal />
-          <h1 className="sr-only">Lumina Pornz</h1>
           <main>{children}</main>
         </ThemeProvider>
 

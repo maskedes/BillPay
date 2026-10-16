@@ -3,6 +3,14 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import styles from '../Home.module.css';
 
+export const metadata = {
+  title: 'Privacy Policy',
+  description: 'Read the Lumina Pornz Privacy Policy. Learn what data we collect, how we protect it, and your rights as a user of our adult streaming platform.',
+  keywords: ['privacy policy', 'data protection', 'lumina privacy', 'gdpr', 'adult site privacy'],
+  alternates: { canonical: 'https://lumina.qd.je/privacy' },
+  robots: { index: true, follow: true },
+};
+
 export default function PrivacyPage() {
   return (
     <div className={styles.wrapper}>

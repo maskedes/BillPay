@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Sidebar from '@/components/layout/Sidebar';
 import VideoCard from '@/components/video/VideoCard';
@@ -21,6 +22,43 @@ async function getProfile(id: string) {
     
   if (error) return null;
   return data;
+}
+
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const profile = await getProfile(params.id);
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://lumina.qd.je';
+  const canonical = `${siteUrl}/profile/${params.id}`;
+
+  if (!profile) {
+    return {
+      title: 'Profile not found',
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const username = profile.username || 'Anonymous Creator';
+  const title = `${username} — Creator Profile`;
+  const description = `Watch videos from ${username} on Lumina Pornz. Browse their uploads, likes and profile on our premium adult streaming platform.`;
+
+  let avatar = profile.avatar_url || '';
+  if (avatar && !avatar.startsWith('http')) {
+    avatar = `${siteUrl}${avatar.startsWith('/') ? '' : '/'}${avatar}`;
+  }
+  if (!avatar) avatar = `${siteUrl}/logo.png`;
+
+  return {
+    title,
+    description,
+    keywords: [username, `${username} videos`, 'creator profile', 'adult videos', 'lumina pornz'],
+    alternates: { canonical },
+    openGraph: {
+      type: 'profile',
+      url: canonical,
+      title: `${title} | Lumina Pornz`,
+      description,
+      images: [avatar],
+    },
+  };
 }
 
 async function getProfileVideos(id: string) {

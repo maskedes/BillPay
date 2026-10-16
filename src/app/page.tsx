@@ -17,12 +17,14 @@ export const revalidate = 0;
 
 const SOFT_404_QUERIES = ['4K', 'Threesome', 'Big Ass'];
 
-export async function generateMetadata({ searchParams }: { searchParams: { q?: string; category?: string } }) {
+export async function generateMetadata({ searchParams }: { searchParams: { q?: string; category?: string; sortBy?: string; type?: string; page?: string } }) {
+  const baseUrl = 'https://lumina.qd.je';
+
   // Prevent indexing of search result pages (pages rendered from a `q` or `category` query parameter).
   if (searchParams && (searchParams.q || searchParams.category)) {
     const param = searchParams.q ?? searchParams.category ?? '';
     const paramType = searchParams.q ? 'q' : 'category';
-    const canonicalUrl = `https://lumina.qd.je/?${paramType}=${encodeURIComponent(param)}`;
+    const canonicalUrl = `${baseUrl}/?${paramType}=${encodeURIComponent(param)}`;
     
     // Soft 404 queries: noindex AND nofollow to force Google to drop them
     const isSoft404 = searchParams.q ? SOFT_404_QUERIES.includes(decodeURIComponent(searchParams.q)) : false;
@@ -38,7 +40,33 @@ export async function generateMetadata({ searchParams }: { searchParams: { q?: s
     };
   }
 
-  return {};
+  // Sort/filter/pagination variants are duplicates of the homepage content.
+  // Point them at the canonical homepage and keep them out of the index.
+  if (searchParams && (searchParams.sortBy || searchParams.type || searchParams.page)) {
+    return {
+      robots: { index: false, follow: true },
+      alternates: { canonical: `${baseUrl}/` },
+    };
+  }
+
+  // Canonical homepage metadata.
+  return {
+    title: 'Lumina Pornz — Premium Porn Videos & 4K Adult Streaming',
+    description: 'Watch premium porn videos in HD & 4K on Lumina Pornz. Stream new adult videos daily, discover top creators and watch live shows — free to browse. 18+.',
+    keywords: [
+      'porn videos', 'free porn', '4K porn', 'HD adult videos', 'watch porn online',
+      'new porn videos', 'adult streaming', 'porn tube', 'lumina pornz',
+    ],
+    alternates: { canonical: `${baseUrl}/` },
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: 'website',
+      url: `${baseUrl}/`,
+      siteName: 'Lumina Pornz',
+      title: 'Lumina Pornz — Premium Porn Videos & 4K Adult Streaming',
+      description: 'Stream premium adult videos in 4K, watch live shows and discover new creators on Lumina Pornz.',
+    },
+  };
 }
 
 export default async function Home({ 

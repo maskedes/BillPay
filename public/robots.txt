@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
 
+# Application/API endpoints (no indexable content)
+Disallow: /api/
+
+# NOTE: app-only pages (/settings, /account, /notifications, /login) and filtered
+# listing URLs (?q=, ?sortBy=, ?category=, ?type=, ?page=) are intentionally NOT
+# blocked here, so crawlers can read their `noindex` robots meta tags.
+# Blocking them via robots.txt would prevent the noindex directive from working.
+
 Sitemap: https://lumina.qd.je/sitemap.xml

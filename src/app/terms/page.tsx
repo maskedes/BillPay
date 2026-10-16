@@ -3,6 +3,14 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import styles from '../Home.module.css';
 
+export const metadata = {
+  title: 'Terms of Service',
+  description: 'The Terms of Service for Lumina Pornz. Review the rules for using our adult streaming platform, content ownership, billing and user conduct (18+ only).',
+  keywords: ['terms of service', 'lumina terms', 'user agreement', 'adult platform rules'],
+  alternates: { canonical: 'https://lumina.qd.je/terms' },
+  robots: { index: true, follow: true },
+};
+
 export default function TermsPage() {
   return (
     <div className={styles.wrapper}>

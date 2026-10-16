@@ -3,6 +3,14 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import styles from '../Home.module.css';
 
+export const metadata = {
+  title: 'Cookie Policy',
+  description: 'How Lumina Pornz uses cookies and similar technologies for authentication, preferences, analytics and advertising. Manage your cookie choices here.',
+  keywords: ['cookie policy', 'cookies', 'lumina cookies', 'tracking', 'adult site cookies'],
+  alternates: { canonical: 'https://lumina.qd.je/cookies' },
+  robots: { index: true, follow: true },
+};
+
 export default function CookiesPage() {
   return (
     <div className={styles.wrapper}>

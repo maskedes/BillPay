@@ -3,6 +3,19 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import styles from '../Home.module.css';
 
+export const metadata = {
+  title: 'About Us',
+  description: 'Learn about Lumina Pornz — a premium adult streaming and creator monetization platform delivering 4K video worldwide with secure, high-performance infrastructure.',
+  keywords: ['about lumina', 'adult streaming platform', 'creator monetization', 'premium porn site'],
+  alternates: { canonical: 'https://lumina.qd.je/about' },
+  openGraph: {
+    type: 'website',
+    url: 'https://lumina.qd.je/about',
+    title: 'About Lumina Pornz',
+    description: 'A premium adult streaming and creator monetization platform delivering 4K video worldwide.',
+  },
+};
+
 export default function AboutPage() {
   return (
     <div className={styles.wrapper}>

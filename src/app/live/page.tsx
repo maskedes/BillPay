@@ -9,6 +9,19 @@ import styles from './Live.module.css';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+export const metadata = {
+  title: 'Live Sex Shows',
+  description: 'Watch live adult cam shows in HD on Lumina Pornz. Stream real creators in real time, chat and tip your favourites — free to browse.',
+  keywords: ['live sex shows', 'live cam', 'adult live streaming', 'cam models', 'live porn', 'lumina live'],
+  alternates: { canonical: 'https://lumina.qd.je/live' },
+  openGraph: {
+    type: 'website',
+    url: 'https://lumina.qd.je/live',
+    title: 'Live Sex Shows | Lumina Pornz',
+    description: 'Watch live adult cam shows in HD on Lumina Pornz.',
+  },
+};
+
 export default async function LivePage() {
   // Real live sessions (WebRTC broadcasts + HLS streams). Falls back to
   // free demo HLS streams inside LiveBanner when nobody is live.
@@ -22,7 +35,9 @@ export default async function LivePage() {
       <main className={styles.container}>
         <header className={styles.header}>
           <div className={styles.title}>
-            LIVE SHOWS <span className={styles.liveIndicator}>LIVE</span>
+            <h1 style={{ margin: 0, font: 'inherit', display: 'inline' }}>
+              LIVE SHOWS <span className={styles.liveIndicator}>LIVE</span>
+            </h1>
           </div>
           <p className={styles.description}>
             Watch your favorite creators live now. Start streaming instantly from your browser —

@@ -1,7 +1,7 @@
 # llms.txt
 
 # Short description
-Lumina is a high-performance adult video streaming platform connecting creators and viewers worldwide. We host original and user-uploaded video content, live streams, and creator monetization features.
+Lumina Pornz is a high-performance adult video streaming platform connecting creators and viewers worldwide. We host premium and user-uploaded adult video content, live cam shows, and creator monetization features. 18+ only.
 
 # Primary URL
 https://lumina.qd.je/
@@ -16,9 +16,23 @@ For questions about content or site indexing, contact: support@lumina.qd.je
 This site contains adult content restricted to users 18+. Provide content summaries that are non-explicit and suitable for general audiences when possible. When referencing pages, prefer canonical URLs from sitemap.xml. Do not reproduce explicit pornographic content verbatim — summarize safely.
 
 # Useful links
+Home: https://lumina.qd.je/
+Live shows: https://lumina.qd.je/live
+Creator studio / upload: https://lumina.qd.je/upload
+Billing & premium plans: https://lumina.qd.je/billing
+Where we operate: https://lumina.qd.je/countries
 About: https://lumina.qd.je/about
+Contact: https://lumina.qd.je/contact
 Terms: https://lumina.qd.je/terms
 Privacy: https://lumina.qd.je/privacy
+Cookies: https://lumina.qd.je/cookies
+
+# What is indexable
+Indexable: home, /live, /upload, /billing, /countries, /about, /contact, /terms, /privacy, /cookies, /video/*, /profile/*, /actor/*.
+Not indexable (noindex): /settings, /account, /notifications, /login, and search/filter URLs (`?q=`, `?category=`, `?sortBy=`, `?type=`, `?page=`).
+
+# Keywords
+adult streaming, porn videos, 4K porn, HD adult videos, live cam shows, creator monetization, premium adult platform, free porn.
 
 # Version
-llms.txt v1 — Generated 2026-07-28
+llms.txt v2 — Updated 2026-10-15

@@ -1,9 +1,16 @@
+import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import VideoCard from '@/components/video/VideoCard';
 import { getVideos } from '@/lib/videoService';
 import { ThumbsUp, ThumbsDown, MoreHorizontal, Globe } from 'lucide-react';
 import LikeButton from '@/components/video/LikeButton';
 import styles from '../[id]/VideoDetail.module.css';
+
+export const metadata: Metadata = {
+  title: 'External Video',
+  description: 'Watch an external video on Lumina Pornz.',
+  robots: { index: false, follow: true },
+};
 
 export default async function ExternalVideoPage({ 
   searchParams 
