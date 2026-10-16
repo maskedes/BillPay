@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Script from 'next/script';
+import YandexMetrica from './YandexMetrica';
 
 /**
  * Loads analytics scripts ONLY after the user clicks "Accept All".
@@ -37,6 +38,8 @@ export default function ConsentScripts() {
         strategy="afterInteractive"
       />
 
+      {/* Yandex Metrica (renders only when NEXT_PUBLIC_YANDEX_METRICA_ID is set) */}
+      <YandexMetrica />
     </>
   );
 }
