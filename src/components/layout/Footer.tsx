@@ -105,6 +105,8 @@ export default function Footer() {
               </span>
             </Link>
             <a href="https://e-porn-dashboard.vercel.app" target="_blank" rel="noopener noreferrer">Creator Studio</a>
+            <a href="https://bsky.app/profile/lumina.qd.je" target="_blank" rel="me noopener noreferrer">Bluesky</a>
+            <a href="https://t.me/Luminapornz" target="_blank" rel="me noopener noreferrer">Telegram</a>
           </div>
 
           <div className={styles.column}>
