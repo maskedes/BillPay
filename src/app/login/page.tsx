@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import TurnstileCaptcha from '@/components/ui/TurnstileCaptcha';
 import styles from './Login.module.css';
 
 export default function LoginPage() {
@@ -13,7 +14,10 @@ export default function LoginPage() {
   const [username, setUsername] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const router = useRouter();
+
+  const handleCaptcha = useCallback((token: string | null) => setCaptchaToken(token), []);
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,6 +29,7 @@ export default function LoginPage() {
         const { error } = await supabase.auth.signInWithPassword({
           email,
           password,
+          options: { captchaToken: captchaToken ?? undefined },
         });
         if (error) throw error;
       } else {
@@ -33,6 +38,7 @@ export default function LoginPage() {
           email,
           password,
           options: {
+            captchaToken: captchaToken ?? undefined,
             data: {
               username: username,
               registration_source: 'eporns',
@@ -114,6 +120,8 @@ export default function LoginPage() {
               />
             </div>
           </div>
+
+          <TurnstileCaptcha onToken={handleCaptcha} />
 
           <button type="submit" className={styles.submitBtn} disabled={loading}>
             {loading ? 'Processing...' : (isLogin ? 'Log In' : 'Create Account')}

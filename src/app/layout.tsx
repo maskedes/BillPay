@@ -106,6 +106,8 @@ export default function RootLayout({
 /*]]>/* */`
           }}
         />
+        {/* Cloudflare Turnstile (Supabase Auth CAPTCHA protection) */}
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
       </head>
       <body className={`${syne.variable} ${dmSans.variable}`}>
 
