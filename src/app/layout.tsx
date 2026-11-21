@@ -5,6 +5,7 @@ import { Syne, DM_Sans } from 'next/font/google';
 import dynamic from "next/dynamic";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import ConsentScripts from "@/components/ui/ConsentScripts";
+import { Analytics } from '@vercel/analytics/next';
 
 const AgeVerification = dynamic(() => import("@/components/ui/AgeVerification"), {
   ssr: false,
@@ -156,7 +157,7 @@ export default function RootLayout({
           <AuthModal />
           <main>{children}</main>
         </ThemeProvider>
-
+        <Analytics />
 
       </body>
     </html>
