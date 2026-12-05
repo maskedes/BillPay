@@ -107,7 +107,7 @@ export default function InfiniteFeed({
 
       <div ref={loaderRef} style={{ height: 100, gridColumn: '1 / -1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {loading && <p style={{ color: 'var(--text-secondary)' }}>Loading more content...</p>}
-        {!hasMore && videos.length > 0 && <p style={{ color: 'var(--text-secondary)' }}>You've reached the end of the line!</p>}
+        {!hasMore && videos.length > 0 && <p style={{ color: 'var(--text-secondary)' }}>You&apos;ve reached the end of the line!</p>}
       </div>
     </div>
   );
