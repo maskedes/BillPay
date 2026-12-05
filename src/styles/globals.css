@@ -25,8 +25,8 @@
   --radius-lg:     18px;
   --radius-md:     12px;
   --radius-sm:     8px;
-  --font-display:  var(--font-syne), 'Syne', sans-serif;
-  --font-body:     var(--font-dm), 'DM Sans', sans-serif;
+  --font-display:  'Syne', system-ui, sans-serif;
+  --font-body:     'DM Sans', system-ui, sans-serif;
   --transition:    0.25s cubic-bezier(0.4,0,0.2,1);
 
   /* Safe Area Insets */
