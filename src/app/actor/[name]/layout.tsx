@@ -15,7 +15,7 @@ export async function generateMetadata({
 
   const title = `${name} — Videos & Profile`;
   const description = `Watch videos from ${name} on Lumina Pornz. Browse their latest uploads, profile and exclusive content in HD.`;
-  const canonical = `https://lumina.qd.je/actor/${encodeURIComponent(name)}`;
+  const canonical = `https://weblumina.co.uk/actor/${encodeURIComponent(name)}`;
 
   return {
     title,

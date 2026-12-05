@@ -1,1 +1,1 @@
-module.exports = { siteUrl: "https://lumina.qd.je", generateRobotsTxt: true, sitemapSize: 7000, };
+module.exports = { siteUrl: "https://weblumina.co.uk", generateRobotsTxt: true, sitemapSize: 7000, };

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
     };
   }
   
-  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://lumina.qd.je';
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://weblumina.co.uk';
   const title = video.caption || 'Untitled Video';
   const canonical = `${siteUrl}/video/${params.id}`;
   const tagList = video.tags ? video.tags.split(',').map((t) => t.trim()).filter(Boolean) : [];
@@ -78,7 +78,7 @@ const formatCount = (num: number) => {
 };
 
 function generateVideoSchema(video: any) {
-  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://lumina.qd.je';
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://weblumina.co.uk';
   let thumbnail = video.thumbnail_url || `${siteUrl}/logo.png`;
   if (thumbnail && !thumbnail.startsWith('http')) {
     thumbnail = `${siteUrl}${thumbnail.startsWith('/') ? '' : '/'}${thumbnail}`;

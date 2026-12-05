@@ -19,7 +19,7 @@ const AuthModal = dynamic(() => import("@/components/ui/AuthModal"), {
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://lumina.qd.je'),
+  metadataBase: new URL('https://weblumina.co.uk'),
   title: {
     default: "Lumina Pornz | Premium porn videoz",
     template: "%s | Lumina Pornz"
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://lumina.qd.je",
+    url: "https://weblumina.co.uk",
     siteName: "Lumina Pornz",
     title: "Lumina Pornz | Premium porn videoz",
     description: "Stream premium adult videos in 4K, watch live shows and discover new creators on Lumina Pornz.",
@@ -118,13 +118,13 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "WebSite",
               "name": "Lumina Pornz",
-              "url": "https://lumina.qd.je",
+              "url": "https://weblumina.co.uk",
               "description": "Premium adult video streaming platform with 4K videos, live shows and creator uploads.",
               "potentialAction": {
                 "@type": "SearchAction",
                 "target": {
                   "@type": "EntryPoint",
-                  "urlTemplate": "https://lumina.qd.je/?q={search_term_string}"
+                  "urlTemplate": "https://weblumina.co.uk/?q={search_term_string}"
                 },
                 "query-input": "required name=search_term_string"
               }
@@ -138,8 +138,8 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               "name": "Lumina Pornz",
-              "url": "https://lumina.qd.je",
-              "logo": "https://lumina.qd.je/logo.png",
+              "url": "https://weblumina.co.uk",
+              "logo": "https://weblumina.co.uk/logo.png",
               "sameAs": [],
               "contactPoint": {
                 "@type": "ContactPoint",

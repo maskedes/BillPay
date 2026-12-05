@@ -18,7 +18,7 @@ export const revalidate = 0;
 const SOFT_404_QUERIES = ['4K', 'Threesome', 'Big Ass'];
 
 export async function generateMetadata({ searchParams }: { searchParams: { q?: string; category?: string; sortBy?: string; type?: string; page?: string } }) {
-  const baseUrl = 'https://lumina.qd.je';
+  const baseUrl = 'https://weblumina.co.uk';
 
   // Prevent indexing of search result pages (pages rendered from a `q` or `category` query parameter).
   if (searchParams && (searchParams.q || searchParams.category)) {

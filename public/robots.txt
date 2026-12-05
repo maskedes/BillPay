@@ -9,4 +9,4 @@ Disallow: /api/
 # blocked here, so crawlers can read their `noindex` robots meta tags.
 # Blocking them via robots.txt would prevent the noindex directive from working.
 
-Sitemap: https://lumina.qd.je/sitemap.xml
+Sitemap: https://weblumina.co.uk/sitemap.xml

@@ -7,7 +7,7 @@ import { supabase } from '@/lib/supabase';
  * for maximum search availability.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://lumina.qd.je';
+  const baseUrl = 'https://weblumina.co.uk';
 
   // 1. Static base routes (only indexable pages — settings/login/account are noindex).
   const staticRoutes = [
