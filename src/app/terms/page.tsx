@@ -55,7 +55,7 @@ export default function TermsPage() {
         <section style={{ marginBottom: '40px' }}>
           <h2 style={{ fontSize: '1.5rem', marginBottom: '16px', color: 'var(--accent, #e63461)' }}>5. Liability</h2>
           <p>
-            Lumina is provided "as is" without warranty. We are not responsible for any indirect 
+            Lumina is provided &quot;as is&quot; without warranty. We are not responsible for any indirect 
             damages that may occur through your use of the service.
           </p>
         </section>
