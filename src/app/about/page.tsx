@@ -50,7 +50,7 @@ export default function AboutPage() {
 
         <section style={{ marginBottom: '40px' }}>
           <h3 style={{ marginBottom: '8px', color: 'var(--accent, #e63461)' }}>Global Reach</h3>
-          <p>With nodes in over 10 regions, Lumina is the world's most accessible premium streaming platform for the adult entertainment industry.</p>
+          <p>With nodes in over 10 regions, Lumina is the world&apos;s most accessible premium streaming platform for the adult entertainment industry.</p>
         </section>
       </main>
       <Footer />
