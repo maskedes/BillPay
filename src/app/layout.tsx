@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "@/styles/globals.css";
-import { Syne, DM_Sans } from 'next/font/google';
 
 import dynamic from "next/dynamic";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
@@ -73,9 +72,6 @@ export const viewport: Viewport = {
   ],
 };
 
-const syne = Syne({ subsets: ['latin'], weight: ['400', '600', '700', '800'], variable: '--font-syne', display: 'swap' });
-const dmSans = DM_Sans({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--font-dm', display: 'swap' });
-
 
 export default function RootLayout({
   children,
@@ -109,7 +105,7 @@ export default function RootLayout({
         {/* Cloudflare Turnstile (Supabase Auth CAPTCHA protection) */}
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
       </head>
-      <body className={`${syne.variable} ${dmSans.variable}`}>
+      <body className="font-syne font-dm">
 
         <script
           type="application/ld+json"
